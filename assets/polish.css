@@ -58,7 +58,7 @@ main span.rounded-full[class*="uppercase"] {
     justify-content: center;
     gap: 0.35rem;
     min-width: 0;
-    padding: 0.85rem 0.4rem !important;
+    padding: 0.85rem 0.15rem !important;
 }
 
 #service-feature-visual .service-feature-stat p:first-child {
@@ -267,20 +267,6 @@ main .hero-actions {
     width: min(100% - clamp(2rem, 6vw, 4rem), 80rem);
 }
 
-/* ── Únete: botones del encabezado iguales y métricas en fila ─ */
-.page-shell .hero-actions :is(.primary-button, .ghost-button) {
-    min-height: 46px !important;
-    padding: 0.7rem 1.2rem !important;
-    border-radius: 12px !important;
-    font-size: 0.86rem !important;
-}
-
-@media (min-width: 768px) {
-    .careers-hero .hero-stat-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
 /* ── Sucursales: zoom del mapa abajo a la derecha (no tapa la etiqueta) */
 .branches-page .leaflet-top.leaflet-left {
     top: auto;
@@ -349,19 +335,155 @@ body.gotilab-abierto :is(.bios-whatsapp-float, .bios-women-ribbon, .bios-toast) 
 .site-header:empty { min-height: 64px; background: #0a1c2e; }
 @media (min-width: 768px) { .site-header:empty { min-height: 137px; background: linear-gradient(#0a1c2e 84px, #fff 84px); } }
 
-/* ── Gotilab acompaña en Servicios y en el directorio de estudios ── */
-.gotilab-servicios { display: none; }
+/* ════ TEXTO ═════════════════════════════════════════════════
+   Outfit en 900 trae el espacio entre palabras muy corto: con
+   interletrado negativo los títulos se leían pegados. */
+:is(main, .aviso) :is(h1, h2, h3, .brand-type, .font-outfit) {
+    letter-spacing: -.008em !important;
+    word-spacing: .07em;
+    text-wrap: balance;
+}
+.bios-contacto span { text-wrap: balance; }
+@media (min-width: 1280px) { .bios-appointment-button { flex-shrink: 0; } .bios-appointment-button span { max-width: none; white-space: nowrap; } }
+@media (max-width: 480px) { .page-shell .primary-button.bios-contacto, main.sede-page .primary-button.bios-contacto { padding-inline: .6rem !important; font-size: .87rem !important; } }
+
+/* ════ GOTILAB ACOMPAÑA ══════════════════════════════════════
+   Pieza única: imagen + título + texto + acción. Responde al ancho
+   de su propio contenedor, no al de la pantalla, para que el texto
+   nunca quede en una columna angosta.
+     Angosta: Gotilab junto al título; texto y botones a todo el ancho.
+     Media:   Gotilab a la izquierda, apoyado en el borde inferior.
+     Ancha:   Gotilab, texto y botones en una fila. */
+.acompana { container-type: inline-size; }
+.page-shell main section.acompana:not(#_) { padding: 0 !important; }
+.acompana-dentro { --aire: 1.35rem; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "goti titulo" "texto texto" "accion accion"; column-gap: 1rem; padding: var(--aire); border-radius: 16px; background: #0a1c2e linear-gradient(115deg, #0a1c2e 30%, #16346b); color: #fff; }
+.acompana-goti { grid-area: goti; }
+.acompana-goti img { display: block; width: auto; height: 7rem; max-width: 7rem; object-fit: contain; object-position: 50% 100%; }
+.acompana-dentro > h2 { grid-area: titulo; align-self: center; margin: 0; font-family: Outfit, Inter, sans-serif; font-weight: 900; }
+:is(.page-shell main, main.sede-page) .acompana-dentro > h2 { margin: 0; color: #fff; font-size: 1.4rem !important; line-height: 1.15 !important; }
+.acompana-texto { grid-area: texto; margin-top: .9rem; }
+:is(.page-shell main, main.sede-page) .acompana-texto p { max-width: 40rem; margin: 0; color: #dbeafe; font-size: 1rem !important; line-height: 1.55 !important; }
+:is(.page-shell main, main.sede-page) .acompana-texto p + p { margin-top: .4rem; }
+.acompana-accion { grid-area: accion; display: grid; gap: .6rem; margin-top: 1.1rem; }
+.acompana a:focus-visible { outline-color: #7dd3fc !important; }
+.acompana.es-clara .acompana-dentro { background: #fff; border: 1px solid var(--bios-line); color: var(--bios-ink); }
+.page-shell main .acompana.es-clara h2 { color: var(--bios-navy); }
+.page-shell main .acompana.es-clara .acompana-texto p { color: #475569; }
+.acompana.es-clara a:focus-visible { outline-color: #1d4ed8 !important; }
+.acompana.es-rosa .acompana-dentro { background: #831843 linear-gradient(115deg, #701a45 25%, #be185d); }
+.page-shell main .acompana.es-rosa .acompana-texto p { color: #fce7f3; }
+@container (min-width: 27rem) {
+    .acompana-dentro { --aire: 1.6rem; grid-template-areas: "goti titulo" "goti texto" "goti accion"; grid-template-rows: 1fr auto auto; column-gap: 1.6rem; }
+    .acompana-goti { align-self: end; height: 11rem; margin-bottom: calc(-1 * var(--aire)); overflow: hidden; }
+    .acompana-goti img { width: 9rem; height: 13.5rem; max-width: none; object-position: 50% 0; }
+    .acompana-dentro > h2 { align-self: end; }
+    .acompana-texto { margin-top: .5rem; }
+    .acompana-accion { justify-items: start; }
+}
+@container (min-width: 56rem) {
+    .acompana-dentro { --aire: 2rem; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "goti titulo accion" "goti texto accion"; grid-template-rows: 1fr 1fr; column-gap: 2.25rem; padding-block: 1.75rem; --aire: 1.75rem; }
+    .acompana-goti { height: 11.5rem; margin-top: -2.75rem; }
+    .acompana-goti img { width: 10rem; height: 15rem; }
+    :is(.page-shell main, main.sede-page) .acompana-dentro > h2 { font-size: 1.75rem !important; }
+    .acompana-texto { align-self: start; }
+    .acompana-accion { align-self: center; justify-items: stretch; margin: 0; }
+}
+
+/* Encabezado azul con Gotilab a la derecha: el texto manda y la imagen ocupa solo lo que sobra. */
+.hero-goti { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(1rem, 4vw, 3rem); }
+.hero-goti > :not(.hero-goti-img) { grid-column: 1; }
+.hero-goti-img { grid-column: 2; grid-row: 1 / span 9; align-self: end; width: 9.5rem; height: 11.5rem; margin-block: -1rem calc(-1 * clamp(1.35rem, 2.4vw, 2.1rem)); overflow: hidden; }
+.hero-goti-img img { display: block; width: 100%; height: 15rem; object-fit: contain; object-position: 50% 0; }
+@media (min-width: 1024px) { .hero-goti-img { width: 13rem; height: 14.5rem; margin-right: 2rem; } .hero-goti-img img { height: 19rem; } }
+@media (max-width: 639px) {
+    .hero-goti > :not(.section-kicker, h1, .hero-goti-img) { grid-column: 1 / -1; }
+    .hero-goti-img { grid-row: 1 / span 2; width: 5.5rem; height: 7.25rem; margin: -.25rem 0 .6rem; }
+    .hero-goti-img img { height: 100%; object-position: 100% 50%; }
+}
+
+/* Panel junto a un formulario largo: Gotilab ocupa el espacio que sobraba. */
+.panel-goti { display: flex; flex-direction: column; overflow: hidden; }
+@media (min-width: 1024px) { .panel-goti-img.panel-goti-img { height: 15rem; margin-bottom: -5.5rem; } }
+.panel-goti-img { display: block; width: auto; height: 11rem; margin: auto auto -4.25rem; padding-top: 1rem; box-sizing: content-box; object-fit: contain; }
+
+/* Fotos de encabezado: comparten fila con el título en lugar de ocupar una pantalla entera. */
+.page-shell .hero-foto { min-height: 15rem !important; margin: 0; }
+.page-shell .hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
 @media (min-width: 1024px) {
-    .gotilab-servicios { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 1rem; height: 13rem; margin: 1.5rem 0 -1rem; overflow: hidden; }
-    .page-shell .services-summary-card .gotilab-servicios p { flex: 1; align-self: center; color: #dbeafe; font-size: .95rem !important; line-height: 1.5; }
-    .gotilab-servicios strong { display: block; color: #fff; font-size: 1.1rem; line-height: 1.25; margin-bottom: .35rem; }
-    .gotilab-servicios img { align-self: flex-start; width: 10.5rem; height: auto; }
+    .page-visual.lg\:col-span-2 { height: 27rem; }
+    .image-strip.lg\:block { display: grid !important; grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); height: 27rem; }
+    .image-strip.lg\:block img { height: 100%; aspect-ratio: auto; border-radius: 16px; }
 }
+@media (max-width: 1023px) { .image-strip.lg\:block { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Servicios: en pantallas anchas Gotilab va bajo la tarjeta lateral; en las demás, después de la lista,
+   para no alejar el buscador. */
+.servicios-goti { min-width: 0; }
+@media (max-width: 1180px) { .servicios-lado { display: contents; } .servicios-goti { order: 3; margin-top: 1.5rem; } }
+@media (min-width: 1181px) {
+    .servicios-lado { position: sticky; top: 9.75rem; display: grid; gap: 1rem; }
+    .servicios-lado .services-summary-card { position: relative; top: auto; padding: 1.35rem !important; }
+    .page-shell .servicios-lado .services-summary-card h1 { font-size: 1.75rem !important; }
+    .servicios-lado .services-campaign-callout { margin-top: .75rem; }
+    .servicios-lado .acompana-texto { display: none; }
+    .page-shell main .servicios-lado .acompana-dentro > h2 { font-size: 1.2rem !important; }
+    .servicios-lado .acompana-dentro { --aire: 1.1rem; }
+}
+/* Acceso, no tarjeta: ícono, texto y flecha siempre en una fila. */
+.services-campaign-callout { flex-wrap: nowrap !important; }
+.page-shell .services-campaign-callout small { font-size: .82rem; line-height: 1.4; }
+.vacio-goti { display: block; width: auto; height: 9rem; margin: 0 auto 1rem; }
+
+/* Facturación: ayuda con Gotilab */
+.contact-cta > img { flex: none; width: auto; height: 5rem; }
+
+/* Directorio de estudios: en el teléfono, primero la búsqueda. */
 .estudio-dir-hero { position: relative; overflow: hidden; }
-.gotilab-directorio { display: none; } /* en el teléfono, primero la búsqueda */
+.gotilab-directorio { display: none; }
 @media (min-width: 700px) {
-    .gotilab-directorio { display: block; position: absolute; right: 0; bottom: 0; width: auto; height: 100%; margin: 0; }
-    .page-shell .estudio-dir-hero > p { max-width: min(38rem, 60%); }
+    .gotilab-directorio { display: block; position: absolute; right: clamp(1rem, 4vw, 3.5rem); top: 1.25rem; width: auto; height: 21rem; }
+    .page-shell .estudio-dir-hero > :is(p, h1) { max-width: min(38rem, 64%); }
     .page-shell .estudio-dir-hero .estudio-actions { max-width: 68%; }
-    .page-shell .estudio-dir-hero { min-height: 17rem; }
 }
+
+/* Inicio: Gotilab ocupa el costado libre del panel de laboratorio, sin acercarse al texto. */
+.tech-goti { display: none; }
+@media (min-width: 1200px) { .tech-goti { display: block; position: absolute; z-index: 5; right: 2.5rem; bottom: -3.5rem; width: auto; height: 20rem; pointer-events: none; } }
+
+/* ── Formularios junto a un panel ───────────────────────────── */
+.page-shell .field { font-size: 1rem; border-color: #b6c5d8; }
+.page-shell .field::placeholder { color: #64748b; }
+main form > p:empty { display: none; }
+
+/* ── Mujer: calendario sin huecos y estudios a todo el ancho ── */
+.campaign-calendar-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)) !important; }
+.campaign-unit-dates { grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)) !important; }
+.campaign-unit-card:is([data-sede="Tultepec"], [data-sede="Tepojaco"]) { order: 1; grid-column: 1 / -1; }
+.campaign-unit-card[data-sede="Tepojaco"] { order: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.campaign-unit-card[data-sede="Tepojaco"] :is(.campaign-unit-head, .campaign-unit-note) { margin: 0; }
+.women-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: .7rem; }
+.women-lista > .women-branch-note { grid-column: 1 / -1; }
+.women-package small { font-size: .85rem; }
+
+/* Botón de contacto: si el texto ocupa dos líneas, el ícono sigue junto al texto y no pegado al borde. */
+main .primary-button.bios-contacto { display: inline-block; align-content: center; padding-block: .7rem !important; text-align: center; text-wrap: balance; }
+main .primary-button.bios-contacto > :is(i, svg) { display: inline; margin-right: .4rem; vertical-align: -.05em; }
+main .primary-button.bios-contacto > svg { display: inline-block; vertical-align: -.25em; }
+@media (max-width: 480px) { body main h1.hero-signal.hero-signal { font-size: min(2.35rem, 8.7vw) !important; } }
+
+/* Inicio · tabletas y portátiles chicas: el tablero de paquetes necesita ancho para sus tres contadores. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    main .grid:has(> #service-feature-visual) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    #service-feature-visual { padding: .8rem !important; }
+
+    #service-feature-visual .justify-between.items-center { letter-spacing: .06em; }
+}
+/* Inicio · vacantes: la etiqueta va arriba y el texto usa todo el ancho de la tarjeta. */
+#unete article > .flex.items-start.justify-between { flex-direction: column-reverse; gap: .75rem; }
+#unete article .space-y-3 svg { flex: 0 0 auto; }
+#unete .lg\:col-span-7 { display: flex; flex-direction: column; }
+#unete .lg\:col-span-7 > .grid:last-child { flex: 1; }
+#unete .rounded-2xl.bg-white\/10 { display: flex; align-items: center; padding: .8rem .9rem; }
+#unete .grid:has(> .rounded-2xl.bg-white\/10) { height: calc(100% - 1.9rem); }
+#unete .lg\:col-span-5 { align-self: start; }

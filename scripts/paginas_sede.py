@@ -223,18 +223,18 @@ def ficha(slug):
             {seccion_rx(s) if slug == 'haciendas' else ''}
             {seccion_antes(s)}
             <section class="sede-seccion sede-mes" id="este-mes" hidden></section>
-            <section class="sede-seccion sede-contacto" id="contacto">
+            <section class="sede-seccion sede-contacto acompana" id="contacto"><div class="acompana-dentro">
                 <div class="sede-foto" data-foto="equipo" hidden></div>
-                <img class="sede-contacto-gotilab" src="{p}assets/img/gotilab-saluda.webp" width="586" height="652" alt="" loading="lazy" decoding="async">
-                <div>
-                    <h2>¿Te quedó una duda?</h2>
+                <div class="acompana-goti"><img src="{p}assets/img/gotilab-telefono.webp" width="427" height="683" alt="" loading="lazy" decoding="async"></div>
+                <h2>¿Te quedó una duda?</h2>
+                <div class="acompana-texto">
                     <p>Escríbele al equipo de BIOS o llama a la sucursal. Abrimos WhatsApp con un mensaje listo y tú decides si lo envías.</p>
                     <p class="sede-resultados" data-resultados hidden></p>
                 </div>
-                <div class="sede-contacto-acciones">
+                <div class="acompana-accion">
                     {wa()}
                     <a class="secondary-button" href="tel:+52{s['phone'].replace('-', '')}"><i class="fa-solid fa-phone" aria-hidden="true"></i> Llamar al {s['phone']}</a>
-                </div>
+                </div></div>
             </section>
         </main>
 ''' + FOOT
@@ -247,7 +247,7 @@ def general():
     return dict(re.findall(r"(\w+): '([^']*)'", cuerpo))
 
 
-GOTILAB = '<div class="franja-local-gotilab" data-local="gotilab"><img src="assets/img/gotilab.webp" width="307" height="618" alt="" loading="lazy" decoding="async"></div>'
+GOTILAB = '<div class="franja-local-gotilab" data-local="gotilab"><img src="assets/img/gotilab-recibe.webp" width="482" height="656" alt="" loading="lazy" decoding="async"></div>'
 
 
 def aviso(g, h):
@@ -255,7 +255,7 @@ def aviso(g, h):
     return f'''
     <dialog class="aviso" data-aviso="haciendas" aria-labelledby="aviso-haciendas-titulo">
         <div class="aviso-dentro">
-            <div class="aviso-imagen"><img src="assets/img/gotilab-saluda.webp" width="586" height="652" alt="Gotilab, la mascota de BIOS, saludando con las dos manos" decoding="async"></div>
+            <div class="aviso-imagen"><img src="assets/img/gotilab-ubicacion.webp" width="430" height="680" alt="Gotilab, la mascota de BIOS, señalando un punto de mapa" decoding="async"></div>
             <div class="aviso-texto">
                 <p class="aviso-antes">{g['antes']}</p>
                 <h2 id="aviso-haciendas-titulo" tabindex="-1" autofocus>{g['titulo']}</h2>

@@ -2,7 +2,7 @@
 // (BIOS.gotilab). Responde con bios-asistente.js, el mismo motor y datos de la web; no guarda ni envía lo escrito.
 (() => {
     const B = window.BIOS;
-    const CARA = `<img src="${new URL('img/gotilab-cara.webp', document.currentScript.src)}" width="182" height="160" alt="" decoding="async">`;
+    const CARA = `<img src="${new URL('img/gotilab-cara.webp', document.currentScript.src)}" width="200" height="264" alt="" decoding="async">`;
     const esc = B.escapar;
     const formato = t => esc(t).replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>').replace(/_([^_\n]+)_/g, '<em>$1</em>').replace(/\n/g, '<br>');
     const visto = () => { try { return sessionStorage.getItem('bios_gotilab') === '1'; } catch (e) { return true; } }; // sin almacenamiento no se insiste

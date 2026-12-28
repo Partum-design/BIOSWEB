@@ -14,31 +14,33 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
-    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
+    <link rel="stylesheet" href="../assets/multipage.css?v=96aa62509c">
+    <link rel="stylesheet" href="../assets/compact.css?v=e09cbec829">
     <script src="../assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
-    <script src="../assets/site.js?v=6d9b69feaa" defer></script>
-    <link rel="stylesheet" href="../assets/polish.css?v=87982b3726">
+    <script src="../assets/site.js?v=3bead8b148" defer></script>
+    <link rel="stylesheet" href="../assets/polish.css?v=64e4494f14">
 </head>
 <body>
     <div class="page-shell">
         <header class="site-header"></header>
         <main class="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <section class="dark-panel p-6 lg:p-8 mb-6">
+            <section class="grid lg:grid-cols-[1.1fr_0.9fr] gap-6 items-stretch mb-6">
+            <div class="dark-panel p-6 lg:p-8 flex flex-col justify-center">
                 <span class="section-kicker !bg-white/10 !border-white/15 !text-cyan-100 mb-5"><i data-lucide="building-2" class="w-4 h-4"></i> Empresas B2B</span>
                 <h1 class="brand-type mobile-tight text-4xl lg:text-5xl font-black leading-none mb-4">Programas para empresas</h1>
                 <p class="text-blue-100 text-lg">Campañas de salud, cotizaciones empresariales, facturación y contacto directo con representantes.</p>
-            </section>
-            <figure class="page-visual mb-6">
+            </div>
+            <figure class="page-visual hero-foto">
                 <img src="../assets/img/lab-operations.webp" alt="Operación de laboratorio para programas empresariales BIOS">
                 <figcaption class="visual-caption">
                     <p>Salud ocupacional organizada</p>
                     <p>Campañas, paneles y seguimiento para equipos.</p>
                 </figcaption>
             </figure>
+            </section>
             <section class="grid lg:grid-cols-[0.9fr_1.1fr] gap-4 mb-6">
-                <div class="panel p-6 ghost-icon-host">
+                <div class="panel p-6 panel-goti">
                     <i data-lucide="building-2" class="w-8 h-8 text-blue-600 mb-4"></i>
                     <h2 class="brand-type text-3xl font-black text-[#0A1C2E]">Cotización para empresas</h2>
                     <p class="text-slate-500 mt-2">Solicita programas preventivos, campañas por sucursal o atención para colaboradores.</p>
@@ -46,7 +48,7 @@
                         <div class="rounded-lg border border-blue-100 bg-blue-50 p-4"><p class="font-black text-[#0A1C2E]">Campañas</p><p class="text-sm text-slate-500">Perfiles por equipo o sede.</p></div>
                         <div class="rounded-lg border border-blue-100 bg-blue-50 p-4"><p class="font-black text-[#0A1C2E]">Representante</p><p class="text-sm text-slate-500">Contacto comercial directo.</p></div>
                     </div>
-                    <i data-lucide="building-2" class="ghost-icon-mark" aria-hidden="true"></i>
+                    <img class="panel-goti-img" src="../assets/img/gotilab-bata.webp" width="327" height="760" alt="" loading="lazy" decoding="async">
                 </div>
                 <form id="company-form" class="panel p-6 grid gap-4">
                     <input class="field" id="company-name" type="text" placeholder="Empresa o razón social" required>
@@ -67,11 +69,11 @@
             </section>
 
             <section id="facturacion" class="grid lg:grid-cols-[0.9fr_1.1fr] gap-4">
-                <div class="dark-panel p-6 ghost-icon-host">
+                <div class="dark-panel p-6 panel-goti">
                     <span class="section-kicker !bg-white/10 !border-white/15 !text-cyan-100 mb-5"><i data-lucide="receipt-text" class="w-4 h-4"></i> Facturación</span>
                     <h2 class="brand-type text-4xl font-black leading-none mb-4">Facturación Picofi</h2>
                     <p class="text-blue-100">Envía tu solicitud de facturación y nuestro equipo de administración la procesará a la brevedad.</p>
-                    <i data-lucide="receipt-text" class="ghost-icon-mark" aria-hidden="true"></i>
+                    <img class="panel-goti-img" src="../assets/img/gotilab-aprueba.webp" width="396" height="658" alt="" loading="lazy" decoding="async">
                 </div>
                 <form id="billing-form" class="panel p-6 grid gap-4">
                     <div class="grid md:grid-cols-2 gap-4">

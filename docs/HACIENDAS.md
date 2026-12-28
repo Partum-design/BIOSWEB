@@ -59,15 +59,28 @@ Al entrar al inicio se abre la de Haciendas y, al cerrarla, la de la Campaña de
 
 ## Gotilab, la mascota
 
-| Imagen en `assets/img/` | Dónde sale |
+Poses originales con fondo transparente, en `assets/img/`. Cada una va donde su gesto dice algo:
+
+| Imagen | Dónde |
 |---|---|
-| `gotilab-saluda.webp` | Ventana de Haciendas y «¿Te quedó una duda?» de las fichas |
-| `gotilab.webp` | Ventana de Mujer, franja del inicio y Promociones |
-| `gotilab-optica.webp` | Panel de Servicios, en computadora |
-| `gotilab-rayos-x.webp` | Encabezado del directorio de estudios, desde tableta |
+| `gotilab-recibe.webp` | Franja de Haciendas en el inicio |
+| `gotilab-ubicacion.webp` | Ventana de Haciendas y encabezado de Sucursales |
+| `gotilab-enfermera.webp` | Ventana de Mujer y ayuda de la página Mujer |
+| `gotilab-saluda.webp` | Encabezado de Promociones |
+| `gotilab-lupa.webp` | Servicios: junto al buscador y cuando no hay resultados |
+| `gotilab-tubos.webp` | Directorio, fichas de laboratorio y panel de tecnología del inicio |
+| `gotilab-radiografia.webp` | Fichas de Rayos X |
+| `gotilab-telefono.webp` | Contacto de las sucursales y demás fichas |
+| `gotilab-mundo.webp` | Conócenos |
+| `gotilab-bata.webp` | Empresas |
+| `gotilab-medico.webp` | Médicos |
+| `gotilab-presenta.webp` | Encabezado de Únete |
+| `gotilab-aprueba.webp` | Bolsa de talento, facturación y Empresas |
 | `gotilab-cara.webp` | Botón y encabezado del chat |
 
-Se recortaron de capturas de pantalla. Cuando BIOS entregue los originales en PNG transparente, basta con reemplazar los archivos con el mismo nombre y proporción. La pose con equipo de rayos X no se usa en la ficha de Haciendas mientras BIOS no confirme que el área ya atiende. Una foto autorizada de recepción o del equipo ocupa el lugar de Gotilab en su sección.
+**Cómo ponerlo sin dejar huecos.** Usa el componente `.acompana` (`assets/polish.css`): decide según el ancho de su propio contenedor, no de la pantalla. En angosto, Gotilab va junto al título y el texto y el botón ocupan todo el ancho; con más espacio pasa a una columna lateral. Variantes: `.es-clara` y `.es-rosa`. En encabezados, `.hero-goti`; en paneles, `.panel-goti`. No lo coloques en una columna fija junto a un párrafo: eso partía el texto cada dos palabras.
+
+La pose con radiografía no se usa en la ficha de Haciendas mientras BIOS no confirme que el área ya atiende. Las de cirujano y paramédico no se usan: sugieren servicios que el sitio no ofrece. Una foto autorizada de recepción o del equipo ocupa el lugar de Gotilab en su sección.
 
 ## Fotos y videos pendientes
 

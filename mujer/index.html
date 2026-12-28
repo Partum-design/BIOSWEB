@@ -14,21 +14,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
-    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
+    <link rel="stylesheet" href="../assets/multipage.css?v=96aa62509c">
+    <link rel="stylesheet" href="../assets/compact.css?v=e09cbec829">
     <script src="../assets/estudios-data.js?v=0ac4beee66" defer></script>
     <script src="../assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
-    <script src="../assets/site.js?v=6d9b69feaa" defer></script>
-    <link rel="stylesheet" href="../assets/polish.css?v=87982b3726">
+    <script src="../assets/site.js?v=3bead8b148" defer></script>
+    <link rel="stylesheet" href="../assets/polish.css?v=64e4494f14">
 </head>
 <body>
     <div class="page-shell">
         <header class="site-header"></header>
 
         <main class="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <section class="grid lg:grid-cols-[0.95fr_1.05fr] gap-6 items-stretch mb-6">
-                <div class="dark-panel p-6 lg:p-8 relative overflow-hidden">
+            <section class="grid lg:grid-cols-[1.1fr_0.9fr] gap-6 items-stretch mb-6">
+                <div class="dark-panel p-6 lg:p-8 relative overflow-hidden flex flex-col justify-center">
                     <span class="section-kicker !bg-pink-500/20 !border-pink-200/20 !text-pink-100 mb-5"><i data-lucide="venus" class="w-4 h-4"></i> Campaña de la mujer</span>
                     <h1 class="brand-type mobile-tight text-4xl lg:text-5xl font-black leading-none mb-4">Campaña de la Mujer 2027</h1>
                     <p class="text-blue-100 text-lg leading-relaxed">Papanicolaou, colposcopia y cultivo vaginal en un solo paquete. Consulta la fecha de tu sucursal.</p>
@@ -87,18 +87,17 @@
                 </article>
             </section>
 
-            <section class="grid lg:grid-cols-[0.9fr_1.1fr] gap-4">
-                <div class="panel p-6">
-                    <span class="section-kicker mb-4"><i data-lucide="heart-pulse" class="w-4 h-4"></i> Estudios para la mujer</span>
-                    <div id="women-packages" class="grid gap-3"></div>
-                </div>
-
-                <aside class="panel p-6 grid gap-4 content-start self-start lg:sticky lg:top-40">
-                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">¿Tienes dudas?</h2>
-                    <p class="text-slate-600">Abre WhatsApp y escribe al equipo de BIOS. Tú decides si envías el mensaje.</p>
-                    <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a>
-                </aside>
+            <section class="panel p-6 mb-6">
+                <span class="section-kicker mb-4"><i data-lucide="heart-pulse" class="w-4 h-4"></i> Estudios para la mujer</span>
+                <div id="women-packages" class="women-lista"></div>
             </section>
+
+            <aside class="acompana es-rosa"><div class="acompana-dentro">
+                <div class="acompana-goti"><img src="../assets/img/gotilab-enfermera.webp" width="420" height="675" alt="" loading="lazy" decoding="async"></div>
+                <h2>¿Tienes dudas?</h2>
+                <div class="acompana-texto"><p>Abre WhatsApp y escribe al equipo de BIOS. Tú decides si envías el mensaje.</p></div>
+                <div class="acompana-accion"><a class="primary-button bios-contacto" target="_blank" rel="noopener" href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a></div>
+            </div></aside>
         </main>
     </div>
 

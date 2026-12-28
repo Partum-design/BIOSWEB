@@ -201,6 +201,16 @@ def bloque_sedes(item, p):
     return filas
 
 
+# Gotilab cambia según el tipo de estudio: (archivo, ancho, alto).
+GOTILAB = {'Laboratorio clínico': ('tubos', 413, 678), 'Rayos X': ('radiografia', 393, 677)}
+GOTILAB_GENERAL = ('telefono', 427, 683)
+
+
+def gotilab(item, p):
+    pose, ancho, alto = GOTILAB.get(item['catLabel'], GOTILAB_GENERAL)
+    return f'<img src="{p}assets/img/gotilab-{pose}.webp" width="{ancho}" height="{alto}" alt="" loading="lazy" decoding="async">'
+
+
 def study_page(item, related, catalogo):
     url = f"{SITE}/estudios/{item['s']}/"
     p = '../../'
@@ -247,11 +257,12 @@ def study_page(item, related, catalogo):
                     </section>
                     {kw}
                 </div>
-                <section class="panel estudio-block estudio-contacto">
+                <section class="acompana es-clara estudio-contacto"><div class="acompana-dentro">
+                    <div class="acompana-goti">{gotilab(item, p)}</div>
                     <h2>¿Tienes dudas?</h2>
-                    <p>Abre WhatsApp y escribe al equipo de BIOS. Tú decides si envías el mensaje.</p>
-                    <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="{e(WA_URL)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>{ETIQUETA}</span></a>
-                </section>
+                    <div class="acompana-texto"><p>Abre WhatsApp y escribe al equipo de BIOS. Tú decides si envías el mensaje.</p></div>
+                    <div class="acompana-accion"><a class="primary-button bios-contacto" target="_blank" rel="noopener" href="{e(WA_URL)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>{ETIQUETA}</span></a></div>
+                </div></section>
             </div>
             <section class="panel estudio-block estudio-related">
                 <h2>Otros estudios de {e(item['catLabel'].lower())}</h2>
@@ -301,7 +312,7 @@ def directory_page(items):
                     <a class="primary-button" href="{p}servicios/"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Filtrar por sucursal y precio</a>
                     <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="{e(WA_URL)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>{ETIQUETA}</span></a>
                 </div>
-                <img class="gotilab-directorio" src="{p}assets/img/gotilab-rayos-x.webp" width="564" height="774" alt="" decoding="async">
+                <img class="gotilab-directorio" src="{p}assets/img/gotilab-tubos.webp" width="413" height="678" alt="" decoding="async">
             </div>
             <div class="estudio-dir-tools">
                 <input id="dir-search" class="field" type="search" placeholder="Filtrar la lista: tiroides, orina, tórax..." aria-label="Filtrar estudios">

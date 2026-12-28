@@ -170,33 +170,36 @@ main .space-y-3>*+* { margin-top:0.6rem!important; }
 
 /* Main padding */
 .page-shell main.page-enter.max-w-7xl { padding-top:1.5rem!important; padding-bottom:2.5rem!important; }
-.page-shell main section { padding-block:0!important; }
+/* Las secciones con clase py-* conservan su separación; las demás la reciben de su rejilla. */
+.page-shell main section:where(:not([class*="py-"])) { padding-block:0!important; }
 .page-shell main.page-enter:not([class*="py-"]) > section:first-of-type { padding-top:clamp(1.5rem,3vw,2.5rem)!important; }
 .page-shell main.page-enter:not([class*="py-"]) > section:last-of-type { padding-bottom:clamp(2rem,4vw,3.5rem)!important; }
 
 /* Dark panel hero */
-.page-shell .dark-panel { padding:1.1rem 1.35rem!important; }
-.page-shell .dark-panel h1,
-.page-shell .dark-panel .brand-type.text-4xl,
-.page-shell .dark-panel .brand-type.text-5xl,
-.page-shell .dark-panel .brand-type.text-6xl,
-.page-shell .dark-panel .mobile-tight {
-    font-size: clamp(1.4rem,2.8vw,2rem)!important;
+.page-shell .dark-panel { padding:clamp(1.35rem,2.4vw,2.1rem)!important; }
+.page-shell .dark-panel h1 {
+    font-size: clamp(1.75rem,1.3rem + 1.7vw,2.6rem)!important;
     line-height:1.1!important;
-    margin-bottom:0.35rem!important;
+    margin-bottom:0.65rem!important;
 }
-.page-shell .dark-panel p { font-size:0.87rem!important; line-height:1.6!important; }
+.page-shell .dark-panel .brand-type.text-4xl:not(h1),
+.page-shell .dark-panel .brand-type.text-5xl:not(h1) {
+    font-size: clamp(1.4rem,2.4vw,1.9rem)!important;
+    line-height:1.15!important;
+    margin-bottom:0.5rem!important;
+}
+.page-shell .dark-panel p { font-size:1rem!important; line-height:1.6!important; }
 .page-shell .section-kicker { font-size:0.64rem!important; padding:0.3rem 0.7rem!important; margin-bottom:0.65rem!important; }
 
 /* Panel cards */
-.page-shell .panel.p-6 { padding:1rem!important; }
-.page-shell .panel.p-5 { padding:0.85rem!important; }
-.page-shell .panel h2.brand-type.text-4xl { font-size:clamp(1.15rem,1.7vw,1.45rem)!important; margin-bottom:0.5rem!important; }
-.page-shell .panel h2.brand-type.text-3xl { font-size:clamp(1.05rem,1.5vw,1.3rem)!important; margin-bottom:0.45rem!important; }
-.page-shell .panel h2.brand-type.text-2xl { font-size:clamp(0.95rem,1.3vw,1.15rem)!important; }
-.page-shell .panel h3.brand-type.text-2xl { font-size:clamp(0.95rem,1.3vw,1.15rem)!important; }
-.page-shell .panel p.text-lg { font-size:0.87rem!important; line-height:1.58!important; }
-.page-shell .panel p.text-xl { font-size:0.9rem!important; }
+.page-shell .panel.p-6 { padding:clamp(1.15rem,2vw,1.6rem)!important; }
+.page-shell .panel.p-5 { padding:1.1rem!important; }
+.page-shell .panel h2.brand-type.text-4xl { font-size:clamp(1.25rem,1.8vw,1.5rem)!important; margin-bottom:0.5rem!important; }
+.page-shell .panel h2.brand-type.text-3xl { font-size:clamp(1.25rem,1.8vw,1.5rem)!important; margin-bottom:0.5rem!important; }
+.page-shell .panel h2.brand-type.text-2xl { font-size:clamp(1.15rem,1.5vw,1.3rem)!important; }
+.page-shell .panel h3.brand-type.text-2xl { font-size:clamp(1.1rem,1.4vw,1.25rem)!important; }
+.page-shell .panel p.text-lg { font-size:1rem!important; line-height:1.6!important; }
+.page-shell .panel p.text-xl { font-size:1rem!important; }
 .page-shell .panel i.w-9.h-9 { width:2rem!important; height:2rem!important; margin-bottom:0.6rem!important; }
 
 /* page-visual height */
@@ -238,10 +241,11 @@ main .space-y-3>*+* { margin-top:0.6rem!important; }
 /* Primary / secondary buttons in sub-pages */
 .page-shell .primary-button,
 .page-shell .secondary-button {
-    min-height:38px!important;
-    padding:0.55rem 0.9rem!important;
-    font-size:0.82rem!important;
-    border-radius:8px!important;
+    min-height:46px!important;
+    padding:0.65rem 1.15rem!important;
+    font-size:0.92rem!important;
+    line-height:1.25;
+    border-radius:10px!important;
 }
 
 /* ── Sub-page dark-panel grid ── */
@@ -251,10 +255,10 @@ main .space-y-3>*+* { margin-top:0.6rem!important; }
 /* ══════════════════════════════════════════════════════════════
    BIOS-MAIN-HEADER PAGES (nuevo header global en otras páginas)
    ══════════════════════════════════════════════════════════════ */
-.bios-main-header ~ main h1 { font-size:clamp(1.4rem,2.5vw,2rem)!important; }
+.bios-main-header ~ main h1 { font-size:clamp(1.75rem,1.3rem + 1.7vw,2.6rem)!important; }
 .bios-main-header ~ main h2 { font-size:clamp(1.2rem,2vw,1.7rem)!important; }
 .bios-main-header ~ main h3 { font-size:clamp(1.0rem,1.5vw,1.3rem)!important; }
-.bios-main-header ~ main p:not([class])  { font-size:0.88rem!important; line-height:1.6!important; }
+.bios-main-header ~ main p:not([class])  { font-size:0.95rem!important; line-height:1.6!important; }
 .bios-main-header ~ main .services-section { padding-block:clamp(1.5rem,2.5vw,2.5rem)!important; }
 
 /* ══════════════════════════════════════════════════════════════
@@ -277,9 +281,5 @@ main .space-y-3>*+* { margin-top:0.6rem!important; }
     main .rounded-\[2\.5rem\],
     main .rounded-\[2rem\] { border-radius:0.85rem!important; }
 
-    .page-shell .dark-panel h1,
-    .page-shell .dark-panel .brand-type { font-size:1.35rem!important; }
-
-    .page-shell .panel.p-6 { padding:0.85rem!important; }
-    .page-shell .panel h2.brand-type { font-size:1.0rem!important; }
+    .page-shell .panel h2.brand-type { font-size:1.2rem!important; }
 }

@@ -1,0 +1,70 @@
+/* Únete a nosotros. Se apoya en los paneles, botones y campos del sitio; aquí solo va lo propio de la página. */
+.unete { display: grid; gap: clamp(2.25rem, 4.5vw, 3.75rem); }
+.unete section { min-width: 0; scroll-margin-top: 9.5rem; }
+.page-shell .unete section > h2 { margin: 0 0 1.15rem; font-family: Outfit, Inter, sans-serif; font-weight: 900; color: var(--bios-navy); font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2rem) !important; line-height: 1.15; }
+
+/* Encabezado */
+.unete-hero { background: #0a1c2e linear-gradient(120deg, #0a1c2e 20%, #16307a 65%, #2458b8); }
+.unete-hero > p { max-width: 36rem; }
+.unete-botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.unete-botones .primary-button { background: #fff; color: var(--bios-navy); }
+.unete-botones .primary-button:hover { background: #cffafe; }
+.unete-botones .secondary-button { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; }
+.unete-botones .secondary-button:hover { background: rgba(255, 255, 255, .12); }
+.unete-botones a:focus-visible { outline-color: #7dd3fc !important; }
+
+/* Vacantes */
+.unete-vacantes { display: grid; gap: 1.25rem; }
+.unete-vacante { display: flex; flex-direction: column; }
+.page-shell .unete-vacante h3 { margin: .85rem 0 .5rem; font-size: 1.4rem !important; line-height: 1.2; font-weight: 900; color: var(--bios-navy); }
+.unete-vacante > p { color: #475569; line-height: 1.6; }
+.unete-datos { margin: 1.25rem 0 1.5rem; }
+.unete-datos > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--bios-line); line-height: 1.5; }
+.unete-datos dt { color: #475569; }
+.unete-datos dd { color: var(--bios-navy); font-weight: 700; }
+.unete .boton-wa { background: #0b7a4b; }
+.unete .boton-wa:hover { background: #08613b; }
+.unete-vacante .boton-wa { margin-top: auto; }
+
+/* Lo que ofrecemos */
+.unete-ofrecemos { display: grid; gap: 1.1rem 2rem; }
+.unete-ofrecemos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .8rem; align-items: center; align-content: start; }
+.unete-ofrecemos svg { width: 1.35rem; height: 1.35rem; color: #1d4ed8; }
+.unete-ofrecemos strong { color: var(--bios-navy); font-weight: 800; }
+.unete-ofrecemos span { grid-column: 2; color: #475569; line-height: 1.5; }
+
+/* Postulación y contacto */
+.unete-aplicar { display: grid; gap: 1.25rem; }
+.page-shell .unete-aplicar h2 { margin: 0 0 1.25rem; font-weight: 900; }
+.unete-pasos { display: grid; gap: 1.25rem; margin-top: 1.1rem; }
+.unete-pasos li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .1rem 1rem; }
+.unete-pasos b { grid-row: 1 / 3; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #dbeafe; color: #1d4ed8; font-weight: 800; line-height: 1; }
+.unete-pasos strong { align-self: center; color: var(--bios-navy); font-weight: 800; line-height: 1.4; }
+.unete-pasos span { color: #475569; line-height: 1.55; }
+.unete-contacto { display: flex; flex-direction: column; }
+.unete-contacto .unete-datos { margin-top: .75rem; }
+.unete-contacto .unete-datos > div { grid-template-columns: 9rem minmax(0, 1fr); border-color: rgba(255, 255, 255, .18); }
+.unete-contacto dt { color: #bfdbfe; }
+.unete-contacto dd { color: #fff; font-variant-numeric: tabular-nums; }
+.unete-contacto .boton-wa { margin-top: auto; }
+
+/* Banco de talento */
+.unete-talento { display: grid; gap: 1.25rem; }
+.unete-form { display: grid; gap: 1rem; }
+.unete-form label { display: grid; gap: .35rem; color: var(--bios-navy); font-weight: 700; font-size: .92rem; }
+.unete-form .field { font-weight: 400; }
+.unete-form textarea { min-height: 7rem; resize: vertical; }
+.unete-form .primary-button { justify-self: start; }
+
+@media (min-width: 640px) {
+    .unete-ofrecemos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .unete-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .unete-form > :is(.ancho, p) { grid-column: 1 / -1; }
+}
+@media (min-width: 800px) { .unete-vacantes, .unete-aplicar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+    .unete-ofrecemos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .unete-talento { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+}
+@media (max-width: 639px) { .unete-botones > a, .unete .boton-wa, .unete-form .primary-button { width: 100%; } }
+@media (min-width: 1024px) { .page-shell .unete-talento .panel-goti-img { height: 18rem; margin-bottom: -6.5rem; } }

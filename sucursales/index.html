@@ -14,14 +14,14 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
-    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
+    <link rel="stylesheet" href="../assets/compact.css?v=e09cbec829">
+    <link rel="stylesheet" href="../assets/multipage.css?v=96aa62509c">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
     <script src="../assets/bios-horarios.js?v=6f7112fdbb" defer></script>
     <script src="../assets/bios-local.js?v=79b1f8d7bf" defer></script>
-    <script src="../assets/site.js?v=6d9b69feaa" defer></script>
+    <script src="../assets/site.js?v=3bead8b148" defer></script>
     <style>
         :root {
             --branch-ink: #071a2c;
@@ -406,31 +406,47 @@
 
         main.branches-page .branches-hero {
             width: min(100% - 48px, 1180px) !important;
-            min-height: 390px !important;
+            min-height: 0 !important;
             margin: 0 auto !important;
-            padding: 78px 0 58px !important;
-            gap: 56px !important;
-            align-items: end !important;
+            padding: 40px 0 0 !important;
+            gap: 0 32px !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            align-items: center !important;
         }
 
         main.branches-page .branches-title {
-            max-width: 660px !important;
+            max-width: none !important;
             margin: 0 !important;
-            font-size: clamp(3.3rem, 7vw, 6.9rem) !important;
-            line-height: .88 !important;
-            letter-spacing: -.035em !important;
+            font-size: clamp(2.1rem, 1.4rem + 2.9vw, 3.6rem) !important;
+            line-height: 1.04 !important;
         }
 
+        /* Cortes fijos: el título ocupa las mismas líneas antes y después de cargar la tipografía. */
+        main.branches-page .branches-title { white-space: nowrap; }
+        @media (min-width: 1024px) { main.branches-page .branches-title br { display: none; } }
+
         main.branches-page .branches-intro {
-            max-width: 390px !important;
-            margin: 0 0 4px auto !important;
-            font-size: 1rem !important;
+            max-width: 34rem !important;
+            margin: 18px 0 0 !important;
+            font-size: 1.05rem !important;
             line-height: 1.7 !important;
         }
 
         main.branches-page .branches-board-wrap {
             width: min(100% - 48px, 1180px) !important;
-            margin: 0 auto 110px !important;
+            margin: 0 auto !important;
+        }
+
+        main.branches-page .branches-goti {
+            display: block;
+            width: auto;
+            height: 230px;
+            margin: 0 64px 0 0;
+            align-self: end;
+        }
+
+        main.branches-page .branches-hero > div {
+            padding-bottom: 32px;
         }
 
         main.branches-page .branches-board {
@@ -456,8 +472,8 @@
 
         main.branches-page .console-top h2 {
             margin: 0 0 9px !important;
-            font-size: 2.25rem !important;
-            line-height: .94 !important;
+            font-size: 1.9rem !important;
+            line-height: 1.08 !important;
         }
 
         main.branches-page .console-top p {
@@ -512,14 +528,15 @@
 
         main.branches-page .branches-proof {
             width: min(100% - 48px, 1180px) !important;
-            margin: 0 auto 110px !important;
+            margin: 0 auto !important;
+            padding: 56px 0 72px !important;
             gap: 64px !important;
         }
 
         main.branches-page .proof-title {
             margin: 9px 0 0 !important;
-            font-size: clamp(2.25rem, 4.8vw, 4.25rem) !important;
-            line-height: .92 !important;
+            font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.5rem) !important;
+            line-height: 1.1 !important;
         }
 
         main.branches-page .proof-copy {
@@ -530,8 +547,7 @@
 
         @media (max-width: 980px) {
             main.branches-page .branches-hero {
-                min-height: auto !important;
-                padding: 60px 0 42px !important;
+                padding-top: 32px !important;
             }
 
             main.branches-page .branches-board {
@@ -556,21 +572,18 @@
             }
 
             main.branches-page .branches-hero {
-                padding: 48px 0 34px !important;
-                gap: 28px !important;
+                padding-top: 28px !important;
+                gap: 0 12px !important;
             }
 
-            main.branches-page .branches-title {
-                font-size: clamp(3rem, 15vw, 5rem) !important;
+            main.branches-page .branches-goti {
+                height: 128px;
+                margin: 0;
             }
 
             main.branches-page .branches-intro {
-                margin: 0 !important;
-                font-size: .9rem !important;
-            }
-
-            main.branches-page .branches-board-wrap {
-                margin-bottom: 74px !important;
+                margin: 14px 0 0 !important;
+                font-size: 1rem !important;
             }
 
             main.branches-page .branches-board {
@@ -589,7 +602,7 @@
             }
 
             main.branches-page .branches-proof {
-                margin-bottom: 74px !important;
+                padding: 40px 0 48px !important;
                 gap: 28px !important;
             }
         }
@@ -598,7 +611,7 @@
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
         }
     </style>
-    <link rel="stylesheet" href="../assets/polish.css?v=87982b3726">
+    <link rel="stylesheet" href="../assets/polish.css?v=64e4494f14">
 </head>
 <body>
     <div class="page-shell">
@@ -608,9 +621,10 @@
             <section class="branches-hero" aria-labelledby="branches-title">
                 <div>
                     <p class="branches-eyebrow">Red BIOS · Estado de México</p>
-                    <h1 class="branches-title" id="branches-title">Tu salud<br>empieza <em>cerca.</em></h1>
+                    <h1 class="branches-title" id="branches-title">Tu salud <br>empieza <em>cerca.</em></h1>
+                    <p class="branches-intro">Elige la sucursal que te quede mejor. Aquí ves <strong>cómo llegar, a quién llamar y qué estudios hacemos</strong> en cada una.</p>
                 </div>
-                <p class="branches-intro">Elige la sucursal que te quede mejor. Aquí ves <strong>cómo llegar, a quién llamar y qué estudios hacemos</strong> en cada una.</p>
+                <img class="branches-goti" src="../assets/img/gotilab-ubicacion.webp" width="430" height="680" alt="" decoding="async">
             </section>
 
             <section class="branches-board-wrap" aria-label="Mapa y directorio de sucursales">
@@ -633,7 +647,7 @@
                                 <span class="branches-kicker">Directorio de unidades</span>
                                 <span class="console-count" aria-label="6 sucursales">06</span>
                             </div>
-                            <h2 id="console-title">Encuentra tu<br>punto BIOS.</h2>
+                            <h2 id="console-title">Encuentra tu punto BIOS.</h2>
                             <p>Selecciona una unidad para verla en el mapa o abre la ruta para llegar directamente.</p>
                             <div class="zip-finder">
                                 <label for="zip-input">¿No sabes cuál te queda más cerca?</label>
@@ -673,7 +687,7 @@
                 <div>
                     <p class="proof-copy">Desde una visita preventiva hasta un estudio especializado, nuestro equipo está listo para recibirte en la unidad que elijas.</p>
                     <div class="proof-stats" aria-label="Datos de la red BIOS">
-                        <div class="proof-stat"><strong>06</strong><span>unidades<br>activas</span></div>
+                        <div class="proof-stat"><strong>6</strong><span>unidades<br>activas</span></div>
                         <div class="proof-stat"><strong>01</strong><span>nueva unidad<br>en Tultepec</span></div>
                         <div class="proof-stat"><strong>01</strong><span>ruta directa<br>por Google Maps</span></div>
                     </div>
