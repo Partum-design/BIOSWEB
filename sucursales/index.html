@@ -14,10 +14,13 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/compact.css?v=20261007">
-    <link rel="stylesheet" href="../assets/multipage.css?v=20261105">
+    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
+    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="../assets/site.js?v=20261105" defer></script>
+    <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="../assets/bios-campana.js?v=0971c64584" defer></script>
+    <script src="../assets/bios-horarios.js?v=6f7112fdbb" defer></script>
+    <script src="../assets/site.js?v=9eeebd68b8" defer></script>
     <style>
         :root {
             --branch-ink: #071a2c;
@@ -590,7 +593,7 @@
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
         }
     </style>
-    <link rel="stylesheet" href="../assets/polish.css?v=20261007">
+    <link rel="stylesheet" href="../assets/polish.css?v=366efee0b1">
 </head>
 <body>
     <div class="page-shell">
@@ -642,6 +645,19 @@
                         <div id="branch-list" class="branch-list"></div>
                     </aside>
                 </div>
+            </section>
+
+            <section class="branches-services" aria-labelledby="servicios-titulo">
+                <div class="branches-services-head">
+                    <div>
+                        <p class="proof-label">Servicios y horarios</p>
+                        <h2 class="proof-title" id="servicios-titulo">Qué se realiza <span>en cada unidad.</span></h2>
+                    </div>
+                    <label>Sucursal <select id="service-branch" class="field"></select></label>
+                </div>
+                <ul id="branch-services" class="sede-lista sede-servicios"></ul>
+                <p class="branches-services-note">Horarios con corte al <span id="service-date"></span>. Pueden cambiar: confirma antes de acudir.</p>
+                <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a>
             </section>
 
             <section class="branches-proof" aria-label="Cobertura de la red BIOS">
@@ -759,6 +775,26 @@
             focusBranch(index);
             result.innerHTML = `<strong>${branch.name}</strong>${branch.address}<a href="${branch.mapsUrl}" target="_blank" rel="noopener">Abrir ruta en Google Maps →</a>`;
         }
+
+        // Los 19 servicios por sucursal salen de assets/bios-horarios.js.
+        function renderServicios() {
+            const select = document.getElementById('service-branch');
+            if (!select.options.length) window.BIOS.sucursales.forEach(b => select.add(new Option(b.name, b.key)));
+            document.getElementById('service-date').textContent = window.BIOS.corte();
+            const orden = { si: 0, cita: 1, campana: 2, conf: 3, sin: 4, otra: 5, fuera: 6, no: 7 };
+            document.getElementById('branch-services').innerHTML = window.BIOS.servicios()
+                .map(s => ({ s, d: s.sedes.find(x => x.sede === select.value) })).sort((a, b) => orden[a.d.e] - orden[b.d.e])
+                .map(({ s, d }) => `<li class="sede-fila" data-estado="${d.e}" data-servicio="${s.id}"><strong>${s.nombre}</strong><em>${d.estado}</em>
+                    <div>${d.e === 'campana' ? '<a href="../mujer/#calendario">Ver fechas de la campaña</a>' : ''}${d.horario.map(h => `<span>${h}</span>`).join('')}${d.notas.map(n => `<small>${n}</small>`).join('')}</div></li>`).join('');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServicios();
+            const select = document.getElementById('service-branch');
+            const sync = () => { const b = shared().selected(); if (b) select.value = b.key; renderServicios(); };
+            select.addEventListener('change', renderServicios);
+            document.addEventListener('bios:branchchange', sync);
+            sync();
+        });
 
         renderBranches();
         document.getElementById('branch-search').addEventListener('input', event => renderBranches(event.target.value));

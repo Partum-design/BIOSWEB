@@ -1,6 +1,12 @@
 data/
 scripts/
+tests/
+docs/
+insumos-privados/
+reportes-privados/
+/PRODUCTION.md
 *.xlsx
 .claude/
 .vscode/
 .playwright-cli/
+.~lock.*#

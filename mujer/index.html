@@ -14,11 +14,13 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/multipage.css?v=20261105">
-    <link rel="stylesheet" href="../assets/compact.css?v=20261007">
-    <script src="../assets/estudios-data.js?v=20261113" defer></script>
-    <script src="../assets/site.js?v=20261105" defer></script>
-    <link rel="stylesheet" href="../assets/polish.css?v=20261007">
+    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
+    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
+    <script src="../assets/estudios-data.js?v=0ac4beee66" defer></script>
+    <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="../assets/bios-campana.js?v=0971c64584" defer></script>
+    <script src="../assets/site.js?v=9eeebd68b8" defer></script>
+    <link rel="stylesheet" href="../assets/polish.css?v=366efee0b1">
 </head>
 <body>
     <div class="page-shell">
@@ -28,195 +30,177 @@
             <section class="grid lg:grid-cols-[0.95fr_1.05fr] gap-6 items-stretch mb-6">
                 <div class="dark-panel p-6 lg:p-8 relative overflow-hidden">
                     <span class="section-kicker !bg-pink-500/20 !border-pink-200/20 !text-pink-100 mb-5"><i data-lucide="venus" class="w-4 h-4"></i> Campaña de la mujer</span>
-                    <h1 class="brand-type mobile-tight text-4xl lg:text-5xl font-black leading-none mb-4">Agenda salud preventiva</h1>
-                    <p class="text-blue-100 text-lg leading-relaxed">Colposcopías, Papanicolaou y cultivos ginecológicos con calendario fijo por unidad. Consulta requisitos y confirma tu cita por WhatsApp.</p>
-                    <div class="grid sm:grid-cols-3 gap-3 mt-6">
-                        <div class="metric p-4"><p class="text-2xl font-black">PAP</p><p class="text-xs uppercase font-black text-cyan-100">citología</p></div>
-                        <div class="metric p-4"><p class="text-2xl font-black">COLPO</p><p class="text-xs uppercase font-black text-cyan-100">con cita</p></div>
-                        <div class="metric p-4"><p class="text-2xl font-black">5</p><p class="text-xs uppercase font-black text-cyan-100">unidades activas</p></div>
+                    <h1 class="brand-type mobile-tight text-4xl lg:text-5xl font-black leading-none mb-4">Campaña de la Mujer 2027</h1>
+                    <p class="text-blue-100 text-lg leading-relaxed">Papanicolaou, colposcopia y cultivo vaginal en un solo paquete. Consulta la fecha de tu sucursal.</p>
+                    <div class="grid sm:grid-cols-2 gap-3 mt-6">
+                        <div class="metric p-4"><p class="text-2xl font-black" id="campaign-price">$650 MXN</p><p class="text-xs uppercase font-black text-cyan-100">paquete completo</p></div>
+                        <div class="metric campaign-booking">Agenda en recepción con $100</div>
                     </div>
                     <div id="campaign-status-banner" class="campaign-status-banner mt-6"></div>
                 </div>
                 <figure class="page-visual min-h-[340px]">
                     <img src="../assets/img/lab-women.webp" alt="Atención preventiva para mujeres en Laboratorios BIOS">
                     <figcaption class="visual-caption">
-                        <p>Prevención con cita</p>
-                        <p>Te confirmamos preparación, horarios y forma de pago antes de acudir.</p>
+                        <p>Prevención cerca de ti</p>
+                        <p>Confirma la preparación y el horario antes de acudir.</p>
                     </figcaption>
                 </figure>
             </section>
 
-            <section class="panel p-6 lg:p-8 mb-6" id="calendario">
-                <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <section class="panel p-6 lg:p-8 mb-6" id="calendario" aria-labelledby="calendario-titulo">
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
                     <div>
-                        <span class="section-kicker mb-3"><i data-lucide="calendar-heart" class="w-4 h-4"></i> Calendario oficial</span>
-                        <h2 class="brand-type text-3xl font-black text-[#0A1C2E]">Campaña de colposcopías — Septiembre a Diciembre 2026</h2>
-                        <p class="text-slate-500 mt-2 max-w-2xl">Cada unidad tiene un día fijo al mes para la jornada de colposcopía. Presenta tu cita confirmada por WhatsApp y llega con la preparación indicada.</p>
+                        <span class="section-kicker mb-3"><i data-lucide="calendar-heart" class="w-4 h-4"></i> Calendario</span>
+                        <h2 id="calendario-titulo" class="brand-type text-3xl font-black text-[#0A1C2E]">Fechas de enero a marzo de 2027</h2>
+                        <p class="text-slate-600 mt-2 max-w-2xl">Confirma la fecha y el horario con tu sucursal antes de acudir.</p>
+                    </div>
+                    <div class="catalog-filters">
+                        <label>Sucursal <select id="campaign-branch" class="field"><option value="">Todas</option></select></label>
+                        <label>Mes <select id="campaign-month" class="field"><option value="">Todos</option></select></label>
                     </div>
                 </div>
+                <p id="campaign-next" class="campaign-next" role="status"></p>
                 <div id="campaign-calendar-grid" class="campaign-calendar-grid"></div>
                 <div class="campaign-legend mt-5">
                     <span><i class="legend-dot legend-today"></i> Hoy</span>
                     <span><i class="legend-dot legend-next"></i> Próxima fecha</span>
-                    <span><i class="legend-dot legend-done"></i> Jornada realizada</span>
+                    <span><i class="legend-dot legend-done"></i> Fecha pasada</span>
                 </div>
             </section>
 
             <section class="grid lg:grid-cols-3 gap-4 mb-6">
                 <article class="panel p-6">
+                    <i data-lucide="list-checks" class="w-8 h-8 text-pink-600 mb-4"></i>
+                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">Qué incluye</h2>
+                    <ul id="campaign-includes" class="estudio-list mt-2"><li>Papanicolaou</li><li>Colposcopia</li><li>Cultivo vaginal</li></ul>
+                </article>
+                <article class="panel p-6">
                     <i data-lucide="clipboard-check" class="w-8 h-8 text-pink-600 mb-4"></i>
-                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">Requisitos</h2>
-                    <p class="text-slate-500 mt-2">Abstinencia sexual de 3 días, no usar óvulos ni duchas vaginales, no estar menstruando y aseo normal. Confirmamos indicaciones específicas al agendar.</p>
+                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">Preparación</h2>
+                    <p id="campaign-prep" class="text-slate-600 mt-2">Confirma la preparación con el equipo de BIOS.</p>
                 </article>
                 <article class="panel p-6">
-                    <i data-lucide="calendar-heart" class="w-8 h-8 text-pink-600 mb-4"></i>
-                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">Agenda</h2>
-                    <p class="text-slate-500 mt-2">Colposcopía, Papanicolaou y cultivo vaginal se coordinan con horario disponible el día de campaña de tu unidad, o entre semana en sucursales A y B.</p>
-                </article>
-                <article class="panel p-6">
-                    <i data-lucide="credit-card" class="w-8 h-8 text-pink-600 mb-4"></i>
-                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">Pago en sucursal</h2>
-                    <p class="text-slate-500 mt-2">Liquidas tu estudio directamente en tu unidad el día de la cita. Confirmamos formas de pago al agendar.</p>
+                    <i data-lucide="calendar-check" class="w-8 h-8 text-pink-600 mb-4"></i>
+                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">Cómo agendar</h2>
+                    <p class="text-slate-600 mt-2"><strong>Agenda en recepción con $100</strong></p>
+                    <p class="text-slate-600 mt-2">En Las Haciendas la atención es en segunda planta: es necesario subir escaleras.</p>
                 </article>
             </section>
 
             <section class="grid lg:grid-cols-[0.9fr_1.1fr] gap-4">
                 <div class="panel p-6">
-                    <span class="section-kicker mb-4"><i data-lucide="heart-pulse" class="w-4 h-4"></i> Estudios disponibles</span>
+                    <span class="section-kicker mb-4"><i data-lucide="heart-pulse" class="w-4 h-4"></i> Estudios para la mujer</span>
                     <div id="women-packages" class="grid gap-3"></div>
                 </div>
 
-                <form id="woman-form" class="panel p-6 grid gap-4 content-start self-start lg:sticky lg:top-40">
-                    <input class="field" id="woman-name" type="text" placeholder="Nombre completo" required>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <input class="field" id="woman-phone" type="tel" placeholder="WhatsApp" required>
-                        <select class="field" id="woman-service"></select>
-                    </div>
-                    <select class="field" id="woman-branch">
-                        <option value="">Sucursal de interés</option>
-                        <option>Tepojaco</option>
-                        <option>Tepalcapa</option>
-                        <option>Joya</option>
-                        <option>Haciendas</option>
-                        <option>Cantú</option>
-                        <option>Tultepec</option>
-                    </select>
-                    <textarea class="field" id="woman-message" rows="4" placeholder="Horario preferido o dudas sobre requisitos"></textarea>
-                    <button class="primary-button" type="submit"><i data-lucide="calendar-check" class="w-4 h-4"></i> Solicitar agenda</button>
-                    <p id="woman-status" class="text-sm text-slate-500"></p>
-                </form>
+                <aside class="panel p-6 grid gap-4 content-start self-start lg:sticky lg:top-40">
+                    <h2 class="brand-type text-2xl font-black text-[#0A1C2E]">¿Tienes dudas?</h2>
+                    <p class="text-slate-600">Abre WhatsApp y escribe al equipo de BIOS. Tú decides si envías el mensaje.</p>
+                    <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a>
+                </aside>
             </section>
         </main>
     </div>
 
     <script>
-        let CAMPAIGN = null;
-        const MONTH_LABELS = { 9: 'Sep', 10: 'Oct', 11: 'Nov', 12: 'Dic' };
+        // Fechas y reglas: assets/bios-campana.js. Precio, incluidos y preparación: paquete COLPO del catálogo.
+        const CAMPAIGN = () => window.BIOS_CAMPANA;
+        const nameOf = sede => window.BIOS.SEDES[sede];
+        const joinNames = events => window.BIOS.lista(events.map(event => nameOf(event.sede)));
 
-        function renderCampaignBanner() {
+        function renderPackage() {
+            const item = window.BIOS.porClave(CAMPAIGN().datos.clave);
+            if (!item) return;
+            document.getElementById('campaign-price').textContent = window.BIOS.precio(item);
+            document.getElementById('campaign-includes').innerHTML = item.inc.map(name => `<li>${window.BIOS.escapar(name)}</li>`).join('');
+            document.getElementById('campaign-prep').textContent = `${item.prep}.`;
+        }
+
+        function renderBanner() {
             const el = document.getElementById('campaign-status-banner');
-            if (!CAMPAIGN || !el) return;
-            const status = CAMPAIGN.status();
-            if (status.active && status.todayEvent) {
-                el.className = 'campaign-status-banner is-today';
-                el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Hoy es la jornada de colposcopía en <strong>${status.todayEvent.branch}</strong>. Ven con tu cita confirmada.</span>`;
-            } else if (status.active && status.nextEvent) {
-                el.className = 'campaign-status-banner is-upcoming';
-                el.innerHTML = `<i class="fa-solid fa-calendar-day"></i><span>Próxima jornada: <strong>${CAMPAIGN.formatDate(status.nextEvent.date)} en ${status.nextEvent.branch}</strong>.</span>`;
-            } else {
-                el.className = 'campaign-status-banner is-closed';
-                el.innerHTML = `<i class="fa-solid fa-calendar"></i><span>La campaña Septiembre-Diciembre 2026 concluyó. Escríbenos para conocer la próxima fecha disponible.</span>`;
-            }
+            const { hoy, proximas } = CAMPAIGN().estado();
+            const [kind, icon, html] = hoy.length
+                ? ['is-today', 'fa-circle-check', `Hoy hay campaña en <strong>${joinNames(hoy)}</strong>. Confirma antes de acudir.`]
+                : proximas.length
+                    ? ['is-upcoming', 'fa-calendar-day', `Próxima fecha: <strong>${CAMPAIGN().larga(proximas[0].fecha)} en ${joinNames(proximas)}</strong>.`]
+                    : ['is-closed', 'fa-calendar', 'Ya no quedan fechas de este periodo. Pregunta al equipo por las nuevas fechas.'];
+            el.className = `campaign-status-banner mt-6 ${kind}`;
+            el.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i><span>${html}</span>`;
         }
 
-        function renderCampaignCalendar() {
-            const grid = document.getElementById('campaign-calendar-grid');
-            if (!CAMPAIGN || !grid) return;
-            const status = CAMPAIGN.status();
-            const now = new Date();
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        function dateCell(event, status) {
+            const state = CAMPAIGN().situacion(event, status.ahora);
+            const isNext = state === 'proxima' && status.proxima && status.proxima.fecha === event.fecha;
+            const [css, label] = state === 'hoy' ? ['today', 'Hoy'] : isNext ? ['next', 'Próxima'] : state === 'pasada' ? ['done', 'Pasada'] : ['future', ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][CAMPAIGN().diaSemana(event.fecha)]];
+            const [day, month] = CAMPAIGN().corta(event.fecha).split(' ');
+            return `<li class="campaign-date-cell state-${css}" ${state === 'hoy' ? 'aria-current="date"' : ''}>
+                <time datetime="${event.fecha}" aria-label="${CAMPAIGN().larga(event.fecha)}${css === 'future' ? '' : `, ${label.toLowerCase()}`}">
+                    <span class="campaign-date-month">${month}</span><span class="campaign-date-day">${day}</span><span class="campaign-date-state">${label}</span>
+                </time></li>`;
+        }
 
-            grid.innerHTML = CAMPAIGN.units.map(unit => {
-                const cells = unit.dates.map(d => {
-                    const date = new Date(d.year, d.month - 1, d.day);
-                    let state = 'future';
-                    if (date.getTime() === today.getTime()) state = 'today';
-                    else if (date < today) state = 'done';
-                    else if (status.nextEvent && date.getTime() === status.nextEvent.date.getTime() && state !== 'today') state = 'next';
-                    return `
-                        <div class="campaign-date-cell state-${state}">
-                            <p class="campaign-date-month">${MONTH_LABELS[d.month]}</p>
-                            <p class="campaign-date-day">${d.day}</p>
-                            <p class="campaign-date-state">${state === 'today' ? 'Hoy' : state === 'next' ? 'Próxima' : state === 'done' ? 'Realizada' : '2026'}</p>
-                        </div>
-                    `;
-                }).join('');
-                return `
-                    <div class="campaign-unit-card">
-                        <div class="campaign-unit-head">
-                            <i data-lucide="map-pin" class="w-4 h-4"></i>
-                            <strong>${unit.branch}</strong>
-                        </div>
-                        <div class="campaign-unit-dates">${cells}</div>
-                    </div>
-                `;
+        function renderCalendar() {
+            const branch = document.getElementById('campaign-branch').value;
+            const month = document.getElementById('campaign-month').value;
+            const { datos, SIN_FECHAS } = CAMPAIGN();
+            const units = branch ? [branch] : Object.keys(datos.sedes);
+            document.getElementById('campaign-calendar-grid').innerHTML = units.map(sede => {
+                const status = CAMPAIGN().estado({ sede });
+                const events = CAMPAIGN().eventos({ sede, mes: month });
+                const weekly = datos.sedes[sede].semanal;
+                const body = status.sinFechas ? `<p class="campaign-unit-note">${SIN_FECHAS}</p>`
+                    : `${weekly ? `<p class="campaign-unit-note"><strong>${weekly.texto}, ${weekly.inicio} a ${weekly.fin}.</strong> Confirma con la sucursal.</p>` : ''}
+                       <ul class="campaign-unit-dates">${events.map(event => dateCell(event, status)).join('')}</ul>
+                       ${status.agotada ? '<p class="campaign-unit-note">Ya no quedan fechas. Pregunta por las nuevas.</p>' : ''}`;
+                return `<section class="campaign-unit-card" data-sede="${sede}" aria-label="${nameOf(sede)}">
+                    <h3 class="campaign-unit-head"><i data-lucide="map-pin" class="w-4 h-4"></i><strong>${nameOf(sede)}</strong></h3>${body}</section>`;
             }).join('');
-            lucide.createIcons();
+
+            const status = CAMPAIGN().estado({ sede: branch || undefined });
+            const where = branch ? ` en ${nameOf(branch)}` : '';
+            document.getElementById('campaign-next').textContent = status.sinFechas ? `${nameOf(branch)}: ${SIN_FECHAS}.`
+                : status.agotada ? `Ya no quedan fechas de este periodo${where}. Pregunta al equipo por las nuevas fechas.`
+                    : `${status.hoy.length ? `Hoy hay campaña en ${joinNames(status.hoy)}. ` : ''}${status.proxima ? `Próxima fecha: ${CAMPAIGN().larga(status.proxima.fecha)} en ${joinNames(status.proximas)}.` : ''}`;
+            if (window.lucide) lucide.createIcons();
         }
 
-        // Estudios para la mujer, filtrados por la sucursal elegida en el header.
-        const WOMEN_PATTERN = /papanicolaou|colposcop|vaginal|mastograf|mamario|transvaginal|vph|obstetric|hormonal completo femenino|ginecolog/i;
+        // Estudios para la mujer, filtrados por la sucursal elegida en el encabezado.
+        const WOMEN_PATTERN = /papanicolaou|colposcop|vaginal|mastograf|mamari|transvaginal|vph|obstetric|hormonal completo femenino|ginecol/i;
 
         function renderPackages() {
-            const all = (window.BIOS_ESTUDIOS || []).filter(item => item.campaign || WOMEN_PATTERN.test(item.n));
-            const branches = window.BIOS_BRANCHES;
-            const branch = branches && branches.selected();
-            const women = branches ? all.filter(branches.offers) : all;
-            const wrap = document.getElementById('women-packages');
-            const select = document.getElementById('woman-service');
-            const money = value => value != null ? value.toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }) : 'Consultar';
-            const days = item => (item.dl || 'consultar entrega').replace(/^Mismo/, 'mismo');
-            if (wrap) {
-                const note = branch
-                    ? `<p class="women-branch-note"><i data-lucide="map-pin" class="w-4 h-4"></i> Disponibles en <strong>${branch.name}</strong>${all.length > women.length ? ` · ${all.length - women.length} más en otras sucursales` : ''}</p>`
-                    : '';
-                wrap.innerHTML = note + (women.length ? women.map(item => `
-                    <div class="women-package">
-                        <div class="min-w-0">
-                            <p class="font-black text-[#0A1C2E]">${item.n.replace(/\s+/g, ' ')}</p>
-                            <p class="text-sm text-slate-500 mt-1">Entrega: ${days(item)}${item.campaign ? ' · Campaña mujer' : ''}</p>
-                        </div>
-                        <strong class="text-pink-700 whitespace-nowrap">${money(item.price)}</strong>
-                    </div>
-                `).join('') : '<p class="text-slate-500">Esta sucursal no realiza estudios de la campaña. Elige otra sucursal en el menú superior.</p>');
-            }
-            if (select) {
-                select.innerHTML = women.map(item => `<option>${item.n.replace(/\s+/g, ' ')}</option>`).join('') + '<option>Consultar requisitos</option>';
-            }
-            const branchSelect = document.getElementById('woman-branch');
-            if (branchSelect && branch) branchSelect.value = branch.key;
+            const all = (window.BIOS_ESTUDIOS || []).filter(item => !item.ext && (item.campaign || WOMEN_PATTERN.test(item.n)));
+            const branch = window.BIOS_BRANCHES.selected();
+            const women = all.filter(window.BIOS_BRANCHES.offers).sort((a, b) => !!b.campaign - !!a.campaign);
+            const note = branch ? `<p class="women-branch-note"><i data-lucide="map-pin" class="w-4 h-4"></i> Estudios de <strong>${branch.name}</strong>${all.length > women.length ? ` · ${all.length - women.length} más en otras sucursales` : ''}</p>` : '';
+            document.getElementById('women-packages').innerHTML = note + women.map(item => `
+                <a class="women-package" href="../estudios/${item.s}/">
+                    <span class="min-w-0">
+                        <strong class="font-black text-[#0A1C2E]">${window.BIOS.escapar(item.n)}</strong>
+                        <small class="block text-sm text-slate-600 mt-1">Entrega: ${item.dl}${item.campaign ? ' · Con calendario de campaña' : ''}</small>
+                    </span>
+                    <strong class="text-pink-700 whitespace-nowrap">${window.BIOS.precio(item)}</strong>
+                </a>`).join('');
             if (window.lucide) lucide.createIcons();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            CAMPAIGN = window.BIOS_WOMEN_CAMPAIGN;
-            document.getElementById('woman-form').addEventListener('submit', event => {
-                event.preventDefault();
-                const name = document.getElementById('woman-name').value.trim();
-                const phone = document.getElementById('woman-phone').value.trim();
-                const service = document.getElementById('woman-service').value;
-                const branch = document.getElementById('woman-branch').value;
-                const message = document.getElementById('woman-message').value.trim();
-                const text = `Hola Laboratorios BIOS, quiero información de la campaña de la mujer.%0A%0ANombre: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone)}%0AServicio: ${encodeURIComponent(service)}%0ASucursal: ${encodeURIComponent(branch)}%0ADetalles: ${encodeURIComponent(message)}`;
-                document.getElementById('woman-status').textContent = 'Abriremos WhatsApp para confirmar requisitos y agenda.';
-                window.open(`https://wa.me/525537285981?text=${text}`, '_blank');
-            });
+            const branchSelect = document.getElementById('campaign-branch');
+            const monthSelect = document.getElementById('campaign-month');
+            Object.keys(CAMPAIGN().datos.sedes).forEach(sede => branchSelect.add(new Option(nameOf(sede), sede)));
+            CAMPAIGN().datos.meses.forEach(mes => monthSelect.add(new Option(CAMPAIGN().nombreMes(mes), mes)));
+            document.getElementById('calendario-titulo').textContent = `Fechas de ${CAMPAIGN().datos.periodo}`;
+            [branchSelect, monthSelect].forEach(select => select.addEventListener('change', renderCalendar));
 
-            renderCampaignBanner();
-            renderCampaignCalendar();
-            renderPackages();
-            document.addEventListener('bios:branchchange', renderPackages);
-            lucide.createIcons();
+            const syncBranch = () => {
+                const branch = window.BIOS_BRANCHES.selected();
+                branchSelect.value = branch ? branch.key : '';
+                renderCalendar();
+                renderPackages();
+            };
+            renderPackage();
+            renderBanner();
+            syncBranch();
+            document.addEventListener('bios:branchchange', syncBranch);
         });
     </script>
 </body>

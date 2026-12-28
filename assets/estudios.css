@@ -18,12 +18,21 @@
 
 .estudio-side { display: grid; gap: 1.25rem; }
 .estudio-block { padding: 1.5rem; }
+.page-shell main .estudio-block { padding-block: 1.5rem !important; } /* compact.css anula el relleno vertical de las secciones */
 .estudio-block h2 { font-family: Outfit, Inter, sans-serif; font-weight: 900; font-size: 1.25rem; color: #0A1C2E; margin-bottom: .75rem; display: flex; align-items: center; gap: .5rem; }
 .estudio-block p { color: #475569; line-height: 1.65; }
 .estudio-list { display: grid; gap: .5rem; }
 .estudio-list li { display: flex; gap: .5rem; align-items: flex-start; color: #334155; font-weight: 600; }
 .estudio-list li svg { flex: none; margin-top: .2rem; color: #2563eb; }
-.estudio-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.estudio-contacto { align-self: start; }
+.estudio-contacto .primary-button { width: 100%; margin-top: 1rem; }
+.estudio-campana { display: grid; gap: .25rem; border-radius: 16px; background: rgba(244,114,182,.16); padding: 1rem; }
+.estudio-campana .estudio-link { margin-top: 0; color: #fbcfe8; }
+@media (min-width: 861px) {
+  .estudio-side { grid-column: 2; grid-row: 1 / span 2; }
+  .estudio-contacto { grid-column: 1; grid-row: 2; }
+  .estudio-grid { grid-template-rows: auto 1fr; }
+}
 .estudio-note { display: flex; gap: .5rem; align-items: flex-start; margin-top: .9rem; font-size: .85rem; background: #fffbeb; border: 1px solid #fde68a; color: #92400e !important; border-radius: 12px; padding: .65rem .8rem; }
 .estudio-note svg { flex: none; margin-top: .15rem; }
 .estudio-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1rem; font-weight: 800; color: #1d4ed8; text-decoration: none; }
@@ -51,6 +60,5 @@
   .estudio-page { width: calc(100% - 2rem); }
   .estudio-hero { padding: 1.4rem; }
   .estudio-facts { grid-template-columns: 1fr; }
-  .estudio-branches { grid-template-columns: 1fr; }
   .estudio-actions .primary-button { width: 100%; justify-content: center; }
 }

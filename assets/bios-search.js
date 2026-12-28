@@ -171,15 +171,23 @@
         const phons = terms.map(phonetic);
         const phrase = normalize(query);
 
+        // Cada palabra del índice se compara una sola vez por término: se repite en muchos estudios.
+        const memo = terms.map(() => new Map());
+        const compare = (i, entry) => {
+            let s = memo[i].get(entry.token);
+            if (s === undefined) memo[i].set(entry.token, s = tokenScore(terms[i], phons[i], entry));
+            return s;
+        };
+
         const results = [];
         index.forEach(doc => {
             let total = 0;
             let matched = 0;
             let exactHits = 0;
-            terms.forEach((q, i) => {
+            terms.forEach((_, i) => {
                 let best = 0;
                 for (const entry of doc.entries) {
-                    const s = tokenScore(q, phons[i], entry) * entry.weight;
+                    const s = compare(i, entry) * entry.weight;
                     if (s > best) best = s;
                     if (best >= 1) break;
                 }
@@ -233,12 +241,48 @@
             { text: item.n, weight: 1 },
             { text: item.c, weight: 0.97 },
             { text: item.catLabel, weight: 0.9 },
-            { text: item.prep, weight: 0.6 },
-            // Sinónimos de la columna Descripción del Excel y estudios incluidos en paquetes.
+            // Sinónimos del catálogo y estudios incluidos en paquetes. La preparación no se indexa.
             { text: item.k || '', weight: 0.68 },
             { text: (item.inc || []).join(' '), weight: 0.62 },
         ]);
         return catalogIndex;
+    }
+
+    // Sin separadores: «tac crans» encuentra TAC.CRANS sin confundir claves distintas.
+    const compact = text => normalize(text).replace(/ /g, '');
+
+    let exactIndex = null;
+    let exactSource = null;
+    function exactCatalog() {
+        const data = window.BIOS_ESTUDIOS || [];
+        if (exactSource !== data) {
+            exactSource = data;
+            exactIndex = data.map(item => ({
+                item, raw: item.c.toLowerCase(), code: compact(item.c), name: normalize(item.n), alias: new Set((item.k || '').split('; ').map(normalize)),
+            }));
+        }
+        return exactIndex;
+    }
+
+    // Prioridad de las coincidencias exactas: 5 clave, 4 clave sin separadores, 3 nombre, 2 alias.
+    function exactMatches(query) {
+        const raw = query.trim().toLowerCase();
+        const phrase = normalize(query);
+        const code = compact(query);
+        if (!phrase) return [];
+        return exactCatalog().map(e => ({ item: e.item, rank: e.raw === raw ? 5 : e.code === code ? 4 : e.name === phrase ? 3 : e.alias.has(phrase) ? 2 : 0 }))
+            .filter(r => r.rank).sort((a, b) => b.rank - a.rank);
+    }
+
+    function searchCatalog(query, options) {
+        const exact = exactMatches(query);
+        const found = new Set(exact.map(r => r.item));
+        // A igual coincidencia, el catálogo vigente va antes que los servicios previos («ext»).
+        const fuzzy = search(catalog(), query, options).filter(r => !found.has(r.item));
+        return [
+            ...exact.map(r => ({ ...r, score: 10 + r.rank, exact: true, size: r.item.n.length })),
+            ...fuzzy.filter(r => !r.item.ext), ...fuzzy.filter(r => r.item.ext),
+        ];
     }
 
     window.BiosSearch = {
@@ -246,7 +290,9 @@
         createIndex,
         search,
         suggest,
-        searchCatalog: (query, options) => search(catalog(), query, options),
+        compact,
+        exactMatches,
+        searchCatalog,
         suggestCatalog: query => suggest(catalog(), query),
     };
 })();

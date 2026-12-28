@@ -14,12 +14,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/multipage.css?v=20261105">
-    <link rel="stylesheet" href="../assets/compact.css?v=20261007">
-    <script src="../assets/site.js?v=20261105" defer></script>
-    <script src="../assets/estudios-data.js?v=20261113" defer></script>
-    <script src="../assets/bios-search.js?v=4" defer></script>
-    <link rel="stylesheet" href="../assets/polish.css?v=20261103">
+    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
+    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
+    <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="../assets/bios-campana.js?v=0971c64584" defer></script>
+    <script src="../assets/site.js?v=9eeebd68b8" defer></script>
+    <script src="../assets/bios-horarios.js?v=6f7112fdbb" defer></script>
+    <script src="../assets/estudios-data.js?v=0ac4beee66" defer></script>
+    <script src="../assets/bios-search.js?v=c6659e0de8" defer></script>
+    <link rel="stylesheet" href="../assets/polish.css?v=366efee0b1">
 </head>
 <body>
     <div class="page-shell">
@@ -31,17 +34,17 @@
                     <div class="dark-panel services-summary-card p-6 lg:p-8">
                         <span class="section-kicker !bg-white/10 !border-white/15 !text-cyan-100 mb-5"><i data-lucide="microscope" class="w-4 h-4"></i> Catálogo BIOS</span>
                         <h1 class="brand-type mobile-tight text-4xl lg:text-5xl font-black leading-none mb-5">Estudios y precios</h1>
-                        <p class="text-blue-100 text-lg leading-relaxed mb-6">Catálogo completo de laboratorio, gabinete, imagen y estudios especiales. Filtra por categoría, sucursal o precio y cotiza por WhatsApp en un toque.</p>
+                        <p class="text-blue-100 text-lg leading-relaxed mb-6">Catálogo completo de laboratorio, gabinete, imagen y estudios especiales. Busca por nombre, clave o componente y filtra por sucursal, tipo y sección.</p>
                         <div class="grid sm:grid-cols-3 gap-3">
                             <div class="metric p-4"><p class="text-3xl font-black" id="total-services">0</p><p class="text-xs uppercase font-black text-cyan-100">estudios</p></div>
-                            <div class="metric p-4"><p class="text-3xl font-black" id="total-categories">0</p><p class="text-xs uppercase font-black text-cyan-100">categorías</p></div>
+                            <div class="metric p-4"><p class="text-3xl font-black" id="total-categories">0</p><p class="text-xs uppercase font-black text-cyan-100">secciones</p></div>
                             <div class="metric p-4"><p class="text-3xl font-black">6</p><p class="text-xs uppercase font-black text-cyan-100">sucursales</p></div>
                         </div>
                         <a href="../mujer/" class="services-campaign-callout">
                             <span class="services-campaign-callout-icon"><i data-lucide="venus" class="w-4 h-4"></i></span>
                             <span>
                                 <strong>Campaña de la mujer</strong>
-                                <small>Colposcopías y Papanicolaou por unidad — ver calendario</small>
+                                <small>Papanicolaou, colposcopia y cultivo vaginal: ver fechas 2027</small>
                             </span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
@@ -56,34 +59,49 @@
                     </div>
 
                     <div class="panel services-list-panel p-5 lg:p-6">
-                        <div class="grid md:grid-cols-[1fr_auto_auto] gap-3 mb-5">
-                            <div class="relative">
-                                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                <input id="service-search" class="field pl-10" type="search" placeholder="Buscar: EGO, tiroides, mastografía, colposcopía...">
-                            </div>
-                            <select id="branch-filter" class="field md:w-56" aria-label="Sucursal">
-                                <option value="">Todas las sucursales</option>
-                            </select>
-                            <select id="sort-services" class="field md:w-52">
-                                <option value="featured">Orden recomendado</option>
-                                <option value="price-asc">Menor precio</option>
-                                <option value="price-desc">Mayor precio</option>
-                                <option value="time">Entrega rápida</option>
-                                <option value="az">A - Z</option>
-                            </select>
+                        <div class="relative mb-3">
+                            <i data-lucide="search" class="w-5 h-5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input id="service-search" class="field pl-10" type="search" aria-label="Buscar estudio por nombre, clave o componente" placeholder="Buscar: EGO, tiroides, química de 6...">
+                        </div>
+                        <div class="catalog-filters mb-5">
+                            <label>Sucursal
+                                <select id="branch-filter" class="field"><option value="">Todas</option></select>
+                            </label>
+                            <label>Tipo
+                                <select id="type-filter" class="field">
+                                    <option value="">Todos</option>
+                                    <option value="Estudio">Estudios</option>
+                                    <option value="Paquete">Paquetes</option>
+                                    <option value="Extra">Extras</option>
+                                </select>
+                            </label>
+                            <label>Sección
+                                <select id="section-filter" class="field"><option value="">Todas</option></select>
+                            </label>
+                            <label>Orden
+                                <select id="sort-services" class="field">
+                                    <option value="featured">Recomendado</option>
+                                    <option value="price-asc">Menor precio</option>
+                                    <option value="price-desc">Mayor precio</option>
+                                    <option value="time">Entrega rápida</option>
+                                    <option value="az">A - Z</option>
+                                </select>
+                            </label>
+                            <button id="clear-filters" type="button" class="secondary-button" hidden><i data-lucide="x" class="w-4 h-4"></i> Limpiar filtros</button>
                         </div>
                         <div id="category-tabs" class="flex flex-wrap gap-2 mb-6"></div>
                         <div id="branch-hint" class="branch-hint hidden"></div>
                         <div id="search-hint" class="search-hint hidden"></div>
+                        <div id="other-branch" class="search-hint hidden" role="status"></div>
                         <div id="service-grid" class="service-grid"></div>
                         <div id="empty-state" class="hidden panel p-6 text-center mt-4">
                             <i data-lucide="search-x" class="w-9 h-9 mx-auto text-slate-400 mb-3"></i>
                             <p class="font-black text-[#0A1C2E]">No encontramos ese estudio.</p>
-                            <p class="text-slate-500 text-sm mt-1">Pide apoyo por WhatsApp y lo ubicamos contigo.</p>
-                            <a id="empty-whatsapp" class="primary-button !bg-[#25D366] mt-4 inline-flex" target="_blank" rel="noopener" href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20no%20encuentro%20un%20estudio"><i class="fa-brands fa-whatsapp"></i> Preguntar por WhatsApp</a>
+                            <p class="text-slate-600 text-sm mt-1">Prueba con otra palabra, limpia los filtros o habla con el equipo.</p>
+                            <a class="primary-button bios-contacto mt-4" target="_blank" rel="noopener" href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a>
                         </div>
                         <div class="flex flex-col items-center gap-2 mt-6">
-                            <p id="showing-count" class="text-xs font-black uppercase tracking-wide text-slate-400"></p>
+                            <p id="showing-count" class="text-xs font-black uppercase tracking-wide text-slate-600" role="status"></p>
                             <button id="load-more" class="secondary-button hidden"><i data-lucide="chevron-down" class="w-4 h-4"></i> Mostrar más estudios</button>
                         </div>
                     </div>
@@ -98,254 +116,246 @@
     </div>
 
     <script>
-        let services = [];
-        const CATEGORY_ORDER = ['Laboratorio clínico', 'Rayos X', 'Ultrasonido', 'Tomografía', 'Estudios especiales', 'Patología', 'Servicios adicionales', 'Salud de la mujer', 'Salud del hombre', 'COVID-19', 'Prueba de embarazo', 'Salud visual', 'Otros estudios', 'Administrativos'];
-        const ALL_BRANCHES = ['Tultepec', 'Cantú', 'Tepalcapa', 'Haciendas', 'Joya', 'Tepojaco'];
-        const CATEGORY_KEY = { 'Rayos X': 'xray', 'Ultrasonido': 'usg', 'Tomografía': 'tac' };
-
-        let categories = ['Todos'];
-        let activeCategory = 'Todos';
-        let quickFilter = '';
-        let visibleCount = 12;
+        // Precio, sucursales y contacto salen de assets/bios-core.js; el catálogo, de assets/estudios-data.js.
+        const SECTION_ORDER = ['Laboratorio clínico', 'Rayos X', 'Ultrasonido', 'Ultrasonido especializado', 'Tomografía', 'Estudios especiales', 'Paquetes mixtos', 'Patología', 'Servicios adicionales'];
+        const COLOR = { 'Rayos X': 'xray', 'Ultrasonido': 'usg', 'Ultrasonido especializado': 'usg', 'Tomografía': 'tac', 'Laboratorio clínico': 'lab' };
         const PAGE_SIZE = 12;
+        let services = [];
+        let sections = [];
+        let quickFilter = '';
+        let visibleCount = PAGE_SIZE;
+        let searchMeta = { query: '', fuzzy: false, suggestion: '' };
 
-        function money(value) {
-            return value.toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 });
-        }
+        const $ = id => document.getElementById(id);
+        const escapeHtml = text => window.BIOS.escapar(text);
+        const branchKey = () => $('branch-filter').value;
 
-        function priceDisplay(item) {
-            return item.price != null ? money(item.price) : (item.priceLabel || 'Consultar');
-        }
-
-        // El filtro de sucursal está sincronizado con la sucursal elegida en el header.
-        function renderBranchFilter() {
-            const select = document.getElementById('branch-filter');
-            const list = window.BIOS_BRANCHES ? window.BIOS_BRANCHES.list : ALL_BRANCHES.map(key => ({ key, name: key }));
-            list.forEach(branch => {
-                const option = document.createElement('option');
-                option.value = branch.key;
-                option.textContent = branch.name;
-                select.appendChild(option);
-            });
+        // ── Estado en la URL: permite compartir la búsqueda y volver de una ficha sin perderla ──
+        function readUrl() {
+            const p = new URLSearchParams(location.search);
+            $('service-search').value = p.get('q') || '';
+            $('type-filter').value = p.get('tipo') || '';
+            $('section-filter').value = p.get('seccion') || '';
+            $('sort-services').value = p.get('orden') || 'featured';
+            [...document.querySelectorAll('.catalog-filters select')].forEach(select => { if (select.selectedIndex < 0) select.selectedIndex = 0; });
+            quickFilter = ['destacados', 'campana'].includes(p.get('ver')) ? p.get('ver') : '';
+            visibleCount = Math.max(PAGE_SIZE, Math.min(services.length, Number(p.get('n')) || 0));
+            const branch = window.BIOS_BRANCHES.list.find(b => b.key === p.get('sede'));
+            if (branch) window.BIOS_BRANCHES.set(branch.name);
             syncBranchFilter();
         }
 
+        function writeUrl() {
+            const p = new URLSearchParams();
+            const values = {
+                q: $('service-search').value.trim(), sede: branchKey(), tipo: $('type-filter').value, seccion: $('section-filter').value,
+                orden: $('sort-services').value === 'featured' ? '' : $('sort-services').value, ver: quickFilter, n: visibleCount > PAGE_SIZE ? visibleCount : '',
+            };
+            Object.entries(values).forEach(([key, value]) => { if (value) p.set(key, value); });
+            const query = p.toString();
+            history.replaceState(history.state, '', query ? `?${query}` : location.pathname);
+        }
+
+        // El filtro de sucursal está sincronizado con la sucursal elegida en el encabezado.
         function syncBranchFilter() {
-            const branch = window.BIOS_BRANCHES && window.BIOS_BRANCHES.selected();
-            document.getElementById('branch-filter').value = branch ? branch.key : '';
+            const branch = window.BIOS_BRANCHES.selected();
+            $('branch-filter').value = branch ? branch.key : '';
         }
 
         function renderBranchHint() {
-            const hint = document.getElementById('branch-hint');
-            const key = document.getElementById('branch-filter').value;
-            if (!key) { hint.classList.add('hidden'); hint.innerHTML = ''; return; }
-            const branch = window.BIOS_BRANCHES ? window.BIOS_BRANCHES.list.find(b => b.key === key) : { name: key };
+            const hint = $('branch-hint');
+            const key = branchKey();
+            hint.classList.toggle('hidden', !key);
+            if (!key) { hint.innerHTML = ''; return; }
             const missing = services.filter(item => !item.branches.includes(key)).length;
-            hint.innerHTML = `<i data-lucide="map-pin" class="w-4 h-4"></i><span>Estudios disponibles en <strong>${branch.name}</strong>${missing ? ` · ${missing} ${missing === 1 ? 'estudio se realiza' : 'estudios se realizan'} en otras sucursales` : ''}</span><button type="button" data-branch-all>Ver todas</button>`;
-            hint.classList.remove('hidden');
+            hint.innerHTML = `<i data-lucide="map-pin" class="w-4 h-4"></i><span>Estudios de <strong>${window.BIOS.SEDES[key]}</strong>${missing ? ` · ${missing} se realizan en otras sucursales` : ''}</span><button type="button" data-branch-all>Ver todas</button>`;
+        }
+
+        function matches(item, skipSection) {
+            const branch = branchKey(), type = $('type-filter').value, section = $('section-filter').value;
+            return (!branch || item.branches.includes(branch)) && (!type || item.t === type) && (skipSection || !section || item.cs === section);
         }
 
         function renderTabs() {
-            const key = document.getElementById('branch-filter').value;
-            const pool = key ? services.filter(s => s.branches.includes(key)) : services;
-            const counts = categories.map(category => category === 'Todos' ? pool.length : pool.filter(s => s.category === category).length);
-            document.getElementById('category-tabs').innerHTML = categories.map((category, i) => counts[i] === 0 && category !== activeCategory ? '' : `
-                <button class="chip ${category === activeCategory && !quickFilter ? 'active' : ''}" onclick="setCategory('${category}')">${category} <span class="chip-count">${counts[i]}</span></button>
-            `).join('') + `
-                <button class="chip chip-quick ${quickFilter === 'destacados' ? 'active' : ''}" onclick="setQuickFilter('destacados')"><i data-lucide="star" class="w-3.5 h-3.5"></i> Destacados</button>
-                <button class="chip chip-quick chip-women ${quickFilter === 'campana' ? 'active' : ''}" onclick="setQuickFilter('campana')"><i data-lucide="venus" class="w-3.5 h-3.5"></i> Campaña mujer</button>
-            `;
+            const pool = services.filter(item => matches(item, true));
+            const active = $('section-filter').value;
+            const chip = (value, label, count) => `<button type="button" class="chip ${value === active && !quickFilter ? 'active' : ''}" aria-pressed="${value === active && !quickFilter}" data-section="${value}">${label} <span class="chip-count">${count}</span></button>`;
+            $('category-tabs').innerHTML = chip('', 'Todos', pool.length)
+                + sections.map(s => ({ ...s, count: pool.filter(item => item.cs === s.cs).length })).filter(s => s.count || s.cs === active).map(s => chip(s.cs, s.label, s.count)).join('')
+                + `<button type="button" class="chip chip-quick ${quickFilter === 'destacados' ? 'active' : ''}" aria-pressed="${quickFilter === 'destacados'}" data-quick="destacados"><i data-lucide="star" class="w-3.5 h-3.5"></i> Destacados</button>
+                   <button type="button" class="chip chip-quick chip-women ${quickFilter === 'campana' ? 'active' : ''}" aria-pressed="${quickFilter === 'campana'}" data-quick="campana"><i data-lucide="venus" class="w-3.5 h-3.5"></i> Campaña mujer</button>`;
         }
 
-        let searchMeta = { query: '', fuzzy: false, suggestion: '' };
-
-        // Búsqueda difusa: tolera faltas de ortografía y términos coloquiales.
-        function searchScores(query) {
-            if (!query || !window.BiosSearch) return null;
-            const scores = new Map();
-            window.BiosSearch.searchCatalog(query).forEach(result => scores.set(result.item.c, result));
-            return scores;
+        // Si la sucursal elegida deja fuera lo que la persona buscó por nombre o clave, dice dónde se realiza.
+        function renderOtherBranch(empty) {
+            const el = $('other-branch');
+            const query = $('service-search').value.trim();
+            const key = branchKey();
+            const found = query && key ? window.BiosSearch.searchCatalog(query) : [];
+            const away = found.filter(r => (r.exact || empty) && !r.item.branches.includes(key)).slice(0, 3).map(r => r.item);
+            el.classList.toggle('hidden', !away.length);
+            el.innerHTML = away.length ? `<i data-lucide="map-pin" class="w-4 h-4"></i><span>${away.map(item => {
+                const places = window.BIOS.disponibilidad(item).filter(d => d.atiende).map(d => d.nombre);
+                return `<a href="../estudios/${item.s}/"><strong>${escapeHtml(item.n)}</strong></a>: ${places.length ? `se realiza en ${window.BIOS.lista(places)}` : 'pregunta la disponibilidad'}.`;
+            }).join('<br>')}</span><button type="button" data-branch-all>Ver todas</button>` : '';
         }
 
+        // Coincidencia exacta primero; después, búsqueda que tolera acentos, separadores y errores de dedo.
         function filteredServices() {
-            const query = document.getElementById('service-search').value.trim();
-            const sort = document.getElementById('sort-services').value;
-            const branch = document.getElementById('branch-filter').value;
-            const scores = searchScores(query);
-            let list = services.filter(item => {
-                const matchesCategory = quickFilter || activeCategory === 'Todos' || item.category === activeCategory;
-                const matchesQuick = !quickFilter || (quickFilter === 'destacados' ? (item.top || item.alta) : item.campaign);
-                const matchesQuery = !query || (scores ? scores.has(item.key) : `${item.name} ${item.category} ${item.prep} ${item.key}`.toLowerCase().includes(query.toLowerCase()));
-                const matchesBranch = !branch || item.branches.includes(branch);
-                return matchesCategory && matchesQuick && matchesQuery && matchesBranch;
-            });
+            const query = $('service-search').value.trim();
+            const sort = $('sort-services').value;
+            const scores = query ? new Map(window.BiosSearch.searchCatalog(query).map((r, i) => [r.item, { ...r, i }])) : null;
+            let list = services.filter(item => matches(item)
+                && (!quickFilter || (quickFilter === 'destacados' ? item.top || item.alta : item.campaign))
+                && (!scores || scores.has(item)));
             searchMeta = {
                 query,
-                fuzzy: !!scores && list.length > 0 && list.every(item => !scores.get(item.key).exact),
-                suggestion: scores && window.BiosSearch ? window.BiosSearch.suggestCatalog(query) : ''
+                fuzzy: !!scores && list.length > 0 && list.every(item => !scores.get(item).exact),
+                suggestion: scores ? window.BiosSearch.suggestCatalog(query) : '',
             };
-            if (scores && sort === 'featured') {
-                return [...list].sort((a, b) => {
-                    const sa = scores.get(a.key), sb = scores.get(b.key);
-                    return Math.abs(sb.score - sa.score) > 0.02 ? sb.score - sa.score : sa.size - sb.size;
-                });
-            }
-            if (sort === 'price-asc') list = [...list].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
-            else if (sort === 'price-desc') list = [...list].sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
-            else if (sort === 'time') list = [...list].sort((a, b) => (a.days ?? Infinity) - (b.days ?? Infinity));
-            else if (sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'es'));
-            else list = [...list].sort((a, b) => (b.top - a.top) || (b.alta - a.alta) || a.name.localeCompare(b.name, 'es'));
-            return list;
-        }
-
-        function branchSummary(branches) {
-            if (branches.length === ALL_BRANCHES.length) return 'Todas las sucursales';
-            return branches.join(', ');
+            const az = (a, b) => a.n.localeCompare(b.n, 'es');
+            const order = {
+                'price-asc': (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || az(a, b),
+                'price-desc': (a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity) || az(a, b),
+                time: (a, b) => (a.days ?? Infinity) - (b.days ?? Infinity) || az(a, b),
+                az,
+                featured: scores ? (a, b) => scores.get(a).i - scores.get(b).i : (a, b) => (!!b.top - !!a.top) || (!!b.alta - !!a.alta) || az(a, b),
+            };
+            return list.sort(order[sort]);
         }
 
         function cardBadge(item) {
             if (item.campaign) return '<span class="service-tag service-tag-women"><i data-lucide="venus" class="w-3.5 h-3.5"></i> Campaña mujer</span>';
-            if (item.top) return '<span class="service-tag service-tag-top">Más pedido</span>';
-            if (item.alta) return '<span class="service-tag">Destacado</span>';
-            return '';
+            if (item.top) return '<span class="service-tag service-tag-top">Destacado</span>';
+            return item.t === 'Paquete' ? '<span class="service-tag">Paquete</span>' : '';
+        }
+
+        function includesMarkup(item) {
+            const text = item.inc ? item.inc.slice(0, 4).join(', ') + (item.inc.length > 4 ? ` y ${item.inc.length - 4} más` : '') : item.incq || '';
+            return text ? `<p class="service-prep"><span class="service-prep-label">Qué incluye</span>${escapeHtml(text)}</p>` : '';
+        }
+
+        function branchesMarkup(item) {
+            return window.BIOS.disponibilidad(item).map(b => `
+                <li class="sede-fila" data-estado="${b.e}"><strong>${b.nombre}</strong><em>${b.estado}</em>
+                    <div>${b.e === 'campana' ? '<a href="../mujer/#calendario">Ver fechas de la campaña</a>' : ''}${b.horario.map(h => `<span>${h}</span>`).join('')}${b.notas.map(n => `<small>${n}</small>`).join('')}</div>
+                </li>`).join('');
+        }
+
+        function cardMarkup(item) {
+            const url = `../estudios/${item.s}/`;
+            return `
+                <article class="panel service-card p-6 ${item.campaign ? 'service-card-women' : ''}" data-cat="${COLOR[item.catLabel] || 'especial'}" data-clave="${escapeHtml(item.c)}" data-tipo="${item.t}">
+                    <div class="service-card-head">
+                        <div class="service-icon"><i data-lucide="${item.icon}" class="w-6 h-6"></i></div>
+                        <div class="service-badges">
+                            <span class="service-chip-mini"><i data-lucide="clock" class="w-3 h-3"></i> <span class="service-delivery">${item.dl}</span></span>
+                            ${cardBadge(item)}
+                        </div>
+                    </div>
+                    <p class="service-category">${item.catLabel}</p>
+                    <h2 class="brand-type service-title"><a href="${url}">${escapeHtml(item.n)}</a></h2>
+                    <p class="service-code">Clave ${escapeHtml(item.c)}</p>
+                    ${includesMarkup(item)}
+                    <p class="service-prep"><span class="service-prep-label">Preparación</span>${escapeHtml(item.prep)}</p>
+                    <details class="service-detail">
+                        <summary>Sucursales y horarios</summary>
+                        <ul class="sede-lista">${branchesMarkup(item)}</ul>
+                    </details>
+                    ${item.ext ? '<p class="service-note">Confirma precio y disponibilidad con BIOS antes de acudir.</p>' : ''}
+                    <div class="service-card-footer">
+                        <div>
+                            <p class="service-price-label">Precio</p>
+                            <strong class="brand-type service-price">${window.BIOS.precio(item)}</strong>
+                        </div>
+                        <a class="secondary-button" href="${url}" aria-label="Ver ficha de ${escapeHtml(item.n)}">Ver ficha</a>
+                    </div>
+                    <a class="primary-button bios-contacto service-contacto" target="_blank" rel="noopener" href="${window.BIOS.contacto.url}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${window.BIOS.contacto.etiqueta}</span></a>
+                </article>`;
         }
 
         function renderServices() {
             const full = filteredServices();
             const list = full.slice(0, visibleCount);
-            document.getElementById('total-services').textContent = services.length;
-            document.getElementById('total-categories').textContent = categories.length - 1;
-            document.getElementById('empty-state').classList.toggle('hidden', full.length !== 0);
+            $('total-services').textContent = services.length;
+            $('total-categories').textContent = sections.length;
+            $('empty-state').classList.toggle('hidden', full.length !== 0);
+            $('clear-filters').hidden = !($('service-search').value.trim() || branchKey() || $('type-filter').value || $('section-filter').value || quickFilter);
             renderSearchHint(full.length);
             renderBranchHint();
-            document.getElementById('service-grid').innerHTML = list.map(item => {
-                const catKey = CATEGORY_KEY[item.categoryRaw] || (item.category === 'Laboratorio clínico' ? 'lab' : 'especial');
-                return `
-                <article class="panel service-card p-6 ${item.campaign ? 'service-card-women' : ''}" data-cat="${catKey}">
-                    <div class="service-card-head">
-                        <div class="service-icon"><i data-lucide="${item.icon}" class="w-6 h-6"></i></div>
-                        <div class="service-badges">
-                            <span class="service-chip-mini"><i data-lucide="clock" class="w-3 h-3"></i> ${item.deliveryLabel}</span>
-                            ${cardBadge(item)}
-                        </div>
-                    </div>
-                    <p class="service-category">${item.category}</p>
-                    <h2 class="brand-type service-title"><a href="../estudios/${item.slug}/">${item.name}</a></h2>
-                    <p class="service-prep"><span class="service-prep-label">Preparación</span>${item.prep}</p>
-                    <details class="service-detail">
-                        <summary>Sucursales disponibles</summary>
-                        <div class="service-includes">${item.branches.map(b => `<span>${b}</span>`).join('')}</div>
-                        ${item.unconfirmed ? '<p class="text-xs text-slate-500 mt-2">Confirma disponibilidad con tu sucursal antes de acudir.</p>' : ''}
-                        <a class="underline font-black text-sm text-blue-700 mt-2 inline-block" href="../estudios/${item.slug}/">Ver detalle del estudio</a>
-                        ${item.campaign ? `<div class="service-payments"><i data-lucide="calendar-heart" class="w-4 h-4"></i> Estudio de la campaña de la mujer. <a href="../mujer/" class="underline font-black">Ver fechas por unidad</a>.</div>` : ''}
-                    </details>
-                    <div class="service-card-footer">
-                        <div>
-                            <p class="service-price-label">Desde</p>
-                            <strong class="brand-type service-price">${priceDisplay(item)}</strong>
-                        </div>
-                        <a class="primary-button quote-button !bg-[#25D366]" target="_blank" aria-label="Cotizar ${item.name} por WhatsApp" href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20cotizar%20${encodeURIComponent(item.name)}"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-                    </div>
-                </article>
-            `;
-            }).join('');
-            document.getElementById('showing-count').textContent = full.length ? `Mostrando ${list.length} de ${full.length} estudios` : '';
-            document.getElementById('load-more').classList.toggle('hidden', list.length >= full.length);
+            renderOtherBranch(!full.length);
+            $('service-grid').innerHTML = list.map(cardMarkup).join('');
+            $('showing-count').textContent = full.length ? `Mostrando ${list.length} de ${full.length} estudios` : '';
+            $('load-more').classList.toggle('hidden', list.length >= full.length);
+            writeUrl();
             lucide.createIcons();
         }
 
-        function escapeHtml(text) {
-            return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
         function renderSearchHint(count) {
-            const hint = document.getElementById('search-hint');
+            const hint = $('search-hint');
             const { query, fuzzy, suggestion } = searchMeta;
-            const wa = document.getElementById('empty-whatsapp');
-            if (wa) wa.href = `https://wa.me/525537285981?text=${encodeURIComponent(`Hola Laboratorios BIOS, no encuentro el estudio: ${query}`)}`;
-            if (!query || (!fuzzy && !(count === 0 && suggestion))) {
-                hint.classList.add('hidden');
-                hint.innerHTML = '';
-                return;
-            }
-            const action = suggestion
-                ? `<button type="button" class="search-hint-link" data-suggest="${escapeHtml(suggestion)}">${escapeHtml(suggestion)}</button>`
-                : '';
+            const show = query && (fuzzy || (count === 0 && suggestion));
+            hint.classList.toggle('hidden', !show);
+            if (!show) { hint.innerHTML = ''; return; }
+            const action = suggestion ? `<button type="button" class="search-hint-link" data-suggest="${escapeHtml(suggestion)}">${escapeHtml(suggestion)}</button>` : '';
             hint.innerHTML = count
                 ? `<i data-lucide="sparkles" class="w-4 h-4"></i><span>Mostrando resultados parecidos a <strong>“${escapeHtml(query)}”</strong>${suggestion ? ` · ¿Quisiste decir ${action}?` : ''}</span>`
                 : `<i data-lucide="sparkles" class="w-4 h-4"></i><span>¿Quisiste decir ${action}?</span>`;
-            hint.classList.remove('hidden');
         }
 
-        function setCategory(category) {
-            activeCategory = category;
-            quickFilter = '';
-            visibleCount = PAGE_SIZE;
-            renderTabs();
-            renderServices();
-        }
-
-        function setQuickFilter(filter) {
-            quickFilter = quickFilter === filter ? '' : filter;
+        function refresh() {
             visibleCount = PAGE_SIZE;
             renderTabs();
             renderServices();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            services = (window.BIOS_ESTUDIOS || []).map(item => ({
-                key: item.c,
-                name: item.n,
-                category: item.catLabel,
-                categoryRaw: item.cat,
-                icon: item.icon,
-                price: item.price,
-                priceLabel: item.priceLabel,
-                days: item.days,
-                deliveryLabel: item.dl || 'Consultar entrega',
-                slug: item.s,
-                unconfirmed: !!item.chk,
-                prep: item.prep,
-                branches: item.branches,
-                top: item.top,
-                alta: item.alta,
-                campaign: item.campaign
+            services = [...(window.BIOS_ESTUDIOS || [])];
+            sections = SECTION_ORDER.map(label => ({ label, cs: (services.find(item => item.catLabel === label) || {}).cs })).filter(s => s.cs);
+            sections.forEach(s => $('section-filter').add(new Option(s.label, s.cs)));
+            window.BIOS_BRANCHES.list.forEach(b => $('branch-filter').add(new Option(b.name, b.key)));
+
+            $('service-search').addEventListener('input', refresh);
+            ['type-filter', 'section-filter', 'sort-services'].forEach(id => $(id).addEventListener('change', () => {
+                if (id === 'section-filter') quickFilter = '';
+                refresh();
             }));
-            categories = ['Todos', ...CATEGORY_ORDER.filter(cat => services.some(s => s.category === cat))];
-
-            const searchInput = document.getElementById('service-search');
-            const initialQuery = new URLSearchParams(window.location.search).get('q');
-            if (initialQuery) searchInput.value = initialQuery;
-            searchInput.addEventListener('input', () => { visibleCount = PAGE_SIZE; renderServices(); });
-            document.getElementById('search-hint').addEventListener('click', event => {
+            $('branch-filter').addEventListener('change', event => {
+                window.BIOS_BRANCHES.set(window.BIOS.SEDES[event.target.value] || null);
+            });
+            $('clear-filters').addEventListener('click', () => {
+                ['service-search', 'type-filter', 'section-filter'].forEach(id => { $(id).value = ''; });
+                quickFilter = '';
+                window.BIOS_BRANCHES.set(null); // dispara bios:branchchange y repinta
+                $('service-search').focus();
+            });
+            $('category-tabs').addEventListener('click', event => {
+                const section = event.target.closest('[data-section]');
+                const quick = event.target.closest('[data-quick]');
+                if (section) { $('section-filter').value = section.dataset.section; quickFilter = ''; refresh(); }
+                if (quick) { $('section-filter').value = ''; quickFilter = quickFilter === quick.dataset.quick ? '' : quick.dataset.quick; refresh(); }
+            });
+            $('search-hint').addEventListener('click', event => {
                 const button = event.target.closest('[data-suggest]');
-                if (!button) return;
-                searchInput.value = button.dataset.suggest;
-                visibleCount = PAGE_SIZE;
+                if (button) { $('service-search').value = button.dataset.suggest; refresh(); }
+            });
+            ['branch-hint', 'other-branch'].forEach(id => $(id).addEventListener('click', event => {
+                if (!event.target.closest('[data-branch-all]')) return;
+                $('branch-filter').value = '';
+                window.BIOS_BRANCHES.set(null);
+                refresh();
+            }));
+            $('load-more').addEventListener('click', () => {
+                const first = visibleCount;
+                visibleCount += PAGE_SIZE;
                 renderServices();
+                document.querySelectorAll('.service-card .service-title a')[first]?.focus({ preventScroll: true });
             });
-            document.getElementById('sort-services').addEventListener('change', () => { visibleCount = PAGE_SIZE; renderServices(); });
-            document.getElementById('branch-filter').addEventListener('change', event => {
-                const key = event.target.value;
-                const branch = window.BIOS_BRANCHES && window.BIOS_BRANCHES.list.find(b => b.key === key);
-                if (window.BIOS_BRANCHES) window.BIOS_BRANCHES.set(branch ? branch.name : null);
-                else { visibleCount = PAGE_SIZE; renderTabs(); renderServices(); }
-            });
-            document.addEventListener('bios:branchchange', () => {
-                syncBranchFilter();
-                visibleCount = PAGE_SIZE;
-                renderTabs();
-                renderServices();
-            });
-            document.getElementById('branch-hint').addEventListener('click', event => {
-                if (event.target.closest('[data-branch-all]') && window.BIOS_BRANCHES) window.BIOS_BRANCHES.set(null);
-            });
-            document.getElementById('load-more').addEventListener('click', () => { visibleCount += PAGE_SIZE; renderServices(); });
 
-            renderBranchFilter();
+            readUrl();
             renderTabs();
             renderServices();
-            lucide.createIcons();
+            document.addEventListener('bios:branchchange', () => { syncBranchFilter(); refresh(); });
         });
     </script>
 </body>

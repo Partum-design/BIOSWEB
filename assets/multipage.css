@@ -1121,11 +1121,6 @@
     }
 }
 
-@media (max-width: 390px) {
-    .bios-women-ribbon em {
-        display: none;
-    }
-}
 
 body.footer-in-view .bios-women-ribbon,
 body.footer-in-view .bios-whatsapp-float {
@@ -1700,15 +1695,6 @@ body.footer-in-view .bios-women-ribbon {
     white-space: nowrap;
 }
 
-.quote-button {
-    flex: 0 0 auto;
-    width: 46px;
-    min-height: 46px;
-    border-radius: 14px;
-    padding: 0;
-    background: linear-gradient(135deg, #0a1c2e, #123a5a);
-}
-
 .services-campaign-callout {
     display: flex;
     align-items: center;
@@ -1832,10 +1818,6 @@ body.footer-in-view .bios-women-ribbon {
     .service-card-footer {
         align-items: stretch;
         flex-direction: column;
-    }
-
-    .quote-button {
-        width: 100%;
     }
 
     .services-campaign-callout {
@@ -3048,4 +3030,142 @@ body:has(.bios-floating-panel.open) .bios-toast {
 /* Formularios en panel: los campos no se estiran si la columna vecina es más alta */
 form.panel.grid {
     align-content: start;
+}
+
+/* ════════════════════════════════════════════════════════════
+   CONTACTO, FILTROS Y HORARIOS POR SUCURSAL
+   ════════════════════════════════════════════════════════════ */
+
+/* Botón único de WhatsApp: el texto completo puede ocupar dos líneas. */
+.bios-contacto,
+.primary-button.bios-contacto {
+    background: #0b7a53;
+    color: #fff;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+}
+
+.bios-contacto:hover,
+.primary-button.bios-contacto:hover {
+    background: #075c3f;
+    color: #fff;
+}
+
+.bios-contacto i,
+.bios-contacto svg { flex: none; }
+
+.bios-appointment-button { line-height: 1.15; }
+.bios-appointment-button span { max-width: 11.5rem; text-align: left; }
+.bios-mobile-whatsapp { padding: 0.7rem 1rem; text-align: center; line-height: 1.2; background: #0b7a53; }
+
+:is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid #1d4ed8 !important;
+    outline-offset: 2px;
+}
+
+:is(.dark-panel, .bios-main-header, .bios-main-footer) :is(a, button, input, select):focus-visible {
+    outline-color: #7dd3fc !important;
+}
+
+.catalog-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.catalog-filters label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #475569;
+}
+
+.catalog-filters [hidden] { display: none; }
+
+.service-code { margin-top: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #64748b; overflow-wrap: anywhere; }
+.service-note { margin-bottom: 0.9rem; border-radius: 10px; background: #fffbeb; color: #92400e; padding: 0.6rem 0.75rem; font-size: 0.8rem; font-weight: 700; }
+.service-price-label { color: #64748b; }
+.service-contacto { width: 100%; margin-top: 0.9rem; font-size: 0.88rem; }
+
+.sede-lista { display: grid; gap: 0; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+
+.sede-fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+.sede-fila:first-child { border-top: 0; }
+.sede-fila > strong { color: #0a1c2e; font-weight: 800; }
+.sede-fila > em { font-style: normal; font-size: 0.76rem; font-weight: 800; color: #475569; text-align: right; }
+.sede-fila > div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; }
+.sede-fila > div:empty { display: none; }
+.sede-fila small { flex-basis: 100%; font-size: 0.8rem; color: #64748b; }
+.sede-fila a { color: #1d4ed8; font-weight: 800; }
+.sede-fila[data-estado="si"] > em { color: #047857; }
+.sede-fila[data-estado="cita"] > em,
+.sede-fila[data-estado="campana"] > em { color: #1d4ed8; }
+.sede-fila[data-estado="conf"] > em,
+.sede-fila[data-estado="sin"] > em { color: #92400e; }
+.sede-fila[data-estado="fuera"] > em { color: #b91c1c; }
+
+.branches-services { display: grid; gap: 1rem; width: min(100% - 2rem, 80rem); margin: 2.5rem auto 0; padding: 1.75rem; border: 1px solid #dbe4ee; border-radius: 1.5rem; background: #fff; }
+.page-shell main .branches-services { padding-block: 1.75rem !important; }
+.page-shell main .campaign-unit-card { padding-block: 1rem !important; }
+.page-shell main #calendario { padding-block: 1.5rem !important; }
+.branches-services-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.branches-services-head label { display: grid; gap: 0.3rem; min-width: min(100%, 15rem); font-size: 0.75rem; font-weight: 800; color: #475569; }
+.branches-services-note { font-size: 0.85rem; color: #64748b; }
+.branches-services .bios-contacto { justify-self: start; }
+
+@media (min-width: 900px) {
+    .sede-servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+    .sede-servicios .sede-fila:nth-child(2) { border-top: 0; }
+}
+
+.campaign-next { margin-bottom: 1.1rem; font-weight: 800; color: #9d174d; }
+.campaign-next:empty { display: none; }
+.campaign-unit-note { font-size: 0.85rem; line-height: 1.45; color: #475569; margin-bottom: 0.6rem; }
+.campaign-date-cell time { display: grid; }
+.campaign-date-month,
+.campaign-date-state { color: #64748b; }
+.campaign-date-cell.state-done { opacity: 1; background: #f1f5f9; }
+.campaign-date-cell.state-done .campaign-date-day { color: #64748b; text-decoration: line-through; }
+.campaign-date-cell.state-next .campaign-date-state { color: #9d174d; }
+.women-package { color: inherit; }
+
+@media (max-width: 767px) {
+    .bios-contacto { min-height: 48px; }
+}
+
+#calendario { scroll-margin-top: 9.5rem; }
+#calendario .catalog-filters { width: min(100%, 24rem); }
+
+.campaign-booking {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.dark-panel .grid:has(> .campaign-booking) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+@media (max-width: 400px) {
+    .services-summary-card .metric { padding-inline: 0.45rem !important; }
+    .services-summary-card .metric p:last-child { font-size: 0.55rem !important; letter-spacing: 0 !important; }
+}
+
+/* En 360 px el selector de sucursal cede espacio para que el encabezado quede en una sola fila. */
+@media (max-width: 480px) {
+    .bios-header-body > .bios-brand-group { flex: 1 1 0; min-width: 0; }
+    .bios-header-body > .bios-brand-group > * { min-width: 0; }
 }

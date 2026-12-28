@@ -3,21 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PRUEBA · Asistente de agenda | Laboratorios BIOS</title>
+    <title>PRUEBA · Asistente de WhatsApp | Laboratorios BIOS</title>
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
     <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
-    <meta name="description" content="Herramienta de prueba interna. No agenda citas reales.">
+    <meta name="description" content="Herramienta de prueba interna. No envía mensajes ni registra citas.">
     <meta name="theme-color" content="#0A1C2E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
-    <script src="../assets/estudios-data.js?v=20261113" defer></script>
-    <script src="../assets/bios-search.js?v=4" defer></script>
+    <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="../assets/bios-campana.js?v=0971c64584" defer></script>
+    <script src="../assets/bios-horarios.js?v=6f7112fdbb" defer></script>
+    <script src="../assets/estudios-data.js?v=0ac4beee66" defer></script>
+    <script src="../assets/bios-search.js?v=c6659e0de8" defer></script>
+    <script src="../assets/bios-asistente.js?v=d8237a2a60" defer></script>
     <style>
         :root {
             --page-bg: #0A1C2E;
@@ -30,7 +34,7 @@
             --ink: #111b21;
             --muted: #667781;
             --accent: #00a884;
-            --accent-ink: #027eb5;
+            --accent-ink: #026a99;
             --tick: #53bdeb;
             --bar-bg: #f0f2f5;
             --field-bg: #ffffff;
@@ -359,7 +363,11 @@
             animation: pop 0.22s ease;
         }
 
-        .buttons button {
+        .buttons button,
+        .buttons a {
+            text-decoration: none;
+            text-align: center;
+            line-height: 1.25;
             padding: 0.62rem 0.5rem;
             border-radius: 8px;
             background: var(--in-bg);
@@ -376,7 +384,9 @@
 
         .buttons button:hover:not(:disabled) { filter: brightness(0.96); }
         .buttons button:disabled { opacity: 0.5; cursor: default; }
-        .buttons.used button { opacity: 0.5; pointer-events: none; }
+        .buttons.used button, .buttons.used a { opacity: 0.5; pointer-events: none; }
+        .wa-icons button { width: 40px; height: 40px; border-radius: 50%; }
+        :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
         .typing {
             align-self: flex-start;
@@ -670,15 +680,15 @@
                 <strong>Esto es una prueba</strong>
             </div>
             <div class="test-card-body">
-                <h2 id="test-gate-title">Esta herramienta no agenda citas reales</h2>
+                <h2 id="test-gate-title">Este chat es una simulación</h2>
                 <ul id="test-gate-desc">
-                    <li><i class="fa-solid fa-ban"></i><span><b>No se genera ninguna cita.</b> Nada de lo que hagas aquí llega a una sucursal ni queda registrado.</span></li>
-                    <li><i class="fa-solid fa-ban"></i><span>Los folios, horarios y confirmaciones son <b>simulados</b>.</span></li>
-                    <li><i class="fa-solid fa-ban"></i><span>Es una versión de prueba para revisar cómo funcionaría el asistente.</span></li>
+                    <li><i class="fa-solid fa-ban"></i><span><b>Nadie del equipo lee este chat.</b> No se envían mensajes ni se registran citas.</span></li>
+                    <li><i class="fa-solid fa-check"></i><span>Precios, entregas, sucursales y horarios salen del <b>mismo catálogo</b> que el sitio.</span></li>
+                    <li><i class="fa-solid fa-user-doctor"></i><span>No escribas datos personales ni resultados. No sustituye a tu médico.</span></li>
                 </ul>
                 <div class="test-card-actions">
                     <button type="button" id="test-gate-ok"><i class="fa-solid fa-flask"></i> Entiendo, solo quiero probar</button>
-                    <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Agendar de verdad</a>
+                    <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a>
                 </div>
             </div>
         </div>
@@ -687,33 +697,31 @@
     <section class="intro">
         <img src="../logos/bios-logo-white.png" alt="Laboratorios BIOS">
         <span class="demo-pill" style="background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.45); color: #fde047;"><i class="fa-solid fa-flask"></i> Herramienta de prueba</span>
-        <h1>Agenda tu estudio como si fuera WhatsApp</h1>
-        <p>Así se vería el asistente de BIOS: el paciente elige su estudio, ve precio y preparación, escoge sucursal, día y hora. <strong style="color: #fde047;">Es solo una prueba: no se registra ninguna cita.</strong></p>
+        <h1>Prueba el asistente como si fuera WhatsApp</h1>
+        <p>Pregunta por precios, entrega, preparación, sucursales, horarios o la campaña de la mujer. <strong style="color: #fde047;">Es una simulación: no envía mensajes ni registra citas.</strong></p>
         <ul class="tries">
             <li><i class="fa-solid fa-wand-magic-sparkles"></i><span>Escribe con errores: <code>ultrazonido</code>, <code>viometria</code>, <code>tiroydes</code></span></li>
-            <li><i class="fa-solid fa-comment-dots"></i><span>O como habla la gente: <code>azúcar</code>, <code>placa de pulmón</code>, <code>embarazo</code></span></li>
+            <li><i class="fa-solid fa-comment-dots"></i><span>O como habla la gente: <code>azúcar</code>, <code>química de 6</code>, <code>¿y en Tultepec?</code></span></li>
             <li><i class="fa-solid fa-list-ol"></i><span>Responde con números (<code>1</code>, <code>2</code>…) o escribe <code>menú</code> en cualquier momento</span></li>
         </ul>
         <div class="intro-actions">
-            <button type="button" id="restart"><i class="fa-solid fa-rotate-right"></i> Reiniciar prueba</button>
+            <button type="button" id="restart" data-restart><i class="fa-solid fa-rotate-right"></i> Reiniciar prueba</button>
             <a href="../"><i class="fa-solid fa-arrow-left"></i> Ir al sitio</a>
         </div>
     </section>
 
     <div class="phone">
         <div class="screen" id="screen">
-            <div class="test-strip" role="note"><i class="fa-solid fa-flask"></i> Prueba · no se generan citas</div>
+            <div class="test-strip" role="note"><i class="fa-solid fa-flask"></i> Simulación · no se envían mensajes</div>
             <header class="wa-header">
                 <a class="back" href="../" aria-label="Salir" style="color: inherit;"><i class="fa-solid fa-arrow-left"></i></a>
                 <div class="avatar"><img src="../logos/bios-logo-white.png" alt=""></div>
                 <div class="wa-title">
                     <strong>Laboratorios BIOS <i class="fa-solid fa-circle-check"></i></strong>
-                    <small id="status">Cuenta de empresa</small>
+                    <small id="status">Simulación</small>
                 </div>
-                <div class="wa-icons" aria-hidden="true">
-                    <i class="fa-solid fa-video"></i>
-                    <i class="fa-solid fa-phone"></i>
-                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                <div class="wa-icons">
+                    <button type="button" data-restart aria-label="Reiniciar simulación" title="Reiniciar simulación"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
                 </div>
             </header>
 
@@ -740,51 +748,22 @@
     </div>
 
     <script>
+    // Interfaz del simulador. Las respuestas las arma assets/bios-asistente.js con los datos del sitio.
     (() => {
-        const WHATSAPP = '525537285981';
-        const BRANCHES = [
-            { key: 'Cantú', name: 'Plaza Cantú', address: 'Av. Dr. Jiménez Cantú S/N, Centro Urbano, C.P. 54700', phone: '55-1113-2754' },
-            { key: 'Joya', name: 'Plaza La Joya', address: 'Melchor Ocampo 31, Villas de Cuautitlán, C.P. 54857', phone: '55-5872-9277' },
-            { key: 'Haciendas', name: 'Las Haciendas', address: 'Av. Huehuetoca S/N, Ex Hacienda de San Miguel, C.P. 54715', phone: '55-5817-3401' },
-            { key: 'Tepalcapa', name: 'Tepalcapa', address: 'Av. Morelos 9, Luis Echeverría, C.P. 54753', phone: '55-2602-0764' },
-            { key: 'Tepojaco', name: 'Tepojaco', address: 'Av. San Sebastián 56, Ejido de San Francisco Tepojaco, C.P. 54745', phone: '55-5391-8066' },
-            { key: 'Tultepec', name: 'Tultepec', address: 'Plaza Tauro, Av. Joaquín Montenegro 95, C.P. 54960', phone: '55-9413-2041' },
-        ];
-        const SLOTS = ['07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:00'];
-        const DAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-        const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-        const MENU = [
-            { id: 'agendar', title: 'Agendar un estudio', desc: 'Elige estudio, sucursal, día y hora', keys: 'agendar cita agenda reservar apartar' },
-            { id: 'cotizar', title: 'Cotizar precios', desc: 'Conoce el costo de tu estudio', keys: 'cotizar precio costo cuanto cuesta' },
-            { id: 'prep', title: 'Preparación para mi estudio', desc: 'Ayuno, muestras e indicaciones', keys: 'preparacion ayuno indicaciones requisitos' },
-            { id: 'sucursales', title: 'Sucursales y teléfonos', desc: 'Direcciones de nuestras 6 unidades', keys: 'sucursales sucursal direccion ubicacion telefono donde' },
-            { id: 'mujer', title: 'Campaña de la mujer', desc: 'Papanicolaou y colposcopía', keys: 'mujer campana papanicolaou colposcopia' },
-            { id: 'asesor', title: 'Hablar con un asesor', desc: 'Te atiende una persona', keys: 'asesor persona humano ayuda hablar' },
-        ];
-
         const chat = document.getElementById('chat');
         const input = document.getElementById('input');
         const statusEl = document.getElementById('status');
         const screen = document.getElementById('screen');
         const sendIcon = document.getElementById('send-icon');
 
-        let state = {};
+        let ctx = null;
         let queue = Promise.resolve();
         let lastSide = null;
-        let pendingList = null;
         let session = 0;
 
-        const catalog = () => window.BIOS_ESTUDIOS || [];
-        const byCode = code => catalog().find(item => item.c === code);
-        const money = value => value != null ? `$${value.toLocaleString('es-MX')}` : 'Precio a consultar';
         const now = () => new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
         const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-        const norm = text => (window.BiosSearch ? window.BiosSearch.normalize(text) : String(text).toLowerCase().trim());
-
-        function escapeHtml(text) {
-            return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
+        const escapeHtml = text => window.BIOS.escapar(text);
 
         // Formato estilo WhatsApp: *negritas*, _cursivas_ y saltos de línea.
         function format(text) {
@@ -801,23 +780,41 @@
         function bubble(side, html) {
             const el = document.createElement('div');
             el.className = `msg ${side}`;
-            if (lastSide !== side) el.classList.add('tail');
-            else el.classList.add('grouped');
+            el.classList.add(lastSide !== side ? 'tail' : 'grouped');
             lastSide = side;
-            const ticks = side === 'out' ? '<i class="fa-solid fa-check-double"></i>' : '';
-            el.innerHTML = `${html}<span class="meta">${now()} ${ticks}</span>`;
+            el.innerHTML = `${html}<span class="meta">${now()} ${side === 'out' ? '<i class="fa-solid fa-check-double"></i>' : ''}</span>`;
             chat.appendChild(el);
             scrollDown();
             return el;
         }
 
         function user(text) {
-            disableOldControls();
+            chat.querySelectorAll('.buttons:not(.used)').forEach(el => {
+                el.classList.add('used');
+                el.querySelectorAll('button').forEach(button => { button.disabled = true; });
+            });
+            chat.querySelectorAll('.list-trigger:not([disabled])').forEach(el => { el.disabled = true; });
+            closeSheet();
             bubble('out', format(text));
         }
 
-        // Mensaje del bot con "escribiendo..." previo. Admite botones de respuesta o lista.
-        function bot(text, opts = {}) {
+        function button(option) {
+            const isContact = option.id === 'contacto';
+            const el = document.createElement(option.href ? 'a' : 'button');
+            const icon = isContact || option.href ? 'fa-brands fa-whatsapp' : 'fa-solid fa-reply';
+            el.innerHTML = `<i class="${icon}" aria-hidden="true"></i> <span>${escapeHtml(option.titulo)}</span>`;
+            el.dataset.id = option.id;
+            if (option.href) {
+                Object.assign(el, { href: option.href, target: '_blank', rel: 'noopener' });
+            } else {
+                el.type = 'button';
+                el.addEventListener('click', () => press(option));
+            }
+            return el;
+        }
+
+        // Hasta tres respuestas van como botones; si hay más, en una lista. El contacto siempre queda visible.
+        function bot({ texto, opciones }) {
             const mySession = session;
             queue = queue.then(async () => {
                 if (mySession !== session) return;
@@ -827,40 +824,20 @@
                 chat.appendChild(typing);
                 statusEl.textContent = 'escribiendo…';
                 scrollDown();
-                await wait(Math.min(1100, 380 + text.length * 6));
+                await wait(Math.min(900, 300 + texto.length * 4));
                 typing.remove();
-                statusEl.textContent = 'Cuenta de empresa';
+                statusEl.textContent = 'Simulación';
                 if (mySession !== session) return;
 
-                let html = format(text);
-                if (opts.card) html += `<div class="card">${opts.card}</div>`;
-                if (opts.list) html += `<button type="button" class="list-trigger"><i class="fa-solid fa-list-ul"></i> ${escapeHtml(opts.list.button || 'Ver opciones')}</button>`;
-                const el = bubble('in', html);
-
-                if (opts.list) {
-                    const trigger = el.querySelector('.list-trigger');
-                    trigger.addEventListener('click', () => openSheet(opts.list));
-                    pendingList = opts.list;
-                }
-                if (opts.buttons) {
+                const replies = opciones.filter(o => o.id !== 'contacto');
+                const asList = replies.length > 3;
+                const el = bubble('in', format(texto) + (asList ? '<button type="button" class="list-trigger"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Ver opciones</button>' : ''));
+                if (asList) el.querySelector('.list-trigger').addEventListener('click', () => openSheet(replies));
+                const visible = asList ? opciones.filter(o => o.id === 'contacto') : opciones;
+                if (visible.length) {
                     const wrap = document.createElement('div');
                     wrap.className = 'buttons';
-                    opts.buttons.forEach(b => {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        btn.innerHTML = `${b.icon ? `<i class="${b.icon}"></i>` : '<i class="fa-solid fa-reply"></i>'} ${escapeHtml(b.label)}`;
-                        btn.addEventListener('click', () => {
-                            wrap.classList.add('used');
-                            if (b.href) {
-                                window.open(b.href, '_blank', 'noopener');
-                                wrap.classList.remove('used');
-                                return;
-                            }
-                            user(b.label);
-                            handle(b.id, b.label);
-                        });
-                        wrap.appendChild(btn);
-                    });
+                    visible.forEach(option => wrap.appendChild(button(option)));
                     chat.appendChild(wrap);
                     lastSide = null;
                     scrollDown();
@@ -869,459 +846,55 @@
             return queue;
         }
 
-        function disableOldControls() {
-            chat.querySelectorAll('.buttons:not(.used)').forEach(el => el.classList.add('used'));
-            chat.querySelectorAll('.list-trigger:not([disabled])').forEach(el => { el.disabled = true; });
-            pendingList = null;
-            closeSheet();
+        function press(option) {
+            user(option.titulo);
+            bot(window.BiosAsistente.pulsar(option.id, ctx));
         }
 
         // ---------- Hoja de lista ----------
-        function openSheet(list) {
-            document.getElementById('sheet-title').textContent = list.title || list.button || 'Opciones';
+        function openSheet(options) {
             const body = document.getElementById('sheet-body');
-            body.innerHTML = list.sections.map(section => `
-                ${section.title ? `<div class="sheet-section">${escapeHtml(section.title)}</div>` : ''}
-                ${section.rows.map(row => `
-                    <button type="button" class="sheet-row" data-id="${escapeHtml(row.id)}" data-title="${escapeHtml(row.title)}">
-                        <span><strong>${escapeHtml(row.title)}</strong>${row.desc ? `<small>${escapeHtml(row.desc)}</small>` : ''}</span>
-                        <i class="radio"></i>
-                    </button>
-                `).join('')}
-            `).join('');
+            body.innerHTML = '';
+            options.forEach(option => {
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'sheet-row';
+                row.innerHTML = `<span><strong>${escapeHtml(option.titulo)}</strong>${option.desc ? `<small>${escapeHtml(option.desc)}</small>` : ''}</span><i class="radio"></i>`;
+                row.addEventListener('click', () => press(option));
+                body.appendChild(row);
+            });
             body.scrollTop = 0;
             screen.classList.add('sheet-open');
+            body.querySelector('button')?.focus();
         }
 
         function closeSheet() {
             screen.classList.remove('sheet-open');
         }
 
-        document.getElementById('sheet-body').addEventListener('click', event => {
-            const row = event.target.closest('.sheet-row');
-            if (!row) return;
-            user(row.dataset.title);
-            handle(row.dataset.id, row.dataset.title);
-        });
         document.getElementById('sheet-close').addEventListener('click', closeSheet);
         document.getElementById('sheet-backdrop').addEventListener('click', closeSheet);
-
-        // ---------- Flujo ----------
-        function menuList() {
-            return {
-                button: 'Ver menú',
-                title: 'Menú BIOS',
-                sections: [{ title: '¿Qué necesitas?', rows: MENU.map((m, i) => ({ id: m.id, title: `${i + 1}. ${m.title}`, desc: m.desc })) }],
-            };
-        }
-
-        function showMenu(intro) {
-            state.step = 'menu';
-            bot(intro || '¿En qué más te puedo ayudar? Elige una opción o escribe el número.', { list: menuList() });
-        }
 
         function start() {
             session++;
             closeSheet();
-            state = { step: 'menu', cart: [], mode: null };
-            // Si ya eligió sucursal en el sitio, se usa al agendar (si ofrece sus estudios).
+            ctx = window.BiosAsistente.nuevo();
+            // Reutiliza la sucursal que la persona ya eligió en el sitio.
             try {
-                const saved = BRANCHES.find(b => b.name === localStorage.getItem('bios_selected_clinic'));
-                if (saved) state.presetBranch = saved.key;
+                const saved = window.BIOS.sucursales.find(b => b.name === localStorage.getItem('bios_selected_clinic'));
+                if (saved) ctx.sede = saved.key;
             } catch (e) { /* sin almacenamiento */ }
             lastSide = null;
             queue = Promise.resolve();
             chat.innerHTML = `
                 <div class="day-chip">Hoy</div>
-                <div class="notice"><i class="fa-solid fa-flask"></i> Herramienta de prueba. Ninguna cita se registra ni llega a sucursal.</div>
+                <div class="notice"><i class="fa-solid fa-flask"></i> Simulación. Nadie del equipo lee este chat.</div>
             `;
-            bot('¡Hola! 👋 Soy el asistente de *Laboratorios BIOS*.\nTe ayudo a cotizar y agendar tus estudios en pocos pasos.');
-            // Con ?estudio=CLAVE en el enlace, ese estudio se agrega directo a la cita.
-            const preset = session === 1 ? byCode(new URLSearchParams(window.location.search).get('estudio') || '') : null;
-            if (preset) return addToCart(preset);
-            showMenu('¿Qué te gustaría hacer hoy?');
-        }
-
-        function askStudy(mode) {
-            state.mode = mode;
-            state.step = 'study';
-            const verb = mode === 'agendar' ? 'agendar' : mode === 'cotizar' ? 'cotizar' : 'consultar';
-            bot(`¿Qué estudio quieres ${verb}? ✍️\nEscríbelo como quieras, por ejemplo: _orina_, _azúcar_, _ultrasonido_ o _papanicolaou_.`, {
-                buttons: [
-                    { id: 'popular', label: 'Ver los más pedidos', icon: 'fa-solid fa-star' },
-                    { id: 'categories', label: 'Buscar por categoría', icon: 'fa-solid fa-layer-group' },
-                ],
-            });
-        }
-
-        function studyRows(items) {
-            return items.map(item => ({
-                id: `study:${item.c}`,
-                title: item.n.replace(/\s+/g, ' ').trim(),
-                desc: `${money(item.price)} · ${item.catLabel}`,
-            }));
-        }
-
-        function showResults(query) {
-            const results = window.BiosSearch ? window.BiosSearch.searchCatalog(query) : [];
-            if (!results.length) {
-                const suggestion = window.BiosSearch ? window.BiosSearch.suggestCatalog(query) : '';
-                const buttons = [];
-                if (suggestion) buttons.push({ id: `search:${suggestion}`, label: `Buscar "${suggestion}"`, icon: 'fa-solid fa-magnifying-glass' });
-                buttons.push({ id: 'categories', label: 'Buscar por categoría', icon: 'fa-solid fa-layer-group' });
-                buttons.push({ id: 'asesor', label: 'Hablar con un asesor', icon: 'fa-solid fa-headset' });
-                bot(`Mmm, no encontré *${query}* 🤔${suggestion ? `\n¿Quisiste decir *${suggestion}*?` : '\nIntenta con otra palabra o elige una categoría.'}`, { buttons });
-                return;
-            }
-            if (results.length === 1 || (results[0].score - (results[1]?.score || 0) > 0.3)) {
-                pickStudy(results[0].item);
-                return;
-            }
-            const fuzzy = results.every(r => !r.exact);
-            bot(`${fuzzy ? `Encontré estudios parecidos a *${query}*` : `Encontré *${results.length}* ${results.length === 1 ? 'estudio' : 'estudios'} para *${query}*`} 🔎\nToca el botón para elegir.`, {
-                list: { button: 'Ver estudios', title: 'Resultados', sections: [{ title: `Resultados para "${query}"`, rows: studyRows(results.slice(0, 10).map(r => r.item)) }] },
-            });
-        }
-
-        function showPopular() {
-            const items = catalog().filter(item => item.top).slice(0, 10);
-            bot('Estos son los estudios que más nos piden ⭐', {
-                list: { button: 'Ver estudios', title: 'Más pedidos', sections: [{ title: 'Más pedidos', rows: studyRows(items) }] },
-            });
-        }
-
-        function showCategories() {
-            const cats = [...new Set(catalog().map(item => item.catLabel))];
-            bot('Elige una categoría 👇', {
-                list: {
-                    button: 'Ver categorías',
-                    title: 'Categorías',
-                    sections: [{ title: 'Categorías', rows: cats.map(cat => ({ id: `cat:${cat}`, title: cat, desc: `${catalog().filter(i => i.catLabel === cat).length} estudios` })) }],
-                },
-            });
-        }
-
-        // Muestra todos los estudios de la categoría, agrupados por letra inicial.
-        function showCategory(cat) {
-            const items = catalog()
-                .filter(item => item.catLabel === cat)
-                .sort((a, b) => a.n.localeCompare(b.n, 'es', { sensitivity: 'base' }));
-            const groups = new Map();
-            items.forEach(item => {
-                const letter = norm(item.n).charAt(0).toUpperCase() || '#';
-                const key = /[A-Z]/.test(letter) ? letter : '#';
-                if (!groups.has(key)) groups.set(key, []);
-                groups.get(key).push(item);
-            });
-            const sections = items.length > 15
-                ? [...groups].map(([letter, list]) => ({ title: letter, rows: studyRows(list) }))
-                : [{ title: cat, rows: studyRows(items) }];
-            bot(`Estos son los *${items.length}* estudios de *${cat}* 👇\nTambién puedes escribir el nombre para encontrarlo más rápido.`, {
-                list: { button: 'Ver estudios', title: cat, sections },
-            });
-        }
-
-        function pickStudy(item) {
-            const name = item.n.replace(/\s+/g, ' ').trim();
-            if (state.mode === 'prep') {
-                state.step = 'after';
-                bot(`📋 *${name}*\n\n${item.prep || 'No requiere preparación especial.'}`, {
-                    buttons: [
-                        { id: 'book:' + item.c, label: 'Agendar este estudio', icon: 'fa-regular fa-calendar-check' },
-                        { id: 'prep', label: 'Ver otro estudio', icon: 'fa-solid fa-magnifying-glass' },
-                        { id: 'menu', label: 'Menú principal', icon: 'fa-solid fa-bars' },
-                    ],
-                });
-                return;
-            }
-            if (state.mode === 'cotizar') {
-                state.step = 'after';
-                const days = item.dl || 'Consultar entrega';
-                bot(`💰 Cotización`, {
-                    card: `
-                        <div class="card-row"><span>${escapeHtml(name)}</span><span>${money(item.price)}</span></div>
-                        <div class="card-row"><span>Entrega</span><span>${days}</span></div>
-                        <div class="card-row"><span>Sucursales</span><span>${item.chk ? 'Confirmar con sucursal' : item.branches.length === 6 ? 'Todas' : item.branches.length}</span></div>
-                    `,
-                    buttons: [
-                        { id: 'book:' + item.c, label: 'Agendar este estudio', icon: 'fa-regular fa-calendar-check' },
-                        { id: 'cotizar', label: 'Cotizar otro', icon: 'fa-solid fa-magnifying-glass' },
-                        { id: 'menu', label: 'Menú principal', icon: 'fa-solid fa-bars' },
-                    ],
-                });
-                return;
-            }
-            addToCart(item);
-        }
-
-        function addToCart(item) {
-            state.mode = 'agendar';
-            if (!state.cart.some(i => i.c === item.c)) state.cart.push(item);
-            state.step = 'cart';
-            const total = state.cart.reduce((sum, i) => sum + (i.price || 0), 0);
-            const rows = state.cart.map(i => `<div class="card-row"><span>${escapeHtml(i.n.replace(/\s+/g, ' ').trim())}</span><span>${money(i.price)}</span></div>`).join('');
-            bot(`✅ Listo, agregué *${item.n.replace(/\s+/g, ' ').trim()}* a tu cita.`, {
-                card: `${rows}<div class="card-row card-total"><span>Total estimado</span><span>${money(total)}</span></div>`,
-                buttons: [
-                    { id: 'continue', label: 'Continuar', icon: 'fa-solid fa-arrow-right' },
-                    { id: 'add', label: 'Agregar otro estudio', icon: 'fa-solid fa-plus' },
-                    { id: 'clear', label: 'Vaciar y empezar de nuevo', icon: 'fa-solid fa-trash-can' },
-                ],
-            });
-        }
-
-        function availableBranches() {
-            return BRANCHES.filter(b => state.cart.every(item => (item.branches || []).includes(b.key)));
-        }
-
-        function askBranch() {
-            // Si llegó desde "Agendar aquí", la sucursal ya está elegida.
-            if (state.presetBranch && availableBranches().some(b => b.key === state.presetBranch)) {
-                state.branch = BRANCHES.find(b => b.key === state.presetBranch);
-                state.presetBranch = null;
-                return askDate();
-            }
-            const branches = availableBranches();
-            if (!branches.length) {
-                bot('Los estudios que elegiste no se hacen todos en la misma sucursal 😕 Te recomiendo agendarlos por separado o hablar con un asesor.', {
-                    buttons: [
-                        { id: 'clear', label: 'Empezar de nuevo', icon: 'fa-solid fa-rotate-left' },
-                        { id: 'asesor', label: 'Hablar con un asesor', icon: 'fa-solid fa-headset' },
-                    ],
-                });
-                return;
-            }
-            state.step = 'branch';
-            bot('📍 ¿En qué sucursal te queda mejor?', {
-                list: { button: 'Elegir sucursal', title: 'Sucursales', sections: [{ title: 'Disponibles para tus estudios', rows: branches.map(b => ({ id: `branch:${b.key}`, title: b.name, desc: b.address })) }] },
-            });
-        }
-
-        function nextDays() {
-            const days = [];
-            const today = new Date();
-            for (let i = 0; days.length < 6 && i < 10; i++) {
-                const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-                if (d.getDay() === 0) continue;
-                if (i === 0 && slotsFor(d).length === 0) continue;
-                const label = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
-                days.push({ date: d, label, long: `${['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}` });
-            }
-            return days;
-        }
-
-        function slotsFor(date) {
-            const today = new Date();
-            const isToday = date.toDateString() === today.toDateString();
-            const isSaturday = date.getDay() === 6;
-            return SLOTS.filter(slot => {
-                const [h, m] = slot.split(':').map(Number);
-                if (isSaturday && h >= 12) return false;
-                if (!isToday) return true;
-                return h * 60 + m > today.getHours() * 60 + today.getMinutes() + 60;
-            });
-        }
-
-        function askDate() {
-            state.step = 'date';
-            state.days = nextDays();
-            bot(`Perfecto, *${state.branch.name}* 👌\n📅 ¿Qué día quieres venir?`, {
-                list: { button: 'Elegir día', title: 'Días disponibles', sections: [{ title: 'Próximos días', rows: state.days.map((d, i) => ({ id: `date:${i}`, title: d.label, desc: d.long })) }] },
-            });
-        }
-
-        function askTime() {
-            state.step = 'time';
-            const slots = slotsFor(state.day.date);
-            const morning = slots.filter(s => Number(s.split(':')[0]) < 10);
-            const later = slots.filter(s => Number(s.split(':')[0]) >= 10);
-            const sections = [];
-            if (morning.length) sections.push({ title: 'Temprano (ideal si vas en ayuno)', rows: morning.map(s => ({ id: `time:${s}`, title: `${s} hrs` })) });
-            if (later.length) sections.push({ title: 'Más tarde', rows: later.map(s => ({ id: `time:${s}`, title: `${s} hrs` })) });
-            bot(`🕗 ¿A qué hora el *${state.day.long}*?`, { list: { button: 'Elegir horario', title: 'Horarios', sections } });
-        }
-
-        function askName() {
-            state.step = 'name';
-            bot('Casi listo ✨ ¿A nombre de quién agendamos la cita?\n_Escribe nombre y apellido._');
-        }
-
-        function summaryCard() {
-            const total = state.cart.reduce((sum, i) => sum + (i.price || 0), 0);
-            return `
-                <div class="card-row"><span>Paciente</span><span>${escapeHtml(state.name)}</span></div>
-                <div class="card-row"><span>Sucursal</span><span>${escapeHtml(state.branch.name)}</span></div>
-                <div class="card-row"><span>Fecha</span><span>${escapeHtml(state.day.label)} · ${state.time} hrs</span></div>
-                ${state.cart.map(i => `<div class="card-row"><span>${escapeHtml(i.n.replace(/\s+/g, ' ').trim())}</span><span>${money(i.price)}</span></div>`).join('')}
-                <div class="card-row card-total"><span>Total estimado</span><span>${money(total)}</span></div>
-            `;
-        }
-
-        function showSummary() {
-            state.step = 'confirm';
-            bot('Revisa tu cita 👇', {
-                card: summaryCard(),
-                buttons: [
-                    { id: 'confirm', label: 'Confirmar cita', icon: 'fa-solid fa-check' },
-                    { id: 'change-date', label: 'Cambiar día u hora', icon: 'fa-regular fa-calendar' },
-                    { id: 'cancel', label: 'Cancelar', icon: 'fa-solid fa-xmark' },
-                ],
-            });
-        }
-
-        function confirmBooking() {
-            const folio = `PRUEBA-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-            const preps = [...new Set(state.cart.map(i => i.prep).filter(Boolean))];
-            const text = [
-                'Hola Laboratorios BIOS, probé el asistente y quiero agendar esta cita de verdad:',
-                `Paciente: ${state.name}`,
-                `Sucursal: ${state.branch.name}`,
-                `Fecha: ${state.day.long} a las ${state.time} hrs`,
-                `Estudios: ${state.cart.map(i => i.n.replace(/\s+/g, ' ').trim()).join(', ')}`,
-                `Folio de prueba: ${folio}`,
-            ].join('\n');
-            state.step = 'done';
-            bot(`🧪 *Simulación terminada, ${state.name.split(' ')[0]}.*\n⚠️ Esto fue una prueba: *la cita NO quedó registrada* y no llega a la sucursal.\n\n🔖 Folio simulado: *${folio}*\n📍 ${state.branch.name} · ${state.branch.address}\n📞 ${state.branch.phone}`);
-            if (preps.length) bot(`📋 *Tu preparación:*\n\n${preps.map(p => `• ${p}`).join('\n\n')}`);
-            bot('Si quieres esta cita de verdad, mándala por WhatsApp y un asesor la confirma contigo.', {
-                buttons: [
-                    { id: 'send-wa', label: 'Agendar de verdad por WhatsApp', icon: 'fa-brands fa-whatsapp', href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}` },
-                    { id: 'menu', label: 'Volver al menú', icon: 'fa-solid fa-bars' },
-                ],
-            });
-            state.cart = [];
-        }
-
-        function showBranches() {
-            state.step = 'branches-info';
-            bot('Tenemos *6 sucursales* para atenderte 🏥', {
-                list: { button: 'Ver sucursales', title: 'Sucursales', sections: [{ title: 'Unidades BIOS', rows: BRANCHES.map(b => ({ id: `info:${b.key}`, title: b.name, desc: b.address })) }] },
-            });
-        }
-
-        function showBranchInfo(key) {
-            const b = BRANCHES.find(x => x.key === key);
-            bot(`📍 *${b.name}*\n${b.address}\n\n📞 ${b.phone}`, {
-                buttons: [
-                    { id: 'maps', label: 'Cómo llegar', icon: 'fa-solid fa-map-location-dot', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Laboratorios BIOS ${b.name} ${b.address}`)}` },
-                    { id: `bookat:${b.key}`, label: 'Agendar aquí', icon: 'fa-regular fa-calendar-check' },
-                    { id: 'menu', label: 'Menú principal', icon: 'fa-solid fa-bars' },
-                ],
-            });
-        }
-
-        function showWomen() {
-            state.step = 'after';
-            bot('💗 *Campaña de la mujer*\nColposcopía, Papanicolaou y cultivo vaginal con fechas especiales por unidad.\n\n*Requisitos:* 3 días de abstinencia sexual, no usar óvulos ni duchas vaginales y no estar menstruando.', {
-                buttons: [
-                    { id: 'search:papanicolaou', label: 'Agendar Papanicolaou', icon: 'fa-regular fa-calendar-check' },
-                    { id: 'calendar', label: 'Ver fechas por unidad', icon: 'fa-regular fa-calendar', href: '../mujer/' },
-                    { id: 'menu', label: 'Menú principal', icon: 'fa-solid fa-bars' },
-                ],
-            });
-        }
-
-        function showAdvisor() {
-            state.step = 'after';
-            bot('Con gusto te atiende una persona del equipo 🙋‍♀️\nHorario de atención: lunes a sábado.', {
-                buttons: [
-                    { id: 'wa', label: 'Abrir chat con un asesor', icon: 'fa-brands fa-whatsapp', href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Laboratorios BIOS, quiero hablar con un asesor.')}` },
-                    { id: 'menu', label: 'Menú principal', icon: 'fa-solid fa-bars' },
-                ],
-            });
-        }
-
-        // Despacha botones / filas de lista.
-        function handle(id) {
-            const [kind, ...rest] = id.split(':');
-            const value = rest.join(':');
-            switch (kind) {
-                case 'menu': return showMenu();
-                case 'agendar': return askStudy('agendar');
-                case 'cotizar': return askStudy('cotizar');
-                case 'prep': return askStudy('prep');
-                case 'sucursales': return showBranches();
-                case 'mujer': return showWomen();
-                case 'asesor': return showAdvisor();
-                case 'popular': return showPopular();
-                case 'categories': return showCategories();
-                case 'cat': return showCategory(value);
-                case 'search':
-                    if (state.mode !== 'cotizar' && state.mode !== 'prep') state.mode = 'agendar';
-                    state.step = 'study';
-                    return showResults(value);
-                case 'study': return pickStudy(byCode(value));
-                case 'book': state.mode = 'agendar'; return addToCart(byCode(value));
-                case 'add': state.step = 'study'; return bot('¿Qué otro estudio agregamos? Escríbelo 👇', { buttons: [{ id: 'popular', label: 'Ver los más pedidos', icon: 'fa-solid fa-star' }] });
-                case 'clear': state.cart = []; return askStudy('agendar');
-                case 'continue': return askBranch();
-                case 'branch':
-                    state.branch = BRANCHES.find(b => b.key === value);
-                    return askDate();
-                case 'bookat':
-                    state.presetBranch = value;
-                    return askStudy('agendar');
-                case 'info': return showBranchInfo(value);
-                case 'date':
-                    state.day = state.days[Number(value)];
-                    return askTime();
-                case 'time':
-                    state.time = value;
-                    return state.name ? showSummary() : askName();
-                case 'change-date': return askDate();
-                case 'confirm': return confirmBooking();
-                case 'cancel':
-                    state.cart = [];
-                    return showMenu('Sin problema, cancelé la cita. ¿Te ayudo con algo más?');
-                default: return showMenu();
-            }
-        }
-
-        // Texto libre: depende del paso actual.
-        function onText(text) {
-            const plain = norm(text);
-            if (/^(menu|inicio|hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ola)\b/.test(plain)) {
-                return showMenu('¡Hola! 👋 Aquí está el menú.');
-            }
-            if (/^(gracias|ok|okay|va|vale|perfecto)\b/.test(plain) && state.step !== 'name') {
-                return showMenu('¡Con gusto! 💙 ¿Algo más en lo que te ayude?');
-            }
-
-            if (state.step === 'name') {
-                if (plain.length < 3) return bot('¿Me compartes tu nombre completo, por favor? 🙏');
-                state.name = text.trim().replace(/\s+/g, ' ').replace(/(^|\s)(\p{L})/gu, (m, sp, c) => sp + c.toUpperCase());
-                return showSummary();
-            }
-
-            if (state.step === 'menu' || state.step === 'after' || state.step === 'done' || state.step === 'branches-info') {
-                const n = Number(plain);
-                if (n >= 1 && n <= MENU.length) return handle(MENU[n - 1].id);
-                const option = window.BiosSearch && window.BiosSearch.search(
-                    window.BiosSearch.createIndex(MENU, m => [{ text: m.title, weight: 1 }, { text: m.keys, weight: 0.95 }]),
-                    text, { minScore: 0.6 }
-                )[0];
-                if (option && option.score >= 0.75) return handle(option.item.id);
-                // Si escribe un estudio directo desde el menú, lo buscamos para agendar.
-                state.mode = 'agendar';
-                state.step = 'study';
-                return showResults(text.trim());
-            }
-
-            // Si hay una lista abierta, permite elegir escribiendo número o nombre.
-            if (pendingList) {
-                const rows = pendingList.sections.flatMap(s => s.rows);
-                const n = Number(plain);
-                if (n >= 1 && n <= rows.length) return handle(rows[n - 1].id);
-                const hit = rows.find(r => norm(r.title).includes(plain) && plain.length >= 3);
-                if (hit) return handle(hit.id);
-            }
-
-            if (['branch', 'date', 'time', 'confirm', 'cart'].includes(state.step)) {
-                if (state.step === 'cart') return showResults(text.trim());
-                return bot('Toca el botón de arriba para elegir una opción 👆 o escribe *menú* para empezar de nuevo.');
-            }
-
-            return showResults(text.trim());
+            // Con ?estudio=CLAVE en el enlace, empieza por ese estudio.
+            const preset = session === 1 ? new URLSearchParams(window.location.search).get('estudio') : null;
+            if (preset && window.BIOS.porClave(preset)) return bot(window.BiosAsistente.pulsar(`estudio:${preset}`, ctx));
+            const menu = window.BiosAsistente.pulsar('menu', ctx);
+            bot({ ...menu, texto: `¡Hola! 👋 Soy el asistente de *Laboratorios BIOS*.\n${menu.texto}` });
         }
 
         document.getElementById('composer').addEventListener('submit', event => {
@@ -1331,7 +904,7 @@
             input.value = '';
             sendIcon.className = 'fa-solid fa-microphone';
             user(text);
-            onText(text);
+            bot(window.BiosAsistente.responder(text, ctx));
         });
 
         input.addEventListener('input', () => {
@@ -1342,13 +915,14 @@
             if (event.key === 'Escape') closeSheet();
         });
 
-        document.getElementById('restart').addEventListener('click', start);
+        document.querySelectorAll('[data-restart]').forEach(el => el.addEventListener('click', start));
 
         // Aviso de prueba: aparece en cada visita y hay que aceptarlo para usar el asistente.
         const gate = document.getElementById('test-gate');
         const gateOk = document.getElementById('test-gate-ok');
         gateOk.addEventListener('click', () => {
             gate.hidden = true;
+            input.focus({ preventScroll: true });
         });
 
         window.addEventListener('DOMContentLoaded', () => {

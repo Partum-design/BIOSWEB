@@ -1,189 +1,76 @@
 #!/usr/bin/env python3
-"""Genera el catálogo completo de estudios BIOS desde el Excel.
+"""Genera las páginas del catálogo BIOS a partir de los datos públicos ya importados.
 
+Entrada:  assets/estudios-data.js y assets/bios-horarios.js (los escribe scripts/importar_catalogo.py)
 Salida:
-  assets/estudios-data.js     catálogo que usan buscador, /servicios, /mujer y el asistente de prueba
   estudios/index.html         directorio estático de todos los estudios (indexable)
   estudios/<slug>/index.html  una página por estudio (indexable, con datos estructurados)
   sitemap.xml, robots.txt
+  versión ?v= de cada asset propio en todas las páginas (huella del contenido)
 
-Uso:  python3 scripts/build_estudios.py [ruta.xlsx]
-Requiere openpyxl (pip install openpyxl).
+Uso:  python3 scripts/build_estudios.py
 """
+import hashlib
 import html
 import json
 import re
 import shutil
-import sys
 import unicodedata
-from urllib.parse import quote
 from datetime import date
 from pathlib import Path
-
-import openpyxl
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data' / 'total-estudios-bios.xlsx'
 SITE = 'https://biosweb.vercel.app'  # cambiar aquí al conectar el dominio propio
-WHATSAPP = '525537285981'
-ASSET_V = '20261105'
-
-# Sucursales: A = Tultepec y Cantú · B = Tepalcapa, Haciendas y Joya · C = Tepojaco
-GROUPS = {'A': ['Tultepec', 'Cantú'], 'B': ['Tepalcapa', 'Haciendas', 'Joya'], 'C': ['Tepojaco']}
-ALL_BRANCHES = ['Tultepec', 'Cantú', 'Tepalcapa', 'Haciendas', 'Joya', 'Tepojaco']
-BRANCH_NAMES = {'Cantú': 'Plaza Cantú', 'Joya': 'Plaza La Joya', 'Haciendas': 'Las Haciendas',
-                'Tepalcapa': 'Tepalcapa', 'Tepojaco': 'Tepojaco', 'Tultepec': 'Tultepec'}
-
-# Sección del Excel → (cat, etiqueta visible, icono lucide, slug de categoría)
-CATEGORIES = {
-    'laboratorio': ('Laboratorio (procesar)', 'Laboratorio clínico', 'test-tube-diagonal', 'laboratorio-clinico'),
-    'rayos x': ('Rayos X', 'Rayos X', 'scan-line', 'rayos-x'),
-    'usg': ('Ultrasonidos', 'Ultrasonido', 'radar', 'ultrasonido'),
-    'usg especial': ('Ultrasonidos', 'Ultrasonido', 'radar', 'ultrasonido'),
-    'tomografía': ('Tomografía', 'Tomografía', 'scan', 'tomografia'),
-    'especiales': ('Estudios especiales', 'Estudios especiales', 'sparkles', 'estudios-especiales'),
-    'mixto': ('Estudios especiales', 'Estudios especiales', 'sparkles', 'estudios-especiales'),
-    'dipatsi': ('Patología', 'Patología', 'microscope', 'patologia'),
-    'extra': ('Servicios adicionales', 'Servicios adicionales', 'stethoscope', 'servicios-adicionales'),
-    # Secciones sin clasificar en el Excel: son pruebas de laboratorio.
-    'revisar': ('Laboratorio (procesar)', 'Laboratorio clínico', 'test-tube-diagonal', 'laboratorio-clinico'),
-    'sucursal': ('Laboratorio (procesar)', 'Laboratorio clínico', 'test-tube-diagonal', 'laboratorio-clinico'),
-}
-CATEGORY_ORDER = ['Laboratorio clínico', 'Rayos X', 'Ultrasonido', 'Tomografía', 'Estudios especiales', 'Patología', 'Servicios adicionales']
-
-# Se publican todos los estudios del Excel, incluso los marcados como BAJA o QUITAR.
-def is_discontinued(section, note):
-    return False
+SECTION_ORDER = ['Laboratorio clínico', 'Rayos X', 'Ultrasonido', 'Ultrasonido especializado', 'Tomografía',
+                 'Estudios especiales', 'Paquetes mixtos', 'Patología', 'Servicios adicionales']
 
 
-def clean(text):
-    return re.sub(r'\s+', ' ', str(text or '')).strip()
+def leer_js(archivo, variable):
+    """Lee una asignación «window.X = <JSON>;» de un archivo de datos generado."""
+    texto = (ROOT / 'assets' / archivo).read_text(encoding='utf-8')
+    return json.loads(re.search(rf'^window\.{variable} = (.*);$', texto, re.M).group(1))
 
 
-def fix_prep(text):
-    text = clean(text)
-    text = re.sub(r'prepe?raci[oó]n', 'preparación', text, flags=re.I)
-    text = text.replace('No requiere preparación especial', 'No requiere preparación especial.')
-    text = re.sub(r'\.\.+', '.', text)
-    return text or 'No requiere preparación especial.'
+def constante(nombre):
+    """Lee un valor de assets/bios-core.js para no repetirlo aquí."""
+    return re.search(rf"\b{nombre}: '([^']+)'", (ROOT / 'assets' / 'bios-core.js').read_text(encoding='utf-8')).group(1)
+
+
+def pares_core(nombre):
+    cuerpo = re.search(rf'const {nombre} = {{(.*?)}};', (ROOT / 'assets' / 'bios-core.js').read_text(encoding='utf-8'), re.S).group(1)
+    return {k.strip("'"): v for k, v in re.findall(r"('[^']+'|\w+): '([^']+)'", cuerpo)}
+
+
+ETIQUETA = constante('etiqueta')
+WA_URL = f"https://wa.me/{constante('telefono')}?text=" + quote(constante('borrador'), safe="!'()*")
+BRANCH_NAMES = pares_core('SEDES')
+ESTADOS = pares_core('ESTADOS')
+HORARIOS = leer_js('bios-horarios.js', 'BIOS_HORARIOS')
 
 
 def ascii_fold(text):
     return unicodedata.normalize('NFD', text).encode('ascii', 'ignore').decode()
 
 
-def slugify(text):
-    return re.sub(r'[^a-z0-9]+', '-', ascii_fold(text).lower()).strip('-')[:70].strip('-')
+def buscable(text):
+    return re.sub(r'[^a-z0-9]+', ' ', ascii_fold(text).lower()).strip()
 
 
-def parse_branches(value):
-    raw = clean(value).upper()
-    letters = set(re.findall(r'\b([ABC])\b', raw))
-    if not letters:  # sin sucursal definida en el Excel
-        return list(ALL_BRANCHES), True
-    branches = [b for g in 'ABC' if g in letters for b in GROUPS[g]]
-    return [b for b in ALL_BRANCHES if b in branches], False
-
-
-def parse_days(value):
-    if value is None or value == '':
-        return None, 'Consultar entrega'
-    if isinstance(value, (int, float)):
-        d = int(value)
-        return d, 'Mismo día' if d == 0 else '1 día hábil' if d == 1 else f'{d} días hábiles'
-    text = clean(value)
-    if 'hora' in text.lower():
-        return 0, text
-    return None, text
-
-
-def keywords(desc, name):
-    """Sinónimos útiles de la columna Descripción (sin frases de relleno)."""
-    seen, out = set(), []
-    base = ascii_fold(name).lower()
-    for part in re.split(r'[;\n]', str(desc or '')):
-        term = clean(part).strip('. ')
-        low = ascii_fold(term).lower()
-        if not term or low in seen or low == base:
-            continue
-        if re.match(r'^(prueba|estudio) de ', low) and ascii_fold(low.split(' de ', 1)[1]) == base:
-            continue
-        seen.add(low)
-        out.append(term)
-    return out
-
-
-def includes(value):
-    return [clean(x).rstrip(',') for x in re.split(r'[\n,]', str(value or '')) if clean(x).rstrip(',')]
-
-
-def load_previous_flags():
-    path = ROOT / 'assets' / 'estudios-data.js'
-    try:
-        m = re.search(r'window\.BIOS_ESTUDIOS = (\[.*?\]);', path.read_text(encoding='utf-8'), re.S)
-        return {i['c']: i for i in json.loads(m.group(1))}
-    except Exception:
-        return {}
-
-
-def read_catalog():
-    flags = load_previous_flags()
-    wb = openpyxl.load_workbook(SOURCE, read_only=True, data_only=True)
-    rows = list(wb.worksheets[0].iter_rows(values_only=True))
-    head = [clean(h) for h in rows[0]]
-    col = {name: head.index(name) for name in head if name}
-    get = lambda r, name: r[col[name]] if col.get(name) is not None and col[name] < len(r) else None
-
-    items, skipped, slugs = [], [], set()
-    for r in rows[1:]:
-        code, name = clean(get(r, 'Clave o componentes')), clean(get(r, 'Nombre'))
-        if not code or not name:
-            continue
-        section = clean(get(r, 'Sección')).lower()
-        if is_discontinued(section, get(r, 'Nota')):
-            skipped.append(f'{code} · {name}')
-            continue
-        if section == 'baja':  # sin sección propia: se clasifica por el tipo de estudio
-            section = 'usg' if code.upper().startswith('USG') else 'especiales'
-        cat, label, icon, cat_slug = CATEGORIES.get(section, CATEGORIES['laboratorio'])
-        price = get(r, 'Precio')
-        price_label = None
-        if isinstance(price, (int, float)):
-            price = int(round(price))
-        else:
-            price_label = clean(price) or 'Consultar'
-            price = None
-        days, dl = parse_days(get(r, 'Entrega (días)'))
-        branches, unconfirmed = parse_branches(get(r, 'Sucursal'))
-        slug = slugify(name) or slugify(code)
-        if slug in slugs:
-            slug = f'{slug}-{slugify(code)}'
-        n = 2
-        while slug in slugs:
-            slug, n = f'{slug}-{n}', n + 1
-        slugs.add(slug)
-        prev = flags.get(code, {})
-        item = {
-            'c': code, 'n': name, 't': clean(get(r, 'Tipo')) or 'Estudio',
-            'cat': cat, 'catLabel': label, 'icon': icon, 'cs': cat_slug,
-            'price': price, 'days': days, 'dl': dl,
-            'prep': fix_prep(get(r, 'Preparación para el paciente')),
-            'branches': branches,
-            'top': bool(prev.get('top')), 'alta': bool(prev.get('alta')), 'campaign': bool(prev.get('campaign')),
-            's': slug,
-        }
-        if price_label:
-            item['priceLabel'] = price_label
-        if unconfirmed:
-            item['chk'] = True
-        kw = keywords(get(r, 'Descripción'), name)
-        if kw:
-            item['k'] = '; '.join(kw)
-        inc = includes(get(r, 'Paquete Estudios incluidos'))
-        if inc:
-            item['inc'] = inc
-        items.append(item)
-    return items, skipped
+def disponibilidad(item):
+    """Misma lectura que BIOS.disponibilidad() en assets/bios-core.js; tests/ comprueba que coincidan."""
+    perfil = HORARIOS['perfiles'].get(item.get('hp'))
+    filas = []
+    for sede in HORARIOS['sedes']:
+        c = perfil[sede] if perfil else {'e': 'conf', 'n': ['Confirma la disponibilidad antes de acudir']} if sede in item['branches'] else {'e': 'no'}
+        horario = [f'{h} (por confirmar)' if d == 'Por confirmar' else f'{d} {h}' for d, h in c.get('h', [])]
+        notas = list(c.get('n', []))
+        if c['e'] == 'sin':
+            notas.append('Pregunta el horario antes de acudir')
+        if c['e'] == 'otra':
+            notas.append(f"Pregunta en {' o '.join(BRANCH_NAMES[r] for r in c['r'])}; confirma allí antes de acudir")
+        filas.append((BRANCH_NAMES[sede], c['e'], ESTADOS[c['e']], horario, notas))
+    return filas
 
 
 # ---------------------------------------------------------------- HTML
@@ -191,7 +78,7 @@ e = lambda text: html.escape(str(text), quote=True)
 
 
 def money(item):
-    return f"${item['price']:,} MXN" if item['price'] is not None else item.get('priceLabel', 'Consultar')
+    return f"${item['price']:,} MXN" if item['price'] is not None else 'Consultar precio'
 
 
 def head(title, description, canonical, prefix, extra=''):
@@ -219,12 +106,14 @@ def head(title, description, canonical, prefix, extra=''):
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{prefix}assets/multipage.css?v=20261105">
-    <link rel="stylesheet" href="{prefix}assets/compact.css?v=20261007">
+    <link rel="stylesheet" href="{prefix}assets/multipage.css?v=0">
+    <link rel="stylesheet" href="{prefix}assets/compact.css?v=0">
     <script>window.BIOS_BASE = '{prefix}';</script>
-    <script src="{prefix}assets/site.js?v={ASSET_V}" defer></script>
-    <link rel="stylesheet" href="{prefix}assets/polish.css?v=20261103">
-    <link rel="stylesheet" href="{prefix}assets/estudios.css?v={ASSET_V}">
+    <script src="{prefix}assets/bios-core.js?v=0" defer></script>
+    <script src="{prefix}assets/bios-campana.js?v=0" defer></script>
+    <script src="{prefix}assets/site.js?v=0" defer></script>
+    <link rel="stylesheet" href="{prefix}assets/polish.css?v=0">
+    <link rel="stylesheet" href="{prefix}assets/estudios.css?v=0">
 {extra}</head>
 <body>
     <div class="page-shell">
@@ -239,22 +128,29 @@ FOOT = '''    </div>
 '''
 
 
+def nota_confirmar(item):
+    if item.get('cont'):
+        return 'Confirma con BIOS si este servicio sigue activo antes de acudir.'
+    if item.get('ext') or item.get('alt'):
+        return 'Confirma precio y disponibilidad con BIOS antes de acudir.'
+    return ''
+
+
 def meta_description(item):
-    parts = [f"{item['n']} en Laboratorios BIOS"]
-    parts.append(f"precio {money(item)}" if item['price'] is not None else 'precio a consultar')
-    parts.append(f"entrega {item['dl'].lower()}")
-    text = ', '.join(parts) + '. ' + item['prep']
-    text += ' Agenda en Cuautitlán, Tultepec y Tepojaco.'
+    parts = [f"{item['n']} en Laboratorios BIOS",
+             f"precio {money(item)}" if item['price'] is not None else 'consultar precio',
+             'consultar entrega' if item['days'] is None else f"entrega en {item['dl'].lower()}"]
+    text = ', '.join(parts) + '. ' + item['prep'].rstrip('.') + '. Consulta sucursales y horarios.'
     return text if len(text) <= 158 else text[:155].rsplit(' ', 1)[0] + '…'
 
 
+def alias(item):
+    return item['k'].split('; ')[:5] if item.get('k') else []
+
+
 def json_ld(item, url):
-    test = {
-        '@type': 'MedicalTest', 'name': item['n'], 'alternateName': item['c'],
-        'description': item['prep'], 'url': url,
-    }
-    if item.get('k'):
-        test['alternateName'] = [item['c']] + item['k'].split('; ')[:8]
+    test = {'@type': 'MedicalTest', 'name': item['n'], 'alternateName': [item['c']] + alias(item),
+            'description': item['prep'], 'url': url}
     service = {
         '@type': 'Service', 'name': item['n'], 'serviceType': item['catLabel'], 'url': url,
         'provider': {'@type': 'MedicalClinic', 'name': 'Laboratorios BIOS', 'url': SITE + '/',
@@ -263,8 +159,7 @@ def json_ld(item, url):
         'areaServed': ['Cuautitlán', 'Cuautitlán Izcalli', 'Tultepec', 'Tepojaco', 'Estado de México'],
     }
     if item['price'] is not None:
-        service['offers'] = {'@type': 'Offer', 'price': item['price'], 'priceCurrency': 'MXN',
-                             'availability': 'https://schema.org/InStock', 'url': url}
+        service['offers'] = {'@type': 'Offer', 'price': item['price'], 'priceCurrency': 'MXN', 'url': url}
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Estudios', 'item': SITE + '/estudios/'},
@@ -275,26 +170,46 @@ def json_ld(item, url):
     return '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 
 
-def study_page(item, related):
+def bloque_incluye(item):
+    if item.get('inc'):
+        return '<section class="panel estudio-block"><h2>Qué incluye</h2><ul class="estudio-list">' + \
+               ''.join(f'<li><i data-lucide="check" class="w-4 h-4"></i>{e(x)}</li>' for x in item['inc']) + '</ul></section>'
+    if item.get('incq'):
+        return f'<section class="panel estudio-block"><h2>Qué incluye</h2><p>{e(item["incq"])} con el equipo de BIOS.</p></section>'
+    if item.get('mod'):
+        return f'<section class="panel estudio-block"><h2>Modalidad</h2><p>{e(item["mod"])}</p></section>'
+    return ''
+
+
+def bloque_sedes(item, p):
+    filas = ''
+    for nombre, clave, estado, horario, notas in disponibilidad(item):
+        detalle = ''.join(f'<span>{e(h)}</span>' for h in horario) + ''.join(f'<small>{e(n)}</small>' for n in notas)
+        if clave == 'campana':
+            detalle = f'<a href="{p}mujer/#calendario">Ver fechas de la campaña</a>' + detalle
+        filas += f'<li class="sede-fila" data-estado="{clave}"><strong>{e(nombre)}</strong><em>{e(estado)}</em><div>{detalle}</div></li>'
+    return filas
+
+
+def study_page(item, related, catalogo):
     url = f"{SITE}/estudios/{item['s']}/"
     p = '../../'
     title = f"{item['n']} — precio y preparación | Laboratorios BIOS"
-    wa = f"https://wa.me/{WHATSAPP}?text=" + html.escape(
-        quote(f"Hola Laboratorios BIOS, quiero agendar o cotizar el estudio: {item['n']} ({item['c']})"))
-    branches = ''.join(f'<li><i data-lucide="map-pin" class="w-4 h-4"></i>{e(BRANCH_NAMES[b])}</li>' for b in item['branches'])
-    chk = '<p class="estudio-note"><i data-lucide="info" class="w-4 h-4"></i> Confirma con tu sucursal que este estudio esté disponible antes de acudir.</p>' if item.get('chk') else ''
-    inc = ''
-    if item.get('inc'):
-        inc = '<section class="panel estudio-block"><h2>Incluye</h2><ul class="estudio-list">' + \
-              ''.join(f'<li><i data-lucide="check" class="w-4 h-4"></i>{e(x)}</li>' for x in item['inc']) + '</ul></section>'
+    nota = nota_confirmar(item)
+    nota = f'<p class="estudio-note"><i data-lucide="info" class="w-4 h-4"></i> {e(nota)}</p>' if nota else ''
+    if item.get('alt'):
+        enlaces = ''.join(f'<li><a class="estudio-link" href="../{e(catalogo[c]["s"])}/">{e(catalogo[c]["n"])} · {e(money(catalogo[c]))}</a></li>' for c in item['alt'])
+        nota += f'<section class="panel estudio-block"><h2>Versión vigente en el catálogo</h2><ul class="estudio-list">{enlaces}</ul></section>'
+    campana = f'<p class="estudio-campana"><strong>Agenda en recepción con $100</strong><a class="estudio-link" href="{p}mujer/#calendario">Ver calendario de la campaña</a></p>' if item.get('campaign') else ''
     kw = ''
-    if item.get('k'):
-        kw = '<section class="panel estudio-block"><h2>También lo puedes encontrar como</h2><p class="estudio-tags">' + \
-             ''.join(f'<span>{e(x)}</span>' for x in item['k'].split('; ')[:14]) + '</p></section>'
+    if alias(item):
+        kw = '<section class="panel estudio-block"><h2>También se busca como</h2><p class="estudio-tags">' + \
+             ''.join(f'<span>{e(x)}</span>' for x in alias(item)) + '</p></section>'
     rel = ''.join(f'<li><a href="../{e(r["s"])}/"><span>{e(r["n"])}</span><b>{e(money(r))}</b></a></li>' for r in related)
     return head(title, meta_description(item), url, p, json_ld(item, url)) + f'''
         <main class="page-enter estudio-page">
             <nav class="estudio-crumbs" aria-label="Migas de pan">
+                <a id="volver-busqueda" href="{p}servicios/" hidden>← Volver a tu búsqueda</a>
                 <a href="{p}">Inicio</a><span>/</span><a href="../">Estudios</a><span>/</span><a href="../#{item['cs']}">{e(item['catLabel'])}</a>
             </nav>
             <div class="estudio-grid">
@@ -306,24 +221,27 @@ def study_page(item, related):
                         <div><small>Precio</small><strong>{e(money(item))}</strong></div>
                         <div><small>Entrega de resultados</small><strong>{e(item['dl'])}</strong></div>
                     </div>
-                    <div class="estudio-actions">
-                        <a class="primary-button !bg-[#25D366]" target="_blank" rel="noopener" href="{wa}"><i class="fa-brands fa-whatsapp text-lg"></i> Agendar o cotizar por WhatsApp</a>
-                    </div>
+                    {campana}
                 </article>
                 <div class="estudio-side">
+                    {nota}
+                    {bloque_incluye(item)}
                     <section class="panel estudio-block">
                         <h2>Preparación</h2>
                         <p>{e(item['prep'])}</p>
                     </section>
-                    {inc}
                     <section class="panel estudio-block">
-                        <h2>Sucursales donde se realiza</h2>
-                        <ul class="estudio-list estudio-branches">{branches}</ul>
-                        {chk}
-                        <a class="estudio-link" href="{p}sucursales/">Ver horarios y ubicación <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        <h2>Sucursales y horarios</h2>
+                        <ul class="sede-lista">{bloque_sedes(item, p)}</ul>
+                        <a class="estudio-link" href="{p}sucursales/">Ver ubicación y teléfonos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     </section>
                     {kw}
                 </div>
+                <section class="panel estudio-block estudio-contacto">
+                    <h2>¿Tienes dudas?</h2>
+                    <p>Abre WhatsApp y escribe al equipo de BIOS. Tú decides si envías el mensaje.</p>
+                    <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="{e(WA_URL)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>{ETIQUETA}</span></a>
+                </section>
             </div>
             <section class="panel estudio-block estudio-related">
                 <h2>Otros estudios de {e(item['catLabel'].lower())}</h2>
@@ -331,12 +249,23 @@ def study_page(item, related):
                 <a class="estudio-link" href="../">Ver los {TOTAL} estudios <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
             </section>
         </main>
+        <script>
+            // Regresa al catálogo con la misma búsqueda y filtros con los que llegó.
+            try {{
+                const origen = new URL(document.referrer);
+                if (origen.origin === location.origin && /\\/servicios\\/$/.test(origen.pathname)) {{
+                    const volver = document.getElementById('volver-busqueda');
+                    volver.href = origen.href;
+                    volver.hidden = false;
+                }}
+            }} catch (error) {{ /* sin página de origen */ }}
+        </script>
 ''' + FOOT
 
 
 def directory_page(items):
     p = '../'
-    by_cat = {label: [i for i in items if i['catLabel'] == label] for label in CATEGORY_ORDER}
+    by_cat = {label: [i for i in items if i['catLabel'] == label] for label in SECTION_ORDER}
     nav = ''.join(f'<a class="chip" href="#{v[0]["cs"]}">{e(k)} <span class="chip-count">{len(v)}</span></a>' for k, v in by_cat.items() if v)
     sections = ''
     for label, group in by_cat.items():
@@ -344,7 +273,7 @@ def directory_page(items):
             continue
         group = sorted(group, key=lambda i: ascii_fold(i['n']).lower())
         rows = ''.join(
-            f'<li data-q="{e(ascii_fold((i["n"] + " " + i["c"] + " " + i.get("k", "")).lower()))}"><a href="{e(i["s"])}/"><span>{e(i["n"])}<small>{e(i["c"])} · {e(i["dl"])}</small></span><b>{e(money(i))}</b></a></li>'
+            f'<li data-q="{e(buscable(" ".join([i["n"], i["c"], i.get("k", "")] + i.get("inc", []))))}"><a href="{e(i["s"])}/"><span>{e(i["n"])}<small>{e(i["c"])} · {e(i["dl"])}</small></span><b>{e(money(i))}</b></a></li>'
             for i in group)
         sections += f'<section class="panel estudio-block estudio-dir" id="{group[0]["cs"]}"><h2><i data-lucide="{group[0]["icon"]}" class="w-5 h-5"></i> {e(label)} <span>{len(group)}</span></h2><ul>{rows}</ul></section>\n'
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Estudios de Laboratorios BIOS',
@@ -357,10 +286,10 @@ def directory_page(items):
             <div class="dark-panel estudio-hero estudio-dir-hero">
                 <span class="section-kicker !bg-white/10 !border-white/15 !text-cyan-100"><i data-lucide="microscope" class="w-4 h-4"></i> Directorio BIOS</span>
                 <h1 class="brand-type">Todos nuestros estudios</h1>
-                <p>{len(items)} estudios y paquetes con precio, tiempo de entrega y preparación. Toca cualquiera para ver el detalle o agendarlo.</p>
+                <p>{len(items)} estudios y paquetes con precio, tiempo de entrega y preparación. Toca cualquiera para ver sucursales, horarios y preparación.</p>
                 <div class="estudio-actions">
                     <a class="primary-button" href="{p}servicios/"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Filtrar por sucursal y precio</a>
-                    <a class="primary-button !bg-white !text-[#0A1C2E]" target="_blank" rel="noopener" href="https://wa.me/{WHATSAPP}?text={quote("Hola Laboratorios BIOS, quiero agendar un estudio")}"><i class="fa-brands fa-whatsapp text-lg"></i> Agendar por WhatsApp</a>
+                    <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="{e(WA_URL)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>{ETIQUETA}</span></a>
                 </div>
             </div>
             <div class="estudio-dir-tools">
@@ -373,7 +302,7 @@ def directory_page(items):
     <script>
         (() => {{
             const input = document.getElementById('dir-search');
-            const fold = t => t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+            const fold = t => t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ');
             input.addEventListener('input', () => {{
                 const words = fold(input.value).split(/\\s+/).filter(Boolean);
                 let shown = 0;
@@ -398,46 +327,72 @@ STATIC_PAGES = ['', 'servicios/', 'estudios/', 'sucursales/', 'mujer/', 'conocen
                 'facturacion/', 'unete/', 'aviso-privacidad/', 'terminos-uso/']
 
 
+def sin_version(texto):
+    return re.sub(r'\?v=[0-9a-f]+', '?v=', texto)
+
+
+def huella(ruta):
+    return hashlib.sha256(ruta.read_bytes()).hexdigest()[:10]
+
+
+def sellar(texto):
+    """Pone en cada asset propio la huella de su contenido, para no servir datos viejos en caché."""
+    def cambia(m):
+        ruta = ROOT / 'assets' / m.group(1)
+        return f'assets/{m.group(1)}?v={huella(ruta)}' if ruta.exists() else m.group(0)
+    return re.sub(r'assets/([\w.-]+\.(?:js|css))\?v=[0-9a-f]+', cambia, texto)
+
+
 def main():
     global TOTAL
-    items, skipped = read_catalog()
+    items = leer_js('estudios-data.js', 'BIOS_ESTUDIOS')
+    apartados = leer_js('estudios-data.js', 'BIOS_ESTUDIOS_CONFLICTO')
+    catalogo = {i['c']: i for i in items}
     TOTAL = len(items)
 
-    data = json.dumps(items, ensure_ascii=False, separators=(',', ':'))
-    (ROOT / 'assets' / 'estudios-data.js').write_text(
-        f'// Catálogo BIOS ({len(items)} estudios) — generado por scripts/build_estudios.py desde "{SOURCE.name}". No editar a mano.\n'
-        f'window.BIOS_ESTUDIOS = {data};\n', encoding='utf-8')
+    # site.js carga el catálogo bajo demanda: se sella primero porque su propia huella depende de ello.
+    sitio = ROOT / 'assets' / 'site.js'
+    sitio.write_text(sellar(sitio.read_text(encoding='utf-8')), encoding='utf-8')
 
-    out = ROOT / 'estudios'
-    for child in out.iterdir() if out.exists() else []:
-        if child.is_dir():
-            shutil.rmtree(child)
-    out.mkdir(exist_ok=True)
-    for item in items:
+    mapa = ROOT / 'sitemap.xml'
+    fechas = dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>', mapa.read_text(encoding='utf-8'))) if mapa.exists() else {}
+    hoy = date.today().isoformat()
+    urls = []
+
+    def publicar(ruta, texto, url=None):
+        texto = sellar(texto)
+        previo = ruta.read_text(encoding='utf-8') if ruta.exists() else ''
+        if previo != texto:
+            ruta.parent.mkdir(parents=True, exist_ok=True)
+            ruta.write_text(texto, encoding='utf-8')
+        if url:
+            igual = sin_version(previo) == sin_version(texto)
+            urls.append((url, fechas.get(url, hoy) if igual else hoy))
+
+    salida = ROOT / 'estudios'
+    vigentes = {i['s'] for i in items + apartados}
+    for hijo in salida.iterdir():
+        if hijo.is_dir() and hijo.name not in vigentes:
+            shutil.rmtree(hijo)
+    publicar(salida / 'index.html', directory_page(items), f'{SITE}/estudios/')
+    for item in items + apartados:
         same = [i for i in items if i['catLabel'] == item['catLabel'] and i is not item]
-        same.sort(key=lambda i: (not i['top'], not i['alta'], abs((i['price'] or 0) - (item['price'] or 0))))
-        page = out / item['s']
-        page.mkdir()
-        (page / 'index.html').write_text(study_page(item, same[:8]), encoding='utf-8')
-    (out / 'index.html').write_text(directory_page(items), encoding='utf-8')
+        same.sort(key=lambda i: (not i.get('top'), not i.get('alta'), abs((i['price'] or 0) - (item['price'] or 0))))
+        # Una versión en conflicto conserva su URL, pero no muestra un precio en duda ni entra al sitemap.
+        vista = {**item, 'price': None} if item.get('alt') else item
+        publicar(salida / item['s'] / 'index.html', study_page(vista, same[:8], catalogo),
+                 None if item.get('alt') else f"{SITE}/estudios/{item['s']}/")
 
-    today = date.today().isoformat()
-    urls = [f'{SITE}/{p}' for p in STATIC_PAGES] + [f"{SITE}/estudios/{i['s']}/" for i in items]
-    (ROOT / 'sitemap.xml').write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'  <url><loc>{e(u)}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
-    (ROOT / 'robots.txt').write_text(
-        f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
+    for pagina in [ROOT / 'index.html'] + sorted(ROOT.glob('*/index.html')):
+        if pagina.parent.name not in ('estudios', 'bios-portal'):
+            publicar(pagina, pagina.read_text(encoding='utf-8'))
 
-    # Versión del catálogo en las páginas que lo cargan, para que el navegador no use una copia vieja.
-    stamp = date.today().strftime('%Y%m%d')
-    for page in [ROOT / 'index.html', ROOT / 'assets' / 'site.js'] + [ROOT / d / 'index.html' for d in ('servicios', 'prueba-asistente-7k3q9x', 'mujer')]:
-        text = page.read_text(encoding='utf-8')
-        page.write_text(re.sub(r'estudios-data\.js\?v=\d+', f'estudios-data.js?v={stamp}', text), encoding='utf-8')
-
-    print(f'{len(items)} estudios publicados · {len(skipped)} omitidos (dados de baja):')
-    for s in skipped:
-        print('  -', s)
+    lineas = [f'  <url><loc>{SITE}/{p}</loc></url>' for p in STATIC_PAGES if p != 'estudios/']
+    lineas += [f'  <url><loc>{e(u)}</loc><lastmod>{f}</lastmod></url>' for u, f in urls]
+    mapa.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                    + '\n'.join(lineas) + '\n</urlset>\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
+    print(f'{len(items)} estudios publicados · {len(apartados)} en conflicto con página propia')
 
 
 TOTAL = 0

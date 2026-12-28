@@ -19,8 +19,8 @@
     
     <!-- AOS Animation Library -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="assets/multipage.css?v=20261105" />
-    <link rel="stylesheet" href="assets/compact.css?v=20261007" />
+    <link rel="stylesheet" href="assets/multipage.css?v=70220d41e3" />
+    <link rel="stylesheet" href="assets/compact.css?v=98ec5f554c" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -493,6 +493,7 @@
             #promo-modal { padding: 0.85rem; }
             #promo-modal .modal-content { border-radius: 1.25rem; max-height: 88vh; overflow-y: auto; }
             #promo-modal .grid > div:first-child { min-height: 128px !important; }
+            #promo-modal .grid.gap-2 > div:first-child { min-height: 0 !important; }
             #promo-modal .grid > div:last-child { padding: 1.15rem !important; }
             #promo-modal h3 { font-size: 1.45rem !important; line-height: 1.12 !important; margin-bottom: 0.55rem !important; }
             #promo-modal .grid > div:last-child > p:first-child { margin-bottom: 0.55rem !important; }
@@ -567,10 +568,12 @@
             }
         }
     </style>
-    <script src="assets/estudios-data.js?v=20261113" defer></script>
-    <script src="assets/bios-search.js?v=4" defer></script>
-    <script src="assets/site.js?v=20261105" defer></script>
-    <link rel="stylesheet" href="assets/polish.css?v=20261007">
+    <script src="assets/estudios-data.js?v=0ac4beee66" defer></script>
+    <script src="assets/bios-search.js?v=c6659e0de8" defer></script>
+    <script src="assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="assets/bios-campana.js?v=0971c64584" defer></script>
+    <script src="assets/site.js?v=9eeebd68b8" defer></script>
+    <link rel="stylesheet" href="assets/polish.css?v=366efee0b1">
 </head>
 <body class="font-inter text-gray-800 compact-site">
 
@@ -609,7 +612,7 @@
                     <span class="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#0A1C2E]">0</span>
                 </button>
                 <button class="hidden lg:flex bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white text-sm font-bold py-2.5 px-6 rounded-full transition items-center gap-2 shadow-lg shadow-blue-500/25">
-                    <i data-lucide="calendar-check" class="w-4 h-4"></i> Agendar Cita
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Quiero hablar con alguien en WhatsApp
                 </button>
                 <button id="mobile-menu-button" class="lg:hidden text-white p-2 hover:bg-white/10 rounded-lg" aria-label="Abrir menú móvil" onclick="openMobileDrawer()"><i data-lucide="menu" class="w-7 h-7"></i></button>
             </div>
@@ -678,8 +681,8 @@
                     <div class="relative z-10">
                         <p class="text-[10px] uppercase tracking-[0.35em] text-blue-200 font-black mb-2">Informes</p>
                         <p class="font-outfit text-2xl font-black leading-tight mb-3">Pide ayuda por WhatsApp</p>
-                        <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20informes%20desde%20el%20menú%20móvil" target="_blank" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#25D366] text-white font-black shadow-lg shadow-green-500/20">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i> Escríbenos por WhatsApp
+                        <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener" class="bios-contacto inline-flex items-center gap-2 px-4 py-3 rounded-2xl font-black">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> <span>Quiero hablar con alguien en WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -778,7 +781,7 @@
                                     <i data-lucide="sparkles" class="w-4 h-4"></i> Paquetes destacados
                                 </span>
                                 <h3 class="font-outfit text-4xl md:text-5xl font-black text-white leading-tight mb-4">Elige por objetivo, no por lista interminable.</h3>
-                                <p class="text-blue-100/90 text-lg leading-relaxed">Filtra preventivos, imagen y perfiles clínicos para encontrar más rápido lo que necesitas y agendar en un clic.</p>
+                                <p class="text-blue-100/90 text-lg leading-relaxed">Filtra preventivos, imagen y perfiles clínicos para encontrar más rápido lo que necesitas.</p>
                             </div>
                             <div id="service-feature-visual" class="interactive-depth premium-surface service-orbit rounded-[2rem] border border-white/15 p-4 sm:p-5 min-h-[260px] sm:min-h-[290px] relative overflow-hidden">
                                 <canvas id="service-feature-canvas" class="service-three-canvas"></canvas>
@@ -801,7 +804,7 @@
                                             <p class="text-[9px] sm:text-[10px] text-blue-100 font-bold uppercase">sucursales</p>
                                         </div>
                                         <div class="service-feature-stat rounded-2xl p-3 text-center">
-                                            <p class="text-xl sm:text-2xl font-black text-white leading-none">$400</p>
+                                            <p class="text-xl sm:text-2xl font-black text-white leading-none" id="home-desde">—</p>
                                             <p class="text-[9px] sm:text-[10px] text-blue-100 font-bold uppercase">desde</p>
                                         </div>
                                     </div>
@@ -829,12 +832,10 @@
                         </label>
                         <div id="home-search-results" class="hidden mb-5 rounded-2xl border border-blue-100 bg-blue-50/60 p-3"></div>
                         <div class="flex flex-wrap items-center gap-3 mb-5">
-                            <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20informes%20sobre%20un%20servicio" target="_blank" class="magnetic-action inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#25D366] text-white font-black text-sm shadow-lg shadow-green-500/20 hover:-translate-y-0.5 transition">
-                                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp informes
+                            <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener" class="bios-contacto magnetic-action inline-flex items-center gap-2 px-4 py-3 rounded-2xl font-black text-sm transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> <span>Quiero hablar con alguien en WhatsApp</span>
                             </a>
-                            <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20me%20ayudan%20a%20buscar%20un%20servicio" target="_blank" class="text-sm font-bold text-gray-600 hover:text-blue-600 transition">
-                                ¿No encuentras tu estudio? Pregúntanos
-                            </a>
+                            <span class="text-sm font-bold text-gray-600">¿No encuentras tu estudio? Te ayudamos a ubicarlo.</span>
                         </div>
                         <div id="service-filters" class="flex flex-wrap gap-3">
                             <button class="service-chip active px-5 py-3 rounded-2xl border border-gray-200 bg-white text-[#0A1C2E] font-black text-sm transition-all hover:-translate-y-1" data-filter="Todos" onclick="filterServices('Todos', this)">Todos</button>
@@ -854,11 +855,11 @@
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                         <div class="max-w-2xl">
                             <p class="text-xs uppercase tracking-widest text-blue-500 font-black mb-3">No encontramos coincidencias</p>
-                            <h3 class="font-outfit text-3xl font-black text-[#0A1C2E] mb-3">Escríbenos por WhatsApp y te ayudamos a elegir el estudio correcto.</h3>
+                            <h3 class="font-outfit text-3xl font-black text-[#0A1C2E] mb-3">Prueba con otra palabra o habla con el equipo.</h3>
                             <p class="text-gray-600 text-lg leading-relaxed">A veces el nombre cambia un poco, así que te acompañamos a encontrar el servicio exacto y resolver dudas de preparación, precios y entrega.</p>
                         </div>
-                        <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20necesito%20informes%20sobre%20un%20servicio%20y%20no%20lo%20encontré%20en%20la%20web" target="_blank" class="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-[#25D366] text-white font-black shadow-lg shadow-green-500/20 hover:-translate-y-0.5 transition">
-                            <i data-lucide="message-circle-more" class="w-5 h-5"></i> Pedir informes
+                        <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener" class="bios-contacto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black transition">
+                            <i data-lucide="message-circle-more" class="w-5 h-5"></i> <span>Quiero hablar con alguien en WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -1183,7 +1184,7 @@
                     <h4 class="text-white font-black tracking-wide mb-6 text-lg">Pacientes</h4>
                     <ul class="space-y-4 text-sm font-medium">
                         <li><a href="servicios/" class="hover:text-blue-400 transition">Catálogo de estudios</a></li>
-                        <li><a href="servicios/" class="hover:text-blue-400 transition">Cotizar y agendar</a></li>
+                        <li><a href="servicios/" class="hover:text-blue-400 transition">Catálogo de estudios</a></li>
                         <li><a href="sucursales/" class="hover:text-blue-400 transition">Sucursales y horarios</a></li>
                     </ul>
                 </div>
@@ -1238,24 +1239,24 @@
 
                 <div class="p-6 md:p-7">
                     <p class="text-[11px] uppercase tracking-[0.24em] text-pink-600 font-black mb-3">Campaña preventiva</p>
-                    <h3 class="font-outfit text-3xl md:text-4xl font-black text-[#0A1C2E] leading-none mb-4">Agenda tu campaña de la mujer</h3>
-                    <p class="text-slate-600 text-base leading-relaxed mb-5">Consulta requisitos, horarios y estudios disponibles como Papanicolaou, colposcopía y mastografía.</p>
+                    <h3 class="font-outfit text-3xl md:text-4xl font-black text-[#0A1C2E] leading-none mb-4">Campaña de la Mujer 2027</h3>
+                    <p class="text-slate-600 text-base leading-relaxed mb-5">Papanicolaou, colposcopia y cultivo vaginal por <strong id="promo-precio">$650 MXN</strong>.</p>
                     <div class="grid gap-2 mb-6">
                         <div class="flex items-center gap-3 rounded-xl bg-pink-50 border border-pink-100 px-4 py-3">
                             <i data-lucide="clipboard-check" class="w-5 h-5 text-pink-600"></i>
-                            <span class="font-black text-slate-700">Requisitos claros antes de acudir</span>
+                            <span class="font-black text-slate-700">Agenda en recepción con $100</span>
                         </div>
                         <div class="flex items-center gap-3 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3">
                             <i data-lucide="calendar-heart" class="w-5 h-5 text-blue-600"></i>
-                            <span class="font-black text-slate-700" id="promo-modal-schedule-text">Agenda por sucursal</span>
+                            <span class="font-black text-slate-700" id="promo-modal-schedule-text">Consulta las fechas por sucursal</span>
                         </div>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <a href="mujer/" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0A1C2E] text-white font-black hover:-translate-y-0.5 transition">
                             <i data-lucide="arrow-right" class="w-4 h-4"></i> Ver campaña
                         </a>
-                        <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20información%20sobre%20la%20campaña%20de%20la%20mujer" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-white font-black hover:-translate-y-0.5 transition">
-                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener" class="bios-contacto flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-black transition">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -1855,14 +1856,28 @@
         /* =================================================================
            1. SERVICES BLOCKS DATA
            ================================================================= */
-        const servicesData = [
-            { name: "PERFIL INTEGRAL 27 ELEMENTOS", price: "930.00", desc: "Revisión preventiva de salud general. Incluye biometría hemática, química sanguínea, perfil lipídico y EGO.", prep: "Ayuno 8 horas", time: "Un día hábil", size: "lg", delay: 100, category: "Preventivo", icon: "heart-pulse", tag: "Más solicitado" },
-            { name: "PERFIL TIROIDEO 3", price: "1,400.00", desc: "Panel para valorar función tiroidea y orientar seguimiento médico.", prep: "Sin ayuno", time: "Menos de 36 horas", size: "normal", delay: 200, category: "Hormonal", icon: "activity", tag: "Alta demanda" },
-            { name: "PERFIL HORMONAL COMPLETO", price: "1,200.00", desc: "Análisis endocrinológico para apoyar valoración de fertilidad y ciclos.", prep: "Ayuno sugerido", time: "Menos de 36 horas", size: "normal", delay: 300, category: "Hormonal", icon: "dna", tag: "Especializado" },
-            { name: "PAQUETE GINECOLÓGICO / UROLÓGICO", price: "650.00", desc: "Paquete preventivo para detección oportuna y seguimiento médico.", prep: "Preparación especial", time: "Un día hábil", size: "wide", delay: 100, category: "Especialidad", icon: "shield-check", tag: "Preventivo", catalog: "COLPO" },
-            { name: "PERFIL MASCULINO PREVENTIVO", price: "1,090.00", desc: "Revisión especializada que incluye Antígeno Prostático Específico (PSA).", prep: "Ayuno especial", time: "Un día hábil", size: "normal", delay: 200, category: "Preventivo", icon: "badge-check", tag: "Recomendado" },
-            { name: "MASTOGRAFÍA", price: "400.00", desc: "Estudio de imagen para apoyo en detección oportuna.", prep: "Sin desodorante", time: "Entrega programada", size: "normal", delay: 300, category: "Imagen", icon: "scan-line", tag: "Imagen", catalog: "MASTO" }
+        const DESTACADOS = [
+            { clave: 'PB4-27 + BHC-MASC + EGO', size: 'lg', delay: 100, category: 'Preventivo', icon: 'heart-pulse' },
+            { clave: 'PTIR-3', delay: 200, category: 'Hormonal', icon: 'activity' },
+            { clave: 'P-HORMO1', delay: 300, category: 'Hormonal', icon: 'dna' },
+            { clave: 'COLPO', delay: 100, category: 'Especialidad', icon: 'shield-check' },
+            { clave: 'PPROS-1', delay: 200, category: 'Preventivo', icon: 'badge-check' },
+            { clave: 'MASTO Dig', delay: 300, category: 'Imagen', icon: 'scan-line' },
         ];
+        let servicesData = [];
+        function cargarDestacados() {
+            servicesData = DESTACADOS.map(d => ({ ...d, item: window.BIOS.porClave(d.clave) })).filter(d => d.item).map(d => {
+                const inc = d.item.inc || [];
+                const resto = inc.length - 4;
+                const partes = resto > 1 ? [...inc.slice(0, 4), `${resto} más`] : inc;
+                return {
+                    ...d, name: d.item.n, tag: d.item.t, price: window.BIOS.precio(d.item).replace(' MXN', ''), prep: d.item.prep, time: d.item.dl,
+                    desc: inc.length ? `Incluye ${window.BIOS.lista(partes)}.` : 'Estudio de imagen con entrega de resultados.',
+                };
+            });
+            const minimo = Math.min(...servicesData.filter(s => s.item.price != null).map(s => s.item.price));
+            document.getElementById('home-desde').textContent = Number.isFinite(minimo) ? `$${minimo.toLocaleString('es-MX')}` : '—';
+        }
 
         const bentoContainer = document.getElementById('bento-container');
         const serviceEmpty = document.getElementById('services-empty');
@@ -1907,7 +1922,7 @@
                     ${results.slice(0, 4).map(r => `
                         <a href="estudios/${r.item.s}/" class="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2.5 border border-white hover:border-blue-200 transition">
                             <span class="min-w-0"><strong class="block text-sm text-[#0A1C2E] truncate">${escapeHtml(r.item.n)}</strong><small class="text-xs text-gray-500">${escapeHtml(r.item.catLabel)}</small></span>
-                            <span class="text-sm font-black text-blue-600 shrink-0">${r.item.price != null ? '$' + r.item.price.toLocaleString('es-MX') : 'Consultar'}</span>
+                            <span class="text-sm font-black text-blue-600 shrink-0">${window.BIOS.precio(r.item).replace(' MXN', '')}</span>
                         </a>`).join('')}
                 </div>
                 <a href="${link(trimmed)}" class="mt-2 inline-flex items-center gap-1 px-1 text-sm font-black text-blue-700 hover:underline">Ver los ${results.length} resultados →</a>
@@ -1938,8 +1953,7 @@
             const fuzzyHits = normalizedSearch ? featuredSearch(search) : null;
             // Solo los paquetes que se realizan en la sucursal elegida.
             const offers = window.BIOS_BRANCHES ? window.BIOS_BRANCHES.offers : () => true;
-            const catalogItem = s => (s.catalog && window.BIOS_ESTUDIOS) ? window.BIOS_ESTUDIOS.find(item => item.c === s.catalog) : null;
-            const inBranch = servicesData.filter(s => offers(catalogItem(s)));
+            const inBranch = servicesData.filter(s => offers(s.item));
             renderBranchNote(servicesData.length - inBranch.length);
             const visibleServices = inBranch.filter(s => {
                 const matchesFilter = filter === 'Todos' || s.category === filter;
@@ -1986,7 +2000,7 @@
                     <p class="${textColor} text-base leading-relaxed mt-4 max-w-[34ch]">${s.desc}</p>
                     <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="${chipBg} rounded-2xl px-4 py-3">
-                            <p class="text-[11px] uppercase tracking-[0.22em] font-black ${featured ? 'text-white/60' : 'text-gray-400'} mb-1">Prep</p>
+                            <p class="text-[11px] uppercase tracking-[0.22em] font-black ${featured ? 'text-white/60' : 'text-gray-400'} mb-1">Preparación</p>
                             <p class="text-sm font-extrabold ${featured ? 'text-white' : 'text-[#0A1C2E]'}">${s.prep}</p>
                         </div>
                         <div class="${chipBg} rounded-2xl px-4 py-3">
@@ -1996,11 +2010,11 @@
                     </div>
                     <div class="mt-6 flex items-center justify-between gap-4">
                         <div>
-                            <p class="text-[11px] uppercase tracking-[0.24em] font-black ${featured ? 'text-blue-200' : 'text-gray-400'} mb-1">Desde</p>
-                            <p class="font-black text-4xl ${priceColor}">$${s.price}</p>
+                            <p class="text-[11px] uppercase tracking-[0.24em] font-black ${featured ? 'text-blue-200' : 'text-gray-400'} mb-1">Precio</p>
+                            <p class="font-black text-3xl ${priceColor}">${s.price}</p>
                         </div>
-                        <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20informes%20sobre%20${encodeURIComponent(s.name)}" target="_blank" class="magnetic-action inline-flex items-center gap-2 px-4 py-3 rounded-2xl ${featured ? 'bg-white text-[#0A1C2E]' : 'bg-[#0A1C2E] text-white'} font-black text-sm shadow-lg transition hover:-translate-y-0.5">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i> Informes
+                        <a href="estudios/${s.item.s}/" class="magnetic-action inline-flex items-center gap-2 px-4 py-3 rounded-2xl ${featured ? 'bg-white text-[#0A1C2E]' : 'bg-[#0A1C2E] text-white'} font-black text-sm shadow-lg transition hover:-translate-y-0.5">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i> Ver detalle
                         </a>
                     </div>
                 </div>
@@ -2018,8 +2032,6 @@
             enhanceDepthCards();
             if (window.AOS) AOS.refreshHard();
         }
-
-        renderServices();
 
         window.filterServices = function(filter, activeButton) {
             document.querySelectorAll('.service-chip').forEach(item => item.classList.remove('active'));
@@ -2040,7 +2052,7 @@
         }
         document.addEventListener('bios:branchchange', () => renderServices());
         // El catálogo (estudios-data.js) carga con defer: se vuelve a filtrar al tenerlo.
-        document.addEventListener('DOMContentLoaded', () => renderServices());
+        document.addEventListener('DOMContentLoaded', () => { cargarDestacados(); renderServices(); });
 
         /* =================================================================
            2. VERBATIM UNITS LOCATOR
@@ -2142,14 +2154,13 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const scheduleText = document.getElementById('promo-modal-schedule-text');
-            const campaign = window.BIOS_WOMEN_CAMPAIGN;
-            if (!scheduleText || !campaign) return;
-            const status = campaign.status();
-            if (status.active && status.todayEvent) {
-                scheduleText.textContent = `Hoy: jornada de colposcopía en ${status.todayEvent.branch}`;
-            } else if (status.active && status.nextEvent) {
-                scheduleText.textContent = `Próxima jornada: ${campaign.formatDate(status.nextEvent.date)} en ${status.nextEvent.branch}`;
-            }
+            const { hoy, proximas } = window.BIOS_CAMPANA.estado();
+            const en = eventos => window.BIOS.lista(eventos.map(evento => window.BIOS.SEDES[evento.sede]));
+            const paquete = window.BIOS.porClave(window.BIOS_CAMPANA.datos.clave);
+            if (paquete) document.getElementById('promo-precio').textContent = window.BIOS.precio(paquete);
+            if (hoy.length) scheduleText.textContent = `Hoy en ${en(hoy)}. Confirma antes de acudir`;
+            else if (proximas.length) scheduleText.textContent = `Próxima fecha: ${window.BIOS_CAMPANA.corta(proximas[0].fecha)} en ${en(proximas)}`;
+            else scheduleText.textContent = 'Consulta las nuevas fechas';
         });
     </script>
 </body>

@@ -1,2 +1,8 @@
 .~lock.*#
 .playwright-cli/
+
+# Insumos y reportes internos de BIOS: nunca se versionan (el repositorio es público)
+insumos-privados/
+reportes-privados/
+*.xlsx
+__pycache__/

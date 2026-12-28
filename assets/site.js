@@ -1,4 +1,8 @@
 (() => {
+    // Contacto, precios y fechas vienen de bios-core.js y bios-campana.js, que se cargan antes.
+    const { contacto } = window.BIOS;
+    const CAMPANA = window.BIOS_CAMPANA;
+
     const routes = [
         { key: 'inicio', label: 'Inicio', path: './', icon: 'fa-house' },
         { key: 'servicios', label: 'Servicios', path: 'servicios/', icon: 'fa-flask-vial' },
@@ -15,27 +19,7 @@
         { label: 'Contrataciones', path: 'unete/', icon: 'fa-briefcase' },
     ];
 
-    const services = [
-        { name: 'Perfil Integral 27 elementos', category: 'Preventivo', price: '$930', time: 'Un día hábil', icon: 'fa-heart-pulse', includes: ['biometría hemática', 'química sanguínea', 'perfil lipídico', 'EGO', 'examen general de orina', 'glucosa', 'colesterol', 'triglicéridos'] },
-        { name: 'Perfil Tiroideo 3', category: 'Hormonal', price: '$1,400', time: 'Menos de 36 horas', icon: 'fa-chart-line', includes: ['TSH', 'T3', 'T4', 'tiroides'] },
-        { name: 'Perfil Hormonal Completo', category: 'Hormonal', price: '$1,200', time: 'Menos de 36 horas', icon: 'fa-dna', includes: ['FSH', 'LH', 'estradiol', 'progesterona', 'prolactina', 'testosterona'] },
-        { name: 'Paquete Ginecológico / Urológico', category: 'Especialidad', price: '$650', time: 'Un día hábil', icon: 'fa-shield-heart', includes: ['Papanicolaou', 'colposcopía', 'urocultivo', 'EGO', 'PSA'] },
-        { name: 'Perfil Masculino Preventivo', category: 'Preventivo', price: '$1,090', time: 'Un día hábil', icon: 'fa-user-check', includes: ['PSA', 'antígeno prostático', 'biometría hemática', 'química sanguínea', 'EGO'] },
-        { name: 'Mastografía', category: 'Imagen', price: '$400', time: 'Entrega programada', icon: 'fa-x-ray', includes: ['mama', 'detección oportuna', 'imagen'] },
-        { name: 'Electrocardiograma', category: 'Gabinete', price: '$320', time: 'Entrega programada', icon: 'fa-wave-square', includes: ['ECG', 'ritmo cardiaco', 'gabinete'] },
-        { name: 'Ultrasonido General', category: 'Imagen', price: '$520', time: 'Entrega programada', icon: 'fa-display', includes: ['ultrasonido', 'abdomen', 'pélvico', 'imagen'] },
-        { name: 'Química Sanguínea', category: 'Laboratorio', price: '$280', time: 'Un día hábil', icon: 'fa-vial', includes: ['glucosa', 'urea', 'creatinina', 'ácido úrico', 'colesterol', 'triglicéridos'] },
-        { name: 'Tomografía programada', category: 'Servicios especiales', price: 'Con cita', time: 'Requiere agenda', icon: 'fa-notes-medical', includes: ['tomografía', 'tac', 'cita'] },
-    ];
-
-    const branches = [
-        { key: 'Cantú', name: 'Plaza Cantú', address: 'Av. Dr. Jiménez Cantú S/N, Centro Urbano, C.P. 54700', phone: '55-1113-2754', lat: 19.6695138, lng: -99.2095527 },
-        { key: 'Joya', name: 'Plaza La Joya', address: 'Melchor Ocampo 31, Villas de Cuautitlán, C.P. 54857', phone: '55-5872-9277', lat: 19.6722043, lng: -99.1661641 },
-        { key: 'Haciendas', name: 'Las Haciendas', address: 'Av. Huehuetoca S/N, Ex Hacienda de San Miguel, C.P. 54715', phone: '55-5817-3401', lat: 19.6866634, lng: -99.2099739 },
-        { key: 'Tepalcapa', name: 'Tepalcapa', address: 'Av. Morelos 9, Luis Echeverría, C.P. 54753', phone: '55-2602-0764', lat: 19.6205274, lng: -99.2067493 },
-        { key: 'Tepojaco', name: 'Tepojaco', address: 'Av. San Sebastián 56, Ejido de San Francisco Tepojaco, C.P. 54745', phone: '55-5391-8066', lat: 19.6481325, lng: -99.2585366 },
-        { key: 'Tultepec', name: 'Tultepec', address: 'Plaza Tauro, Av. Joaquín Montenegro 95, C.P. 54960', phone: '55-9413-2041', lat: 19.6736413, lng: -99.1283153, isNew: true },
-    ];
+    const branches = window.BIOS.sucursales;
 
     // ── Sucursal elegida y ubicación del usuario ────────────────────────
     // La sucursal elegida filtra los estudios que se muestran en todo el sitio
@@ -230,44 +214,6 @@
         },
     };
 
-    // Calendario campañas de colposcopías SEPTIEMBRE-DICIEMBRE 2026 (2° periodo), por unidad.
-    const WOMEN_CAMPAIGN = [
-        { branch: 'Tepojaco', dates: [{ year: 2026, month: 9, day: 1 }, { year: 2026, month: 10, day: 2 }, { year: 2026, month: 11, day: 9 }, { year: 2026, month: 12, day: 8 }] },
-        { branch: 'Tepalcapa', dates: [{ year: 2026, month: 9, day: 2 }, { year: 2026, month: 9, day: 15 }, { year: 2026, month: 10, day: 6 }, { year: 2026, month: 10, day: 20 }, { year: 2026, month: 11, day: 3 }, { year: 2026, month: 11, day: 17 }, { year: 2026, month: 12, day: 7 }, { year: 2026, month: 12, day: 21 }] },
-        { branch: 'Joya', dates: [{ year: 2026, month: 9, day: 7 }, { year: 2026, month: 9, day: 22 }, { year: 2026, month: 10, day: 7 }, { year: 2026, month: 10, day: 21 }, { year: 2026, month: 11, day: 4 }, { year: 2026, month: 11, day: 18 }, { year: 2026, month: 12, day: 1 }, { year: 2026, month: 12, day: 15 }] },
-        { branch: 'Haciendas', dates: [{ year: 2026, month: 9, day: 8 }, { year: 2026, month: 10, day: 13 }, { year: 2026, month: 10, day: 27 }, { year: 2026, month: 11, day: 11 }, { year: 2026, month: 11, day: 25 }, { year: 2026, month: 12, day: 9 }] },
-        { branch: 'Cantú', dates: [{ year: 2026, month: 9, day: 9 }, { year: 2026, month: 9, day: 23 }, { year: 2026, month: 10, day: 8 }, { year: 2026, month: 10, day: 22 }, { year: 2026, month: 11, day: 5 }, { year: 2026, month: 11, day: 19 }, { year: 2026, month: 12, day: 3 }, { year: 2026, month: 12, day: 17 }] },
-    ];
-
-    function womenCampaignEvents() {
-        const events = [];
-        WOMEN_CAMPAIGN.forEach(unit => {
-            unit.dates.forEach(d => {
-                events.push({ branch: unit.branch, date: new Date(d.year, d.month - 1, d.day) });
-            });
-        });
-        return events.sort((a, b) => a.date - b.date);
-    }
-
-    function womenCampaignStatus() {
-        const events = womenCampaignEvents();
-        if (!events.length) return null;
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const windowStart = events[0].date;
-        const windowEnd = events[events.length - 1].date;
-        if (today < windowStart || today > windowEnd) return { active: false, events };
-        const todayEvent = events.find(e => e.date.getTime() === today.getTime());
-        const nextEvent = events.find(e => e.date >= today);
-        return { active: true, todayEvent, nextEvent, events };
-    }
-
-    const MONTH_NAMES_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-    function formatCampaignDate(date) {
-        return `${date.getDate()} ${MONTH_NAMES_ES[date.getMonth()]}`;
-    }
-
     function basePath() {
         // Las páginas generadas (estudios/) declaran su ruta base.
         if (window.BIOS_BASE) return window.BIOS_BASE;
@@ -367,8 +313,8 @@
 
                 <div class="bios-header-actions">
                     <button type="button" id="bios-search-toggle" class="bios-search-toggle" aria-label="Buscar estudios" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
-                    <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20agendar%20una%20cita" target="_blank" class="bios-appointment-button">
-                        <i class="fa-brands fa-whatsapp"></i> <span>Agendar cita</span>
+                    <a href="${contacto.url}" target="_blank" rel="noopener" class="bios-appointment-button" aria-label="${contacto.etiqueta}">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${contacto.etiqueta}</span>
                     </a>
                     <button type="button" id="bios-menu-button" class="bios-menu-button" aria-label="Abrir menú">
                         <i class="fa-solid fa-bars"></i>
@@ -397,8 +343,8 @@
                     <button type="button" class="bios-mobile-close" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="bios-mobile-links">${mobileNavMarkup()}</div>
-                <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20informes" target="_blank" class="bios-mobile-whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Laboratorios BIOS
+                <a href="${contacto.url}" target="_blank" rel="noopener" class="bios-mobile-whatsapp">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${contacto.etiqueta}</span>
                 </a>
             </aside>
         `;
@@ -483,8 +429,8 @@
             document.head.appendChild(script);
         });
         searchDepsPromise = Promise.all([
-            window.BIOS_ESTUDIOS ? null : load(href('assets/estudios-data.js?v=20261113')),
-            window.BiosSearch ? null : load(href('assets/bios-search.js?v=4')),
+            window.BIOS_ESTUDIOS ? null : load(href('assets/estudios-data.js?v=0ac4beee66')),
+            window.BiosSearch ? null : load(href('assets/bios-search.js?v=c6659e0de8')),
         ]);
         return searchDepsPromise;
     }
@@ -512,9 +458,8 @@
             category: item.catLabel,
             time: item.dl || 'Consultar entrega',
             url: href(`estudios/${item.s}/`),
-            price: item.price != null ? `$${item.price.toLocaleString('es-MX')}` : (item.priceLabel || 'Consultar'),
+            price: window.BIOS.precio(item).replace(' MXN', ''),
             icon: item.icon,
-            lucide: true,
         });
         const offers = window.BIOS_BRANCHES.offers;
         if (!query) return { list: data.filter(item => item.top && offers(item)).slice(0, 6).map(toView), fuzzy: false, suggestion: '' };
@@ -534,28 +479,23 @@
         if (!panel) return;
 
         const trimmed = query.trim();
-        let view = catalogResults(trimmed);
+        const view = catalogResults(trimmed);
         if (!view) {
-            const normalized = trimmed.toLowerCase();
-            const list = services.filter(service => {
-                const haystack = `${service.name} ${service.category} ${service.price} ${service.time} ${(service.includes || []).join(' ')}`.toLowerCase();
-                return !normalized || haystack.includes(normalized);
-            }).slice(0, 6);
-            view = { list, total: list.length, fuzzy: false, suggestion: '' };
+            panel.innerHTML = '<div class="bios-panel-title">Cargando el catálogo…</div>';
+            return;
         }
         const { list, fuzzy, suggestion } = view;
         const branch = selectedBranch();
         const where = branch ? ` en ${branch.name}` : '';
         const title = !trimmed ? `Más pedidos${where}` : fuzzy ? `${view.total} parecidos${where}` : `${view.total} ${view.total === 1 ? 'coincidencia' : 'coincidencias'}${where}`;
         const elsewhere = view.elsewhere ? `<button type="button" class="search-elsewhere" data-clinic-clear-search><i class="fa-solid fa-circle-info"></i> ${view.elsewhere} ${view.elsewhere === 1 ? 'estudio más disponible' : 'estudios más disponibles'} en otras sucursales · <u>ver todas</u></button>` : '';
-        const whatsappText = encodeURIComponent(`Hola Laboratorios BIOS, no encuentro el estudio: ${trimmed}`);
 
         panel.innerHTML = `
             <div class="bios-panel-title">${title}</div>
             ${suggestion && trimmed ? `<span class="search-suggest">¿Quisiste decir <button type="button" data-suggest="${escapeHtml(suggestion)}">${escapeHtml(suggestion)}</button>?</span>` : ''}
             ${list.length ? list.map(service => `
-                <a class="search-result" href="${service.url || catalogHref(trimmed ? service.name : '')}">
-                    <span class="search-result-icon">${service.lucide ? `<i data-lucide="${service.icon}" class="w-5 h-5"></i>` : `<i class="fa-solid ${service.icon}"></i>`}</span>
+                <a class="search-result" href="${service.url}">
+                    <span class="search-result-icon"><i data-lucide="${service.icon}" class="w-5 h-5"></i></span>
                     <span>
                         <strong>${highlight(service.name, trimmed)}</strong>
                         <small>${service.category} · ${service.time}</small>
@@ -563,9 +503,9 @@
                     <b>${service.price}</b>
                 </a>
             `).join('') : `
-                <a class="search-result empty" href="https://wa.me/525537285981?text=${whatsappText}" target="_blank" rel="noopener">
+                <a class="search-result empty" href="${contacto.url}" target="_blank" rel="noopener">
                     <span class="search-result-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                    <span><strong>${view.elsewhere ? `No está disponible${where}` : 'No encontramos ese estudio'}</strong><small>Escríbenos y lo ubicamos contigo</small></span>
+                    <span><strong>${view.elsewhere ? `No está disponible${where}` : 'No encontramos ese estudio'}</strong><small>${contacto.etiqueta}</small></span>
                 </a>
             `}
             ${elsewhere}
@@ -705,7 +645,7 @@
                     <p>Un mundo de servicios a tu alcance. Proveedores líderes en análisis clínicos y diagnóstico de alta calidad tecnológica.</p>
                     <div class="footer-socials-main">
                         <a href="https://www.facebook.com/profile.php?id=100083030297472" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://wa.me/525537285981" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="${contacto.url}" target="_blank" rel="noopener" aria-label="${contacto.etiqueta}"><i class="fa-brands fa-whatsapp"></i></a>
                         <a href="mailto:bios@bioslaboratorios.com" aria-label="Correo electrónico"><i class="fa-solid fa-envelope"></i></a>
                     </div>
                     <a class="footer-contact-main" href="mailto:bios@bioslaboratorios.com"><i class="fa-solid fa-envelope"></i> bios@bioslaboratorios.com</a>
@@ -713,9 +653,9 @@
                 <div>
                     <h4>Pacientes</h4>
                     <a href="${href('servicios/')}">Catálogo de estudios</a>
-                    <a href="${href('servicios/')}">Cotizar y agendar</a>
+                    <a href="${href('estudios/')}">Directorio de estudios</a>
                     <a href="${href('sucursales/')}">Sucursales y horarios</a>
-                    <a href="https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS,%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+                    <a href="${contacto.url}" target="_blank" rel="noopener">${contacto.etiqueta}</a>
                 </div>
                 <div>
                     <h4>Empresas B2B</h4>
@@ -733,7 +673,7 @@
                 </div>
             </div>
             <div class="bios-wrap footer-bottom-main">
-                <p>© 2026 Laboratorios BIOS. Todos los derechos reservados.</p>
+                <p>© ${new Date().getFullYear()} Laboratorios BIOS. Todos los derechos reservados.</p>
                 <div class="footer-legal-links">
                     <a href="${href('aviso-privacidad/')}">Aviso de Privacidad</a>
                     <span aria-hidden="true">·</span>
@@ -751,29 +691,19 @@
         ribbon.className = 'bios-women-ribbon';
         ribbon.href = href('mujer/');
 
-        const status = womenCampaignStatus();
-        if (status && status.active) {
-            ribbon.classList.add('is-live');
-            if (status.todayEvent) {
-                ribbon.innerHTML = `
-                    <span><i class="fa-solid fa-venus"></i></span>
-                    <strong>Colposcopías hoy en ${status.todayEvent.branch}</strong>
-                    <em>Ver requisitos y agenda</em>
-                `;
-            } else if (status.nextEvent) {
-                ribbon.innerHTML = `
-                    <span><i class="fa-solid fa-venus"></i></span>
-                    <strong>Campaña de colposcopías</strong>
-                    <em>Próxima fecha: ${formatCampaignDate(status.nextEvent.date)} en ${status.nextEvent.branch}</em>
-                `;
-            }
-        } else {
-            ribbon.innerHTML = `
-                <span><i class="fa-solid fa-venus"></i></span>
-                <strong>Campaña de la mujer</strong>
-                <em>Agenda y consulta requisitos</em>
-            `;
-        }
+        const { hoy, proximas } = CAMPANA.estado();
+        const en = eventos => window.BIOS.lista(eventos.map(evento => window.BIOS.SEDES[evento.sede]));
+        ribbon.classList.toggle('is-live', hoy.length + proximas.length > 0);
+        const [titulo, detalle] = hoy.length
+            ? [`Campaña de la mujer hoy en ${en(hoy)}`, 'Confirma antes de acudir']
+            : proximas.length
+                ? ['Campaña de la mujer', `Próxima fecha: ${CAMPANA.corta(proximas[0].fecha)} en ${en(proximas)}`]
+                : ['Campaña de la mujer', 'Consulta las nuevas fechas'];
+        ribbon.innerHTML = `
+            <span><i class="fa-solid fa-venus" aria-hidden="true"></i></span>
+            <strong>${titulo}</strong>
+            <em>${detalle}</em>
+        `;
         document.body.appendChild(ribbon);
     }
 
@@ -781,11 +711,12 @@
         document.querySelectorAll('.bios-whatsapp-float').forEach(item => item.remove());
         const button = document.createElement('a');
         button.className = 'bios-whatsapp-float';
-        button.href = 'https://wa.me/525537285981?text=Hola%20Laboratorios%20BIOS%2C%20me%20interesa%20agendar...';
+        button.href = contacto.url;
         button.target = '_blank';
         button.rel = 'noopener';
-        button.setAttribute('aria-label', 'WhatsApp Laboratorios BIOS');
-        button.innerHTML = '<i class="fa-brands fa-whatsapp"></i>';
+        button.setAttribute('aria-label', contacto.etiqueta);
+        button.title = contacto.etiqueta;
+        button.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
         document.body.appendChild(button);
     }
 
@@ -981,13 +912,6 @@
         window.addEventListener('resize', checkFooter);
         checkFooter();
     }
-
-    window.BIOS_WOMEN_CAMPAIGN = {
-        units: WOMEN_CAMPAIGN,
-        events: womenCampaignEvents,
-        status: womenCampaignStatus,
-        formatDate: formatCampaignDate,
-    };
 
     document.addEventListener('DOMContentLoaded', () => {
         applyFavicon();
