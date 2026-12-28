@@ -271,85 +271,6 @@
             animation: pulseGlow 2.4s ease-in-out infinite;
         }
 
-        .hero-particles {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        #inicio {
-            --hero-x: 50%;
-            --hero-y: 50%;
-            --tilt-x: 0deg;
-            --tilt-y: 0deg;
-            --shift-x: 0px;
-            --shift-y: 0px;
-        }
-
-        .hero-stage {
-            background:
-                radial-gradient(circle at 50% 42%, rgba(56,189,248,0.12), transparent 34%),
-                linear-gradient(90deg, rgba(10,28,46,0.9) 0%, rgba(10,28,46,0.78) 52%, rgba(10,28,46,0.32) 100%);
-        }
-
-        .hero-reactive-light {
-            background:
-                radial-gradient(circle at var(--hero-x) var(--hero-y), rgba(125,211,252,0.2), rgba(59,130,246,0.08) 16%, transparent 34%);
-            opacity: 0.72;
-            mix-blend-mode: screen;
-            transition: opacity 0.3s ease;
-        }
-
-        .hero-reactive-panel {
-            transform: translate3d(var(--shift-x), var(--shift-y), 0);
-            transition: transform 0.16s ease-out;
-        }
-
-        .hero-kicker-line {
-            background: linear-gradient(90deg, transparent, rgba(125,211,252,0.9), rgba(59,130,246,0.9), transparent);
-            box-shadow: 0 0 30px rgba(96,165,250,0.38);
-        }
-
-        .hero-word-glow {
-            text-shadow: 0 18px 60px rgba(2,12,27,0.5), 0 0 34px rgba(96,165,250,0.18);
-        }
-
-        .hero-proof-pills span {
-            display: inline-flex;
-            align-items: center;
-            min-height: 38px;
-            padding: 0 16px;
-            border: 1px solid rgba(255,255,255,0.16);
-            border-radius: 999px;
-            background: rgba(255,255,255,0.075);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 40px rgba(0,0,0,0.14);
-            backdrop-filter: blur(14px);
-        }
-
-        .hero-signal {
-            position: relative;
-        }
-
-        .hero-signal::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            bottom: -18px;
-            width: 220px;
-            height: 2px;
-            transform: translateX(-50%);
-            background: linear-gradient(90deg, transparent, rgba(125,211,252,0.92), rgba(59,130,246,0.9), transparent);
-            box-shadow: 0 0 26px rgba(56,189,248,0.48);
-            animation: signalBreath 3.8s ease-in-out infinite;
-        }
-
-        @keyframes signalBreath {
-            0%, 100% { opacity: 0.42; transform: translateX(-50%) scaleX(0.72); }
-            50% { opacity: 1; transform: translateX(-50%) scaleX(1); }
-        }
-
         .tech-three-panel {
             background:
                 linear-gradient(145deg, rgba(8, 26, 43, 0.86), rgba(13, 47, 78, 0.58)),
@@ -421,15 +342,6 @@
 
         @media (max-width: 767px) {
             main p, footer p { line-height: 1.65; }
-            .hero-signal::after {
-                width: 150px;
-                bottom: -14px;
-            }
-            .hero-proof-pills span {
-                min-height: 34px;
-                padding: 0 12px;
-                font-size: 10px;
-            }
             .service-orbit {
                 min-height: 280px;
             }
@@ -493,22 +405,6 @@
         }
 
         @media (max-width: 767px) {
-            #inicio {
-                min-height: 680px;
-                padding-top: 6.5rem;
-                padding-bottom: 5rem;
-            }
-
-            #inicio .hero-reactive-panel {
-                padding-inline: 0;
-            }
-
-            #inicio .hero-proof-pills {
-                gap: 0.6rem;
-                font-size: 0.62rem;
-                letter-spacing: 0.14em;
-            }
-
             #servicios .interactive-depth.premium-surface {
                 padding: 1.25rem;
             }
@@ -538,15 +434,18 @@
             }
         }
     </style>
+    <script src="assets/bios-horarios.js?v=6f7112fdbb" defer></script>
     <script src="assets/estudios-data.js?v=0ac4beee66" defer></script>
     <script src="assets/bios-search.js?v=c6659e0de8" defer></script>
     <script src="assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="assets/bios-campana.js?v=ea422feabd" defer></script>
     <script src="assets/bios-local.js?v=79b1f8d7bf" defer></script>
+    <script src="assets/inicio.js?v=46b60f5c9c" defer></script>
     <script src="assets/bios-avisos.js?v=aced1c2229" defer></script>
     <script src="assets/site.js?v=58f3a30653" defer></script>
     <link rel="stylesheet" href="assets/polish.css?v=c81bc7ef9b">
     <link rel="stylesheet" href="assets/sedes.css?v=3472996836">
+    <link rel="stylesheet" href="assets/inicio.css?v=a5ad31ffeb">
 </head>
 <body class="font-inter text-gray-800 compact-site">
 
@@ -672,54 +571,52 @@
     </div>
 
     <main>
-        <!-- ==========================================
-             HIGH-IMPACT HERO (Interactive & Cinematic)
-             ========================================== -->
-        <section id="inicio" class="relative w-full min-h-[560px] flex items-center overflow-hidden py-10">
-            <div class="absolute inset-0 z-0">
-                <img src="assets/img/lab-hero.webp" class="w-full h-full object-cover transform scale-105" alt="Procesamiento de muestras en laboratorio BIOS">
-                <div class="absolute inset-0 hero-stage"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-[#0A1C2E]/94 via-[#0A1C2E]/80 to-[#0A1C2E]/24"></div>
-            </div>
-
-            <canvas id="hero-particles" class="hero-particles z-[1]"></canvas>
-            <div class="hero-reactive-light absolute inset-0 z-[2] pointer-events-none"></div>
-
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full" data-aos="fade-up" data-aos-duration="1000">
-                <div class="hero-reactive-panel relative max-w-5xl mx-auto text-center px-2 py-10 md:py-12">
-                    <span class="inline-flex items-center gap-3 text-blue-100 text-sm font-black tracking-widest uppercase mb-7">
-                        <span class="w-10 h-px hero-kicker-line"></span>
-                        Laboratorios BIOS
-                        <span class="w-10 h-px hero-kicker-line"></span>
-                    </span>
-                    <h1 class="hero-signal font-outfit text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[0.98] mb-7 drop-shadow-2xl hero-word-glow">
-                        Diagnóstico claro.<br/>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-blue-400 to-blue-600" style="background-size: 200%; animation: gradientFlow 5s ease infinite;">Decisiones a tiempo.</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed font-light max-w-3xl mx-auto">
-                        Laboratorio, rayos X, ultrasonido y más. Te ayudamos a encontrar el estudio que te pidieron, cuánto cuesta y dónde lo hacemos.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-5 justify-center">
-                        <a href="servicios/" class="w-full sm:w-auto px-8 py-4 bg-white text-[#0A1C2E] hover:bg-gray-50 rounded-2xl font-black shadow-[0_20px_40px_-15px_rgba(255,255,255,0.3)] flex items-center justify-center gap-2 text-lg transition-all hover:-translate-y-1">
-                            <i data-lucide="microscope" class="w-5 h-5"></i> Explorar Catálogo
-                        </a>
-                        <a href="sucursales/" class="w-full sm:w-auto px-8 py-4 bg-white/10 text-white border border-white/20 hover:bg-white/20 rounded-2xl font-bold backdrop-blur-md flex items-center justify-center gap-2 text-lg transition-all hover:-translate-y-1">
-                            <i data-lucide="map" class="w-5 h-5"></i> Ubica tu Sucursal
-                        </a>
-                        <a href="unete/" class="w-full sm:w-auto px-8 py-4 bg-cyan-400/18 text-white border border-cyan-300/35 hover:bg-cyan-400/28 rounded-2xl font-bold backdrop-blur-md flex items-center justify-center gap-2 text-lg transition-all hover:-translate-y-1">
-                            <i data-lucide="briefcase" class="w-5 h-5"></i> Contratación de personal
-                        </a>
-                    </div>
-                    <div class="hero-proof-pills mt-10 flex flex-wrap justify-center gap-3 text-white/85 text-xs font-black uppercase tracking-[0.18em]">
-                        <span>Precisión</span>
-                        <span>Rapidez</span>
-                        <span>Confianza</span>
+        <!-- Portada: estilos en assets/inicio.css, comportamiento en assets/inicio.js -->
+        <section id="inicio" class="portada" aria-labelledby="portada-titulo">
+            <div class="portada-dentro">
+                <div class="portada-texto">
+                    <p class="portada-saludo" data-saludo>Te damos la bienvenida a BIOS</p>
+                    <h1 id="portada-titulo">Contigo, desde la orden <em>hasta el resultado.</em></h1>
+                    <p class="portada-entrada">Escribe el estudio que te pidieron y te decimos cuánto cuesta, cómo prepararte y en qué sucursal lo hacemos.</p>
+                    <form class="portada-buscar" action="servicios/" method="get" role="search" aria-label="Buscar un estudio">
+                        <div class="portada-campo">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" name="q" autocomplete="off" aria-label="Nombre o clave del estudio" placeholder="Nombre del estudio">
+                            <button type="submit">Buscar</button>
+                        </div>
+                        <div class="portada-resultados" hidden></div>
+                    </form>
+                    <ul class="portada-atajos">
+                        <li>Por ejemplo:</li>
+                        <li><a href="servicios/?q=biometr%C3%ADa%20hem%C3%A1tica">Biometría hemática</a></li>
+                        <li><a href="servicios/?q=glucosa">Glucosa</a></li>
+                        <li><a href="servicios/?q=embarazo">Embarazo</a></li>
+                        <li><a href="servicios/?q=perfil%20tiroideo">Tiroides</a></li>
+                    </ul>
+                    <div class="portada-acciones">
+                        <a class="es-boton" href="sucursales/"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Encuentra tu sucursal</a>
+                        <a href="servicios/">Ver el catálogo</a>
+                        <a href="unete/">Trabaja con nosotros</a>
                     </div>
                 </div>
-            </div>
-            
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-2 animate-bounce z-20">
-                <i data-lucide="mouse" class="w-6 h-6"></i>
+                <div class="portada-fotos" role="group" aria-label="Así trabajamos en BIOS">
+                    <div class="portada-escena">
+                    <div class="portada-marco">
+                        <img src="assets/img/inicio-ultrasonido.webp" srcset="assets/img/inicio-ultrasonido-720.webp 720w, assets/img/inicio-ultrasonido.webp 1200w" fetchpriority="high" class="es-actual" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Doctora de BIOS con bata blanca haciendo un ultrasonido" decoding="async">
+                        <img src="assets/img/inicio-toma.webp" srcset="assets/img/inicio-toma-720.webp 720w, assets/img/inicio-toma.webp 1200w" loading="lazy" fetchpriority="low" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Paciente sonriendo mientras el personal de BIOS le toma una muestra" decoding="async">
+                        <img src="assets/img/inicio-laboratorio.webp" srcset="assets/img/inicio-laboratorio-720.webp 720w, assets/img/inicio-laboratorio.webp 1200w" loading="lazy" fetchpriority="low" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Química de BIOS con uniforme preparando una toma de muestra" decoding="async">
+                        <img src="assets/img/inicio-mastografia.webp" srcset="assets/img/inicio-mastografia-720.webp 720w, assets/img/inicio-mastografia.webp 1200w" loading="lazy" fetchpriority="low" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Técnico de BIOS con guantes ajustando el equipo de mastografía" decoding="async">
+                    </div>
+                    <a class="portada-ficha" href="servicios/?seccion=ultrasonido"><strong>Ultrasonido<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong><span>Ver precio y preparación</span></a>
+                    <button type="button" class="portada-pausa" aria-label="Pausar las fotos"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="portada-pasos">
+                        <button type="button" class="portada-paso" aria-pressed="true" data-titulo="Ultrasonido" data-href="servicios/?seccion=ultrasonido" data-servicio="usg" data-estudios="ultrasonido">Ultrasonido</button>
+                        <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Toma de muestras" data-href="sucursales/" data-servicio="toma" data-estudios="">Toma de muestras</button>
+                        <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Análisis de laboratorio" data-href="servicios/?seccion=laboratorio-clinico" data-servicio="toma" data-estudios="laboratorio-clinico">Laboratorio</button>
+                        <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Mastografía" data-href="servicios/?q=mastograf%C3%ADa" data-servicio="masto" data-estudios="masto">Mastografía</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1284,132 +1181,6 @@
             duration: 800,
             easing: 'ease-out-cubic',
         });
-
-        (function initHeroParticles() {
-            const canvas = document.getElementById('hero-particles');
-            const heroSection = document.getElementById('inicio');
-            if (!canvas || !heroSection) return;
-
-            const ctx = canvas.getContext('2d');
-            let rafId = null;
-            let particles = [];
-            let width = 0;
-            let height = 0;
-            const pointer = { x: 0.55, y: 0.45, active: false };
-            const isMobile = () => window.innerWidth < 768;
-
-            function resize() {
-                const rect = heroSection.getBoundingClientRect();
-                width = canvas.width = Math.round(rect.width * window.devicePixelRatio);
-                height = canvas.height = Math.round(rect.height * window.devicePixelRatio);
-                canvas.style.width = `${rect.width}px`;
-                canvas.style.height = `${rect.height}px`;
-                const count = isMobile() ? 8 : 14;
-                particles = Array.from({ length: count }, () => {
-                    const originLeft = Math.random() < 0.55;
-                    const baseX = originLeft
-                        ? (0.04 + Math.random() * 0.48) * width
-                        : (0.42 + Math.random() * 0.54) * width;
-                    const baseY = (0.05 + Math.random() * 0.9) * height;
-                    const drift = 0.15 + Math.random() * 0.65;
-                    return {
-                        x: baseX,
-                        y: baseY,
-                        r: 0.7 + Math.random() * 1.0,
-                        vx: (Math.random() - 0.5) * drift * 0.5,
-                        vy: (Math.random() - 0.5) * drift * 0.42,
-                        phase: Math.random() * Math.PI * 2,
-                        hue: 205 + Math.random() * 20,
-                        glow: 0.07 + Math.random() * 0.12,
-                    };
-                });
-            }
-
-            function draw() {
-                const w = canvas.width;
-                const h = canvas.height;
-                ctx.clearRect(0, 0, w, h);
-
-                ctx.save();
-                ctx.globalCompositeOperation = 'lighter';
-
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.phase += 0.006 + (i % 3) * 0.001;
-                    p.x += p.vx + Math.sin(p.phase * 0.7) * 0.05 * window.devicePixelRatio;
-                    p.y += p.vy + Math.cos(p.phase * 0.6) * 0.04 * window.devicePixelRatio;
-
-                    if (pointer.active) {
-                        const targetX = pointer.x * w;
-                        const targetY = pointer.y * h;
-                        const dx = targetX - p.x;
-                        const dy = targetY - p.y;
-                        const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 1);
-                        const pull = Math.min(0.12, 520 / (dist * dist));
-                        p.x += dx * pull;
-                        p.y += dy * pull;
-                    }
-
-                    if (p.x < -40) p.x = w + 40;
-                    if (p.x > w + 40) p.x = -40;
-                    if (p.y < -40) p.y = h + 40;
-                    if (p.y > h + 40) p.y = -40;
-
-                    const radius = p.r * window.devicePixelRatio;
-                    const hue = p.hue;
-                    const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius * 5);
-                    gradient.addColorStop(0, `hsla(${hue}, 95%, 72%, ${p.glow})`);
-                    gradient.addColorStop(0.3, `hsla(${hue}, 95%, 65%, ${p.glow * 0.5})`);
-                    gradient.addColorStop(1, 'rgba(255,255,255,0)');
-                    ctx.fillStyle = gradient;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, radius * 4.2, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                ctx.restore();
-                rafId = requestAnimationFrame(draw);
-            }
-
-            resize();
-            draw();
-            heroSection.addEventListener('pointermove', (event) => {
-                const rect = heroSection.getBoundingClientRect();
-                const x = (event.clientX - rect.left) / rect.width;
-                const y = (event.clientY - rect.top) / rect.height;
-                pointer.x = Math.max(0, Math.min(1, x));
-                pointer.y = Math.max(0, Math.min(1, y));
-                pointer.active = true;
-
-                const tiltY = (pointer.x - 0.5) * 5;
-                const tiltX = (0.5 - pointer.y) * 4;
-                heroSection.style.setProperty('--hero-x', `${pointer.x * 100}%`);
-                heroSection.style.setProperty('--hero-y', `${pointer.y * 100}%`);
-                heroSection.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
-                heroSection.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
-                heroSection.style.setProperty('--shift-x', `${((pointer.x - 0.5) * 7).toFixed(2)}px`);
-                heroSection.style.setProperty('--shift-y', `${((pointer.y - 0.5) * 6).toFixed(2)}px`);
-            }, { passive: true });
-
-            heroSection.addEventListener('pointerleave', () => {
-                pointer.active = false;
-                heroSection.style.setProperty('--hero-x', '50%');
-                heroSection.style.setProperty('--hero-y', '50%');
-                heroSection.style.setProperty('--tilt-x', '0deg');
-                heroSection.style.setProperty('--tilt-y', '0deg');
-                heroSection.style.setProperty('--shift-x', '0px');
-                heroSection.style.setProperty('--shift-y', '0px');
-            }, { passive: true });
-
-            window.addEventListener('resize', resize, { passive: true });
-            document.addEventListener('visibilitychange', () => {
-                if (document.hidden) {
-                    cancelAnimationFrame(rafId);
-                } else {
-                    draw();
-                }
-            });
-        })();
 
         function enhanceDepthCards(root = document) {
             const canAnimate = window.matchMedia('(min-width: 768px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
