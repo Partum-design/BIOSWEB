@@ -19,7 +19,7 @@
     
     <!-- AOS Animation Library -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="assets/multipage.css?v=96aa62509c" />
+    <link rel="stylesheet" href="assets/multipage.css?v=cf3a1fd0b7" />
     <link rel="stylesheet" href="assets/compact.css?v=e09cbec829" />
 
     <!-- Tailwind CSS -->
@@ -440,14 +440,15 @@
     <script src="assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="assets/bios-campana.js?v=ea422feabd" defer></script>
     <script src="assets/bios-local.js?v=79b1f8d7bf" defer></script>
-    <script src="assets/inicio.js?v=46b60f5c9c" defer></script>
+    <script src="assets/inicio.js?v=75cbcf8515" defer></script>
     <script src="assets/bios-avisos.js?v=aced1c2229" defer></script>
-    <script src="assets/site.js?v=58f3a30653" defer></script>
+    <script src="assets/site.js?v=e3431912b1" defer></script>
     <link rel="stylesheet" href="assets/polish.css?v=c81bc7ef9b">
     <link rel="stylesheet" href="assets/sedes.css?v=3472996836">
-    <link rel="stylesheet" href="assets/inicio.css?v=a5ad31ffeb">
+    <link rel="stylesheet" href="assets/inicio.css?v=bcfe0efcca">
 </head>
 <body class="font-inter text-gray-800 compact-site">
+    <script src="assets/bios-intro.js"></script>
 
     <!-- ==========================================
          HEADER (Dark Blue - Untouched structurally, just added Logo Switcher)
@@ -573,11 +574,29 @@
     <main>
         <!-- Portada: estilos en assets/inicio.css, comportamiento en assets/inicio.js -->
         <section id="inicio" class="portada" aria-labelledby="portada-titulo">
+            <svg class="portada-globo" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="3"><path pathLength="1" d="M8.3 84.7A93 93 0 0 1 191.7 84.7"/><path pathLength="1" d="M7.8 112.2A93 93 0 0 0 192.2 112.2"/><path pathLength="1" d="M47.8 84.7Q54 38 89 10"/><path pathLength="1" d="M152.2 84.7Q146 38 111 10"/><path pathLength="1" d="M47.5 112.2Q54 160 89 190"/><path pathLength="1" d="M152.5 112.2Q146 160 111 190"/><path pathLength="1" d="M100 8V66"/><path pathLength="1" d="M100 192V130"/><path pathLength="1" d="M34 40.5Q100 77.5 166 40.5"/><path pathLength="1" d="M33 158.3Q100 119 167 158.3"/></g><path class="portada-latido" pathLength="1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M-11 97.7H78.3L82.9 88.7 89.6 104 95.9 73 102.9 118.6 111.6 87.5 117 98H210.8"/></svg>
+            <div class="portada-fotos" role="group" aria-label="Personal de BIOS">
+                <div class="portada-lienzo">
+                    <div class="portada-aro"></div>
+                    <div class="foto es-ultrasonido es-actual"><img src="assets/img/inicio-ultrasonido.webp" srcset="assets/img/inicio-ultrasonido-m.webp 1000w, assets/img/inicio-ultrasonido.webp 2000w" sizes="(min-width: 900px) 58vw, 100vw" width="2000" height="1530" alt="Doctora de BIOS con bata blanca haciendo un ultrasonido" fetchpriority="high" decoding="async"></div>
+                    <div class="foto es-toma"><img src="assets/img/inicio-toma.webp" srcset="assets/img/inicio-toma-m.webp 1000w, assets/img/inicio-toma.webp 2000w" sizes="(min-width: 900px) 58vw, 100vw" width="2000" height="1498" alt="Paciente sonriendo mientras el personal de BIOS le toma una muestra" loading="lazy" fetchpriority="low" decoding="async"></div>
+                    <div class="foto es-laboratorio"><img src="assets/img/inicio-laboratorio.webp" srcset="assets/img/inicio-laboratorio-m.webp 1000w, assets/img/inicio-laboratorio.webp 2000w" sizes="(min-width: 900px) 58vw, 100vw" width="2000" height="1482" alt="Química de BIOS con uniforme preparando una toma de muestra" loading="lazy" fetchpriority="low" decoding="async"></div>
+                    <div class="foto es-mastografia"><img src="assets/img/inicio-mastografia.webp" srcset="assets/img/inicio-mastografia-m.webp 1000w, assets/img/inicio-mastografia.webp 2000w" sizes="(min-width: 900px) 58vw, 100vw" width="2000" height="1483" alt="Técnico de BIOS con guantes ajustando el equipo de mastografía" loading="lazy" fetchpriority="low" decoding="async"></div>
+                </div>
+                <a class="portada-ficha" href="servicios/?seccion=ultrasonido"><span><strong>Ultrasonido</strong><small>Ver precio y preparación</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <div class="portada-pasos">
+                    <button type="button" class="portada-paso" aria-pressed="true" data-titulo="Ultrasonido" data-href="servicios/?seccion=ultrasonido" data-servicio="usg" data-estudios="ultrasonido"><img src="assets/img/inicio-ultrasonido-cara.webp" width="144" height="144" alt="" decoding="async"><span>Ultrasonido</span></button>
+                    <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Toma de muestras" data-href="sucursales/" data-servicio="toma" data-estudios=""><img src="assets/img/inicio-toma-cara.webp" width="144" height="144" alt="" decoding="async"><span>Toma de muestras</span></button>
+                    <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Análisis de laboratorio" data-href="servicios/?seccion=laboratorio-clinico" data-servicio="toma" data-estudios="laboratorio-clinico"><img src="assets/img/inicio-laboratorio-cara.webp" width="144" height="144" alt="" decoding="async"><span>Laboratorio</span></button>
+                    <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Mastografía" data-href="servicios/?q=mastograf%C3%ADa" data-servicio="masto" data-estudios="masto"><img src="assets/img/inicio-mastografia-cara.webp" width="144" height="144" alt="" decoding="async"><span>Mastografía</span></button>
+                    <button type="button" class="portada-pausa" aria-label="Pausar las fotos"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+                </div>
+            </div>
             <div class="portada-dentro">
                 <div class="portada-texto">
                     <p class="portada-saludo" data-saludo>Te damos la bienvenida a BIOS</p>
-                    <h1 id="portada-titulo">Contigo, desde la orden <em>hasta el resultado.</em></h1>
-                    <p class="portada-entrada">Escribe el estudio que te pidieron y te decimos cuánto cuesta, cómo prepararte y en qué sucursal lo hacemos.</p>
+                    <h1 id="portada-titulo"><span><b>Estás en</b></span> <span><b>buenas</b></span> <span><b>manos.</b></span></h1>
+                    <p class="portada-entrada">Dinos qué estudio te pidieron. Te decimos cuánto cuesta, cómo prepararte y dónde lo hacemos.</p>
                     <form class="portada-buscar" action="servicios/" method="get" role="search" aria-label="Buscar un estudio">
                         <div class="portada-campo">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -586,35 +605,10 @@
                         </div>
                         <div class="portada-resultados" hidden></div>
                     </form>
-                    <ul class="portada-atajos">
-                        <li>Por ejemplo:</li>
-                        <li><a href="servicios/?q=biometr%C3%ADa%20hem%C3%A1tica">Biometría hemática</a></li>
-                        <li><a href="servicios/?q=glucosa">Glucosa</a></li>
-                        <li><a href="servicios/?q=embarazo">Embarazo</a></li>
-                        <li><a href="servicios/?q=perfil%20tiroideo">Tiroides</a></li>
-                    </ul>
                     <div class="portada-acciones">
-                        <a class="es-boton" href="sucursales/"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Encuentra tu sucursal</a>
+                        <a href="sucursales/">Encuentra tu sucursal</a>
                         <a href="servicios/">Ver el catálogo</a>
                         <a href="unete/">Trabaja con nosotros</a>
-                    </div>
-                </div>
-                <div class="portada-fotos" role="group" aria-label="Así trabajamos en BIOS">
-                    <div class="portada-escena">
-                    <div class="portada-marco">
-                        <img src="assets/img/inicio-ultrasonido.webp" srcset="assets/img/inicio-ultrasonido-720.webp 720w, assets/img/inicio-ultrasonido.webp 1200w" fetchpriority="high" class="es-actual" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Doctora de BIOS con bata blanca haciendo un ultrasonido" decoding="async">
-                        <img src="assets/img/inicio-toma.webp" srcset="assets/img/inicio-toma-720.webp 720w, assets/img/inicio-toma.webp 1200w" loading="lazy" fetchpriority="low" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Paciente sonriendo mientras el personal de BIOS le toma una muestra" decoding="async">
-                        <img src="assets/img/inicio-laboratorio.webp" srcset="assets/img/inicio-laboratorio-720.webp 720w, assets/img/inicio-laboratorio.webp 1200w" loading="lazy" fetchpriority="low" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Química de BIOS con uniforme preparando una toma de muestra" decoding="async">
-                        <img src="assets/img/inicio-mastografia.webp" srcset="assets/img/inicio-mastografia-720.webp 720w, assets/img/inicio-mastografia.webp 1200w" loading="lazy" fetchpriority="low" sizes="(min-width: 1024px) 42vw, 100vw" width="1200" height="1000" alt="Técnico de BIOS con guantes ajustando el equipo de mastografía" decoding="async">
-                    </div>
-                    <a class="portada-ficha" href="servicios/?seccion=ultrasonido"><strong>Ultrasonido<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></strong><span>Ver precio y preparación</span></a>
-                    <button type="button" class="portada-pausa" aria-label="Pausar las fotos"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
-                    </div>
-                    <div class="portada-pasos">
-                        <button type="button" class="portada-paso" aria-pressed="true" data-titulo="Ultrasonido" data-href="servicios/?seccion=ultrasonido" data-servicio="usg" data-estudios="ultrasonido">Ultrasonido</button>
-                        <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Toma de muestras" data-href="sucursales/" data-servicio="toma" data-estudios="">Toma de muestras</button>
-                        <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Análisis de laboratorio" data-href="servicios/?seccion=laboratorio-clinico" data-servicio="toma" data-estudios="laboratorio-clinico">Laboratorio</button>
-                        <button type="button" class="portada-paso" aria-pressed="false" data-titulo="Mastografía" data-href="servicios/?q=mastograf%C3%ADa" data-servicio="masto" data-estudios="masto">Mastografía</button>
                     </div>
                 </div>
             </div>

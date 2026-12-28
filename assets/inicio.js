@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Fotos ───────────────────────────────────────────────────────────
     const fotos = $('.portada-fotos');
-    const imagenes = [...fotos.querySelectorAll('.portada-marco img')];
+    const imagenes = [...fotos.querySelectorAll('.foto')];
     const pasos = [...fotos.querySelectorAll('.portada-paso')];
     const ficha = $('.portada-ficha');
     const pausa = $('.portada-pausa');
@@ -54,13 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function mostrar(n) {
+        const antes = actual;
         actual = (n + pasos.length) % pasos.length;
+        // La foto anterior se queda debajo mientras la nueva entra barriendo con el arco.
+        if (antes !== actual) imagenes.forEach((x, i) => x.classList.toggle('es-antes', i === antes));
         const d = pasos[actual].dataset;
         imagenes.forEach((x, i) => { x.classList.toggle('es-actual', i === actual); });
         pasos.forEach((x, i) => x.setAttribute('aria-pressed', String(i === actual)));
         ficha.href = d.href;
-        ficha.querySelector('strong').firstChild.textContent = d.titulo;
-        ficha.querySelector('span').textContent = detalle(d) || 'Ver precio y preparación';
+        ficha.querySelector('strong').textContent = d.titulo;
+        ficha.querySelector('small').textContent = detalle(d) || 'Ver precio y preparación';
     }
 
     function auto(si) {
@@ -82,6 +85,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ficha.addEventListener('focus', () => esperar('foco', ficha.matches(':focus-visible')));
     ficha.addEventListener('blur', () => esperar('foco', false));
     if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => esperar('fuera', !x.isIntersecting)).observe(fotos);
+
+    // Con ratón, la foto y la tarjeta se mueven apenas a distinta distancia y dan profundidad.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        portada.addEventListener('pointermove', e => {
+            if (quieto.matches) return;
+            fotos.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+            fotos.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+        }, { passive: true });
+    }
 
     auto(!quieto.matches);
     mostrar(0);
