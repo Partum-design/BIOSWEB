@@ -301,6 +301,7 @@ def directory_page(items):
                     <a class="primary-button" href="{p}servicios/"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Filtrar por sucursal y precio</a>
                     <a class="primary-button bios-contacto" target="_blank" rel="noopener" href="{e(WA_URL)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>{ETIQUETA}</span></a>
                 </div>
+                <img class="gotilab-directorio" src="{p}assets/img/gotilab-rayos-x.webp" width="564" height="774" alt="" decoding="async">
             </div>
             <div class="estudio-dir-tools">
                 <input id="dir-search" class="field" type="search" placeholder="Filtrar la lista: tiroides, orina, tórax..." aria-label="Filtrar estudios">

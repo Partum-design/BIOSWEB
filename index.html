@@ -465,14 +465,6 @@
             50% { transform: translate3d(14px,-16px,0) scale(1.08); }
         }
 
-        .modal-overlay.active .modal-content {
-            animation: modalEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .modal-overlay.active .offer-badge {
-            animation: modalGlowMove 4.5s ease-in-out infinite, pulseGlow 2.4s ease-in-out infinite;
-        }
-
         /* Floating Tags (image_2 style) */
         .floating-tag {
             background: rgba(255,255,255,0.15); backdrop-filter: blur(12px);
@@ -482,28 +474,6 @@
         /* Map styling */
         #map { border-radius: 1.5rem; z-index: 1; }
         
-        /* Promo Modal */
-        .modal-overlay { opacity: 0; visibility: hidden; transition: all 0.4s ease; }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content { transform: scale(0.9) translateY(20px); transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
-
-        /* Promo modal — compacto en móvil (antes ocupaba casi toda la pantalla) */
-        @media (max-width: 640px) {
-            #promo-modal { padding: 0.85rem; }
-            #promo-modal .modal-content { border-radius: 1.25rem; max-height: 88vh; overflow-y: auto; }
-            #promo-modal .grid > div:first-child { min-height: 128px !important; }
-            #promo-modal .grid.gap-2 > div:first-child { min-height: 0 !important; }
-            #promo-modal .grid > div:last-child { padding: 1.15rem !important; }
-            #promo-modal h3 { font-size: 1.45rem !important; line-height: 1.12 !important; margin-bottom: 0.55rem !important; }
-            #promo-modal .grid > div:last-child > p:first-child { margin-bottom: 0.55rem !important; }
-            #promo-modal p.text-base { font-size: 0.88rem !important; line-height: 1.5 !important; margin-bottom: 0.85rem !important; }
-            #promo-modal .grid.gap-2 { gap: 0.5rem !important; margin-bottom: 1rem !important; }
-            #promo-modal .grid.gap-2 .px-4 { padding: 0.55rem 0.8rem !important; }
-            #promo-modal .grid.gap-2 span { font-size: 0.82rem !important; }
-            #promo-modal a[class*="py-3"] { padding-top: 0.7rem !important; padding-bottom: 0.7rem !important; }
-        }
-
         /* Mobile Off Canvas */
         .mobile-drawer {
             opacity: 0;
@@ -572,10 +542,11 @@
     <script src="assets/bios-search.js?v=c6659e0de8" defer></script>
     <script src="assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="assets/bios-campana.js?v=ea422feabd" defer></script>
-    <script src="assets/bios-local.js?v=143a756d97" defer></script>
-    <script src="assets/site.js?v=9fbee7042e" defer></script>
-    <link rel="stylesheet" href="assets/polish.css?v=210a5bf8c4">
-    <link rel="stylesheet" href="assets/sedes.css?v=323e6603bc">
+    <script src="assets/bios-local.js?v=79b1f8d7bf" defer></script>
+    <script src="assets/bios-avisos.js?v=aced1c2229" defer></script>
+    <script src="assets/site.js?v=6d9b69feaa" defer></script>
+    <link rel="stylesheet" href="assets/polish.css?v=87982b3726">
+    <link rel="stylesheet" href="assets/sedes.css?v=00cfb3afd6">
 </head>
 <body class="font-inter text-gray-800 compact-site">
 
@@ -756,7 +727,7 @@
         <!-- franja-local -->
         <section class="franja-local" id="franja-local" aria-labelledby="franja-titulo" data-franja="Haciendas">
             <div class="franja-local-dentro">
-                <div class="franja-local-texto">
+                <div class="franja-local-panel"><div class="franja-local-texto">
                     <p class="franja-local-antes" data-local="antes">Conoce nuestra sucursal renovada</p>
                     <h2 id="franja-titulo" data-local="titulo">Así te recibimos en BIOS Haciendas</h2>
                     <p class="franja-local-cuerpo" data-local="texto">¿Ya tienes tu orden? Antes de salir de casa, te ayudamos a revisar qué estudios hacemos aquí, cuánto cuestan y a qué hora puedes venir.</p>
@@ -765,12 +736,13 @@
                         <a class="franja-local-enlace" data-llegar="Haciendas" target="_blank" rel="noopener" href="https://maps.app.goo.gl/trQAczGcXq4uPTNL7">Cómo llegar</a>
                     </div>
                 </div>
+                <div class="franja-local-gotilab" data-local="gotilab"><img src="assets/img/gotilab.webp" width="307" height="618" alt="" loading="lazy" decoding="async"></div></div>
                 <ul class="franja-local-lista" data-local="lista"><li><a href="sucursales/haciendas/?origen=inicio#como-llegar"><strong>¿Dónde está?</strong><span>Av. Huehuetoca S/N, Ex Hacienda de San Miguel</span></a></li><li><a href="sucursales/haciendas/?origen=inicio#antes-de-venir"><strong>¿A qué hora toman muestras?</strong><span>Lun–sáb 07:00–11:00</span></a></li><li><a href="sucursales/haciendas/?origen=inicio#antes-de-venir"><strong>¿Hay que subir escaleras?</strong><span>Para ultrasonido convencional y electrocardiograma, sí.</span></a></li><li><a href="sucursales/haciendas/?origen=inicio#rayos-x"><strong>¿Hacen aquí mi radiografía?</strong><span>Dinos cuál te pidieron y lo confirmamos contigo.</span></a></li></ul>
             </div>
         </section>
         <section class="franja-local" aria-labelledby="franja-titulo-tultepec" data-franja="Tultepec" hidden>
             <div class="franja-local-dentro">
-                <div class="franja-local-texto">
+                <div class="franja-local-panel"><div class="franja-local-texto">
                     <p class="franja-local-antes">BIOS Tultepec</p>
                     <h2 id="franja-titulo-tultepec">¿Buscas un ultrasonido en Tultepec?</h2>
                     <p class="franja-local-cuerpo">Antes de salir de casa, revisa si hacemos aquí el que viene en tu orden, cuánto cuesta y a qué hora puedes venir.</p>
@@ -779,6 +751,7 @@
                         <a class="franja-local-enlace" data-llegar="Tultepec" target="_blank" rel="noopener" href="https://maps.app.goo.gl/NY95gD25q4Ge9czK8">Cómo llegar</a>
                     </div>
                 </div>
+                <div class="franja-local-gotilab" data-local="gotilab"><img src="assets/img/gotilab.webp" width="307" height="618" alt="" loading="lazy" decoding="async"></div></div>
                 <ul class="franja-local-lista">
                     <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>Ultrasonido convencional</strong><span>Lun / mié / vie 16:00–19:00</span></a></li>
                     <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>Ultrasonido especializado</strong><span>Pregunta en Plaza Cantú o Plaza La Joya.</span></a></li>
@@ -1257,50 +1230,47 @@
         </div>
     </footer>
 
-    <!-- ==========================================
-         INTERACTIVE PROMO POP-UP (Requested)
-         ========================================== -->
-    <div id="promo-modal" class="modal-overlay fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#06111d]/68 backdrop-blur-md">
-        <div class="modal-content bg-white rounded-[1.75rem] shadow-[0_28px_70px_-28px_rgba(0,0,0,0.62)] max-w-2xl w-full relative overflow-hidden border border-pink-100">
-            <button onclick="closePromoModal()" class="absolute top-4 right-4 w-10 h-10 bg-white text-slate-700 rounded-full flex items-center justify-center hover:bg-slate-50 transition z-20 shadow-sm border border-slate-200" aria-label="Cerrar">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <div class="grid md:grid-cols-[0.82fr_1.18fr]">
-                <div class="relative min-h-[220px] bg-pink-950 overflow-hidden">
-                    <img src="assets/img/lab-women.webp" class="absolute inset-0 w-full h-full object-cover opacity-90" alt="Microscopía preventiva para campaña de la mujer Laboratorios BIOS">
-                    <div class="absolute inset-0 bg-gradient-to-br from-pink-950/82 via-pink-900/58 to-blue-950/34"></div>
-                    <div class="absolute left-5 top-5 inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/92 text-pink-700 font-black text-[11px] uppercase tracking-[0.16em]">
-                        <i data-lucide="venus" class="w-4 h-4"></i> Mujer
-                    </div>
-                </div>
-
-                <div class="p-6 md:p-7">
-                    <p class="text-[11px] uppercase tracking-[0.24em] text-pink-600 font-black mb-3">Campaña preventiva</p>
-                    <h3 class="font-outfit text-3xl md:text-4xl font-black text-[#0A1C2E] leading-none mb-4">Campaña de la Mujer 2027</h3>
-                    <p class="text-slate-600 text-base leading-relaxed mb-5">Papanicolaou, colposcopia y cultivo vaginal por <strong id="promo-precio">$650 MXN</strong>.</p>
-                    <div class="grid gap-2 mb-6">
-                        <div class="flex items-center gap-3 rounded-xl bg-pink-50 border border-pink-100 px-4 py-3">
-                            <i data-lucide="clipboard-check" class="w-5 h-5 text-pink-600"></i>
-                            <span class="font-black text-slate-700">Agenda en recepción con $100</span>
-                        </div>
-                        <div class="flex items-center gap-3 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3">
-                            <i data-lucide="calendar-heart" class="w-5 h-5 text-blue-600"></i>
-                            <span class="font-black text-slate-700" id="promo-modal-schedule-text">Consulta las fechas por sucursal</span>
-                        </div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="mujer/" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0A1C2E] text-white font-black hover:-translate-y-0.5 transition">
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i> Ver campaña
-                        </a>
-                        <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener" class="bios-contacto flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-black transition">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span>
-                        </a>
-                    </div>
+    <!-- Ventanas de bienvenida: Haciendas y, al cerrarla, Campaña de la Mujer. Una vez por visita; las abre assets/bios-avisos.js. -->
+    <!-- aviso-haciendas -->
+    <dialog class="aviso" data-aviso="haciendas" aria-labelledby="aviso-haciendas-titulo">
+        <div class="aviso-dentro">
+            <div class="aviso-imagen"><img src="assets/img/gotilab-saluda.webp" width="586" height="652" alt="Gotilab, la mascota de BIOS, saludando con las dos manos" decoding="async"></div>
+            <div class="aviso-texto">
+                <p class="aviso-antes">Conoce nuestra sucursal renovada</p>
+                <h2 id="aviso-haciendas-titulo" tabindex="-1" autofocus>Así te recibimos en BIOS Haciendas</h2>
+                <p>¿Ya tienes tu orden? Busca el estudio que te pidieron y te decimos si lo hacemos aquí, cuánto cuesta y a qué hora puedes venir.</p>
+                <ul class="aviso-datos">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Av. Huehuetoca S/N, Ex Hacienda de San Miguel</span></li>
+                    <li><i class="fa-solid fa-clock" aria-hidden="true"></i> <span>Toma de muestras: <b>Lun–sáb 07:00–11:00</b></span></li>
+                </ul>
+                <div class="aviso-acciones">
+                    <a class="aviso-boton" href="sucursales/haciendas/?origen=inicio#estudio">Buscar mi estudio</a>
+                    <a class="aviso-boton aviso-boton-claro" data-llegar="Haciendas" target="_blank" rel="noopener" href="https://maps.app.goo.gl/trQAczGcXq4uPTNL7"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Cómo llegar</span></a>
                 </div>
             </div>
         </div>
-    </div>
+        <button type="button" class="aviso-cerrar" data-cerrar aria-label="Cerrar aviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
+    <!-- /aviso-haciendas -->
+    <dialog class="aviso aviso-mujer" data-aviso="mujer" aria-labelledby="aviso-mujer-titulo">
+        <div class="aviso-dentro">
+            <div class="aviso-imagen"><img src="assets/img/gotilab.webp" width="307" height="618" alt="Gotilab, la mascota de BIOS, sonriendo" decoding="async"></div>
+            <div class="aviso-texto">
+                <p class="aviso-antes">Campaña preventiva</p>
+                <h2 id="aviso-mujer-titulo" tabindex="-1" autofocus>Campaña de la Mujer 2027</h2>
+                <p>Papanicolaou, colposcopia y cultivo vaginal por <strong id="promo-precio">$650 MXN</strong>.</p>
+                <ul class="aviso-datos">
+                    <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span id="promo-modal-schedule-text">Consulta las fechas por sucursal</span></li>
+                    <li><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> <span>Agenda en recepción con $100</span></li>
+                </ul>
+                <div class="aviso-acciones">
+                    <a class="aviso-boton" href="mujer/">Ver fechas y preparación</a>
+                    <a class="aviso-boton bios-contacto" href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>Quiero hablar con alguien en WhatsApp</span></a>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="aviso-cerrar" data-cerrar aria-label="Cerrar aviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
 
     <!-- Scripts Data & Logic -->
     <script>
@@ -2172,26 +2142,6 @@
                 joinStatus.className = 'min-h-[1.5rem] text-sm font-medium text-emerald-600';
                 joinForm.reset();
             });
-        }
-
-        /* =================================================================
-           4. PROMO MODAL LOGIC
-           ================================================================= */
-        const modal = document.getElementById('promo-modal');
-        window.closePromoModal = () => {
-            modal.classList.remove('active');
-            sessionStorage.setItem('bios_promo_viewed', 'true');
-        };
-
-        // La ventana ya no se abre sola: la campaña de la mujer se ve en el aviso inferior, en Mujer y en Promociones.
-        // Para volver a abrirla al entrar, cambia PROMO_AL_ENTRAR a true.
-        const PROMO_AL_ENTRAR = false;
-        if (PROMO_AL_ENTRAR && modal && !sessionStorage.getItem('bios_promo_viewed')) {
-            // Marcar como visto al mostrarlo (solo una vez por sesión, aunque
-            // el usuario navegue sin cerrarlo manualmente).
-            sessionStorage.setItem('bios_promo_viewed', 'true');
-            requestAnimationFrame(() => document.body.classList.add('promo-ready'));
-            requestAnimationFrame(() => modal.classList.add('active'));
         }
 
         document.addEventListener('DOMContentLoaded', () => {

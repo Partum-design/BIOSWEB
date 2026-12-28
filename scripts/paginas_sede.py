@@ -225,6 +225,7 @@ def ficha(slug):
             <section class="sede-seccion sede-mes" id="este-mes" hidden></section>
             <section class="sede-seccion sede-contacto" id="contacto">
                 <div class="sede-foto" data-foto="equipo" hidden></div>
+                <img class="sede-contacto-gotilab" src="{p}assets/img/gotilab-saluda.webp" width="586" height="652" alt="" loading="lazy" decoding="async">
                 <div>
                     <h2>¿Te quedó una duda?</h2>
                     <p>Escríbele al equipo de BIOS o llama a la sucursal. Abrimos WhatsApp con un mensaje listo y tú decides si lo envías.</p>
@@ -246,6 +247,34 @@ def general():
     return dict(re.findall(r"(\w+): '([^']*)'", cuerpo))
 
 
+GOTILAB = '<div class="franja-local-gotilab" data-local="gotilab"><img src="assets/img/gotilab.webp" width="307" height="618" alt="" loading="lazy" decoding="async"></div>'
+
+
+def aviso(g, h):
+    """Ventana de Haciendas. Termina el mismo día que la franja (LOCAL.hasta)."""
+    return f'''
+    <dialog class="aviso" data-aviso="haciendas" aria-labelledby="aviso-haciendas-titulo">
+        <div class="aviso-dentro">
+            <div class="aviso-imagen"><img src="assets/img/gotilab-saluda.webp" width="586" height="652" alt="Gotilab, la mascota de BIOS, saludando con las dos manos" decoding="async"></div>
+            <div class="aviso-texto">
+                <p class="aviso-antes">{g['antes']}</p>
+                <h2 id="aviso-haciendas-titulo" tabindex="-1" autofocus>{g['titulo']}</h2>
+                <p>¿Ya tienes tu orden? Busca el estudio que te pidieron y te decimos si lo hacemos aquí, cuánto cuesta y a qué hora puedes venir.</p>
+                <ul class="aviso-datos">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>{e(h['address'].split(', C.P.')[0])}</span></li>
+                    <li><i class="fa-solid fa-clock" aria-hidden="true"></i> <span>Toma de muestras: <b>{e(horario_de('Haciendas', 'toma'))}</b></span></li>
+                </ul>
+                <div class="aviso-acciones">
+                    <a class="aviso-boton" href="sucursales/haciendas/?origen=inicio#estudio">Buscar mi estudio</a>
+                    <a class="aviso-boton aviso-boton-claro" data-llegar="Haciendas" target="_blank" rel="noopener" href="{h['maps']}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Cómo llegar</span></a>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="aviso-cerrar" data-cerrar aria-label="Cerrar aviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </dialog>
+    '''
+
+
 def franjas(pagina):
     """Escribe la franja entre las marcas «franja-local» de index.html, con los datos vigentes."""
     g, h, t = general(), SEDES['haciendas'], SEDES['tultepec']
@@ -261,7 +290,7 @@ def franjas(pagina):
     html = f'''
         <section class="franja-local" id="franja-local" aria-labelledby="franja-titulo" data-franja="Haciendas">
             <div class="franja-local-dentro">
-                <div class="franja-local-texto">
+                <div class="franja-local-panel"><div class="franja-local-texto">
                     <p class="franja-local-antes" data-local="antes">{g['antes']}</p>
                     <h2 id="franja-titulo" data-local="titulo">{g['titulo']}</h2>
                     <p class="franja-local-cuerpo" data-local="texto">{g['texto']}</p>
@@ -270,12 +299,13 @@ def franjas(pagina):
                         <a class="franja-local-enlace" data-llegar="Haciendas" target="_blank" rel="noopener" href="{h['maps']}">Cómo llegar</a>
                     </div>
                 </div>
+                {GOTILAB}</div>
                 <ul class="franja-local-lista" data-local="lista">{filas}</ul>
             </div>
         </section>
         <section class="franja-local" aria-labelledby="franja-titulo-tultepec" data-franja="Tultepec" hidden>
             <div class="franja-local-dentro">
-                <div class="franja-local-texto">
+                <div class="franja-local-panel"><div class="franja-local-texto">
                     <p class="franja-local-antes">BIOS Tultepec</p>
                     <h2 id="franja-titulo-tultepec">¿Buscas un ultrasonido en Tultepec?</h2>
                     <p class="franja-local-cuerpo">Antes de salir de casa, revisa si hacemos aquí el que viene en tu orden, cuánto cuesta y a qué hora puedes venir.</p>
@@ -284,6 +314,7 @@ def franjas(pagina):
                         <a class="franja-local-enlace" data-llegar="Tultepec" target="_blank" rel="noopener" href="{t['maps']}">Cómo llegar</a>
                     </div>
                 </div>
+                {GOTILAB}</div>
                 <ul class="franja-local-lista">
                     <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>Ultrasonido convencional</strong><span>{e(horario_de('Tultepec', 'usg'))}</span></a></li>
                     <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>Ultrasonido especializado</strong><span>{e(esp[5][0].split(';')[0])}.</span></a></li>
@@ -292,4 +323,5 @@ def franjas(pagina):
             </div>
         </section>
         '''
+    pagina = re.sub(r'(<!-- aviso-haciendas -->).*?(<!-- /aviso-haciendas -->)', lambda m: m.group(1) + aviso(g, h) + m.group(2), pagina, flags=re.S)
     return re.sub(r'(<!-- franja-local -->).*?(<!-- /franja-local -->)', lambda m: m.group(1) + html + m.group(2), pagina, flags=re.S)

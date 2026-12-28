@@ -2,6 +2,7 @@
 // (BIOS.gotilab). Responde con bios-asistente.js, el mismo motor y datos de la web; no guarda ni envía lo escrito.
 (() => {
     const B = window.BIOS;
+    const CARA = `<img src="${new URL('img/gotilab-cara.webp', document.currentScript.src)}" width="182" height="160" alt="" decoding="async">`;
     const esc = B.escapar;
     const formato = t => esc(t).replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>').replace(/_([^_\n]+)_/g, '<em>$1</em>').replace(/\n/g, '<br>');
     const visto = () => { try { return sessionStorage.getItem('bios_gotilab') === '1'; } catch (e) { return true; } }; // sin almacenamiento no se insiste
@@ -17,7 +18,7 @@
         boton.title = 'Gotilab, asistente virtual de BIOS';
         boton.setAttribute('role', 'button');
         boton.setAttribute('aria-expanded', 'false');
-        boton.innerHTML = '<i class="fa-solid fa-comment-dots" aria-hidden="true"></i>';
+        boton.innerHTML = CARA;
         boton.addEventListener('click', event => {
             event.preventDefault();
             event.stopPropagation(); // abre el chat: no cuenta como salida a WhatsApp
@@ -39,7 +40,7 @@
 
     // ── Invitación: una vez por visita, sin sonido y sin tapar nada que se pueda tocar ──
     function invitar() {
-        if (visto()) return;
+        if (visto() || document.querySelector('[data-aviso]')) return; // en el inicio ya saluda la ventana de bienvenida
         const espera = setInterval(() => {
             if (document.querySelector('.bios-preloader')) return;
             clearInterval(espera);
@@ -82,6 +83,7 @@
         panel.setAttribute('aria-label', 'Gotilab, asistente virtual de BIOS');
         panel.innerHTML = `
             <header>
+                ${CARA}
                 <div><strong>Gotilab</strong><span>Asistente virtual de BIOS${B.vistaPrevia ? ' · Vista de prueba' : ''}</span></div>
                 <button type="button" data-reiniciar aria-label="Empezar de nuevo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
                 <button type="button" data-cerrar aria-label="Cerrar Gotilab"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>

@@ -700,7 +700,7 @@
         button.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
         document.body.appendChild(button);
         // Gotilab usa este mismo botón. Si no carga, el botón sigue siendo el enlace directo a WhatsApp.
-        if (window.BIOS.gotilab) loadScript(href('assets/bios-gotilab.js?v=e64d010e5a')).then(() => window.BiosGotilab?.montar(button));
+        if (window.BIOS.gotilab) loadScript(href('assets/bios-gotilab.js?v=9b1fbd1e46')).then(() => window.BiosGotilab?.montar(button));
     }
 
     function renderFloatingActions() {

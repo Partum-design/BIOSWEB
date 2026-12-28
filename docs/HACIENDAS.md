@@ -49,7 +49,25 @@ Si falta la aprobación o la foto, se queda la última semana válida o la versi
 - Se van la franja y el enlace «Conoce la sucursal renovada» del directorio, que pasa a «Ver la sucursal».
 - La ficha, sus enlaces, el buscador y las promociones siguen activos. El título de la ficha se cambia en `FICHAS`, en `scripts/paginas_sede.py`.
 
-La ventana emergente de la Campaña de la Mujer ya no se abre al entrar. Para reactivarla: `PROMO_AL_ENTRAR = true` en `index.html`.
+## Ventanas de bienvenida
+
+Al entrar al inicio se abre la de Haciendas y, al cerrarla, la de la Campaña de la Mujer. Cada una sale una vez por visita.
+
+- Haciendas se retira sola con la campaña (`hasta` o `activa: false` en `bios-local.js`). Su texto está en `aviso()`, en `scripts/paginas_sede.py`.
+- Mujer deja de salir cuando ya no quedan fechas en `bios-campana.js`. Su texto está en `index.html`.
+- Para quitar una o cambiar el orden: `AVISOS`, en `assets/bios-avisos.js`.
+
+## Gotilab, la mascota
+
+| Imagen en `assets/img/` | Dónde sale |
+|---|---|
+| `gotilab-saluda.webp` | Ventana de Haciendas y «¿Te quedó una duda?» de las fichas |
+| `gotilab.webp` | Ventana de Mujer, franja del inicio y Promociones |
+| `gotilab-optica.webp` | Panel de Servicios, en computadora |
+| `gotilab-rayos-x.webp` | Encabezado del directorio de estudios, desde tableta |
+| `gotilab-cara.webp` | Botón y encabezado del chat |
+
+Se recortaron de capturas de pantalla. Cuando BIOS entregue los originales en PNG transparente, basta con reemplazar los archivos con el mismo nombre y proporción. La pose con equipo de rayos X no se usa en la ficha de Haciendas mientras BIOS no confirme que el área ya atiende. Una foto autorizada de recepción o del equipo ocupa el lugar de Gotilab en su sección.
 
 ## Fotos y videos pendientes
 

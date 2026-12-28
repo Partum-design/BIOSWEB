@@ -34,17 +34,18 @@ const server = http.createServer((req, res) => {
 });
 
 // Abre una página nueva. «cambios» reescribe archivos al vuelo para simular material o datos que faltan.
-async function abrir(browser, base, { ancho = 1366, alto = 900, publico = false, cambios = {}, guardada, abortar, invitar = false } = {}) {
+async function abrir(browser, base, { ancho = 1366, alto = 900, publico = false, cambios = {}, guardada, abortar, invitar = false, avisos = false } = {}) {
     const movil = ancho < 600;
     const context = await browser.newContext({ viewport: { width: ancho, height: alto }, ignoreHTTPSErrors: true, isMobile: movil, hasTouch: movil, reducedMotion: 'reduce' });
-    await context.addInitScript(([g, inv]) => {
+    await context.addInitScript(([g, inv, av]) => {
         sessionStorage.setItem('bios_intro_seen', '1');
+        if (!av) sessionStorage.setItem('bios_avisos', 'haciendas,mujer');
         if (!inv) sessionStorage.setItem('bios_gotilab', '1');
         if (g) localStorage.setItem('bios_selected_clinic', g);
         window.__ev = [];
         document.addEventListener('bios:medicion', e => window.__ev.push(e.detail));
         if (navigator.geolocation) navigator.geolocation.getCurrentPosition = () => { window.__geo = true; };
-    }, [guardada, invitar]);
+    }, [guardada, invitar, avisos]);
     const origen = publico ? PUBLICO : base;
     if (publico) await context.route(`${PUBLICO}**`, route => {
         const f = archivo(new URL(route.request().url()).pathname);
@@ -106,6 +107,63 @@ const PRUEBAS = {
         check('Cambio a Tultepec: conserva el estudio y cambian contenido, ruta y contacto', /Biometría Hemática/.test(r2) && /en Tultepec/.test(r2) && textoWa(href) === borrador('Tultepec') && await t.page.getAttribute('#sede-respuesta [data-llegar]', 'href') === MAPA.Tultepec && !/Haciendas/.test(r2), r2);
         check('Cambio a Tultepec: no toca la sucursal guardada del sitio', await t.page.evaluate(() => localStorage.getItem('bios_selected_clinic')) === null);
         check('Sin errores', !t.errores.length, t.errores);
+        await t.context.close();
+    },
+
+    async 'Ventanas de bienvenida: Haciendas y después Mujer'(b, base) {
+        const abierta = t => t.page.waitForSelector('dialog[open]').then(d => d.getAttribute('data-aviso'));
+        const ninguna = async t => { await t.page.waitForTimeout(1600); return !(await t.page.locator('dialog[open]').count()); };
+        await Promise.all([[360, 640], [390, 844], [768, 1024], [1440, 900]].map(async ([ancho, alto]) => {
+            const t = await abrir(b, base, { ancho, alto, avisos: true, invitar: true });
+            await t.ir('');
+            const vistas = [];
+            for (const cual of ['haciendas', 'mujer']) {
+                vistas.push(await abierta(t)); await t.page.waitForTimeout(450);
+                const r = await t.page.evaluate(() => {
+                    const d = document.querySelector('dialog[open]'); const c = d.getBoundingClientRect(); const x = d.querySelector('.aviso-cerrar').getBoundingClientRect();
+                    const lum = s => { const v = s.match(/[\d.]+/g).slice(0, 3).map(n => { n /= 255; return n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+                    const fondo = el => { for (let n = el; n; n = n.parentElement) { const b = getComputedStyle(n).backgroundColor; if (!/, 0\)$/.test(b)) return b; } };
+                    const malos = [...d.querySelectorAll('.aviso-texto *')].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).filter(el => { const [a, z] = [lum(getComputedStyle(el).color), lum(fondo(el))].sort((p, q) => q - p); return (a + 0.05) / (z + 0.05) < 4.5; }).map(el => el.textContent.trim());
+                    return { cabe: c.left >= 0 && c.right <= innerWidth && c.top >= 0 && c.bottom <= innerHeight, cerrar: x.width >= 44 && x.top >= c.top && x.right <= c.right, malos, imagen: d.querySelector('img').naturalWidth > 0, foco: d.contains(document.activeElement), sobra: d.querySelector('.aviso-dentro').scrollWidth - d.clientWidth };
+                });
+                check(`${ancho} px, ventana ${cual}: cabe, se puede cerrar, contraste, imagen y foco`, r.cabe && r.cerrar && !r.malos.length && r.imagen && r.foco && r.sobra <= 0, JSON.stringify(r));
+                if (cual === 'haciendas') await t.page.keyboard.press('Escape'); else await t.page.click('dialog[open] [data-cerrar]');
+            }
+            check(`${ancho} px: primero Haciendas, luego Mujer, y ninguna más (tampoco la invitación de Gotilab)`, vistas.join() === 'haciendas,mujer' && await ninguna(t) && !(await t.page.locator('.gotilab-invita').count()), vistas);
+            check(`${ancho} px: al cerrar, la página se puede desplazar`, await t.page.evaluate(() => !document.body.classList.contains('bios-scroll-lock')));
+            await t.page.reload({ waitUntil: 'load' });
+            check(`${ancho} px: no se repiten en la visita`, await ninguna(t));
+            await t.context.close();
+        }));
+
+        let t = await abrir(b, base, { avisos: true });
+        await t.ir('');
+        await abierta(t);
+        const mapa = await t.salir(t.page.locator('dialog[open] [data-llegar]'));
+        check('Haciendas: «Cómo llegar» abre el mapa oficial', mapa.length === 1 && mapa[0] === MAPA.Haciendas, mapa);
+        await t.page.click('dialog[open] .aviso-boton >> nth=0');
+        await t.page.waitForURL(/sucursales\/haciendas\//);
+        check('Haciendas: «Buscar mi estudio» abre la ficha, sin otra ventana encima', await ninguna(t) && await visible(t.page, '#sede-q'));
+        await t.ir('');
+        check('De regreso al inicio: solo queda la de Mujer', await abierta(t) === 'mujer');
+        const wa = await t.salir(t.page.locator('dialog[open] [data-contacto], dialog[open] .bios-contacto').first());
+        check('Mujer: WhatsApp con el borrador general', wa.length === 1 && textoWa(wa[0]) === GENERAL, wa);
+        await t.page.mouse.click(5, 400);
+        check('Tocar fuera cierra la ventana', !(await t.page.locator('dialog[open]').count()));
+        check('Sin errores', !t.errores.length, t.errores);
+        await t.context.close();
+
+        t = await abrir(b, base, { avisos: true });
+        await t.ir('?fecha=2027-02-01');
+        check('Febrero: Haciendas ya se retiró y sale solo Mujer', await abierta(t) === 'mujer' && !/ene/.test(await t.page.innerText('dialog[open]')));
+        await t.context.close();
+        t = await abrir(b, base, { avisos: true });
+        await t.ir('?fecha=2027-04-10');
+        check('Abril: sin campañas vigentes no se abre ninguna', await ninguna(t));
+        await t.context.close();
+        t = await abrir(b, base, { avisos: true, publico: true });
+        await t.ir('');
+        check('Sitio público: también saluda con Haciendas', await abierta(t) === 'haciendas');
         await t.context.close();
     },
 
@@ -356,7 +414,7 @@ const PRUEBAS = {
         await t.context.close();
 
         const m = await abrir(b, base, { ancho: 360, alto: 760 });
-        await m.ir(''); await m.page.click('.bios-whatsapp-float'); await m.page.waitForSelector('.gotilab-opciones button');
+        await m.ir(''); await m.page.waitForTimeout(300); await m.page.click('.bios-whatsapp-float'); await m.page.waitForSelector('.gotilab-opciones button');
         const caja = await m.page.locator('.gotilab').boundingBox();
         check('360 px: el panel cabe y no tapa el encabezado', caja.x >= 0 && caja.width <= 360 && caja.y >= 64, JSON.stringify(caja));
         check('Inicio: bienvenida general', /¿Qué necesitas para tu visita\?/.test(await m.page.innerText('.gotilab-bot')) && textoWa(await m.page.getAttribute('.gotilab [data-salida]', 'href')) === GENERAL);

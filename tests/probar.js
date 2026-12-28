@@ -214,6 +214,7 @@ async function abrir(browser, viewport, base) {
     const context = await browser.newContext({ viewport, ignoreHTTPSErrors: true, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: viewport.width < 600, hasTouch: viewport.width < 600 });
     await context.addInitScript(() => {
         sessionStorage.setItem('bios_intro_seen', '1');
+        sessionStorage.setItem('bios_avisos', 'haciendas,mujer'); // las ventanas de bienvenida se prueban en probar_local.js
     });
     // El dominio público servido desde esta copia: así se revisa lo que ve un paciente, sin Gotilab ni borradores.
     if (base === PUBLICO) await context.route(`${PUBLICO}**`, route => {
@@ -333,10 +334,10 @@ async function pruebasFlujo(browser, base, name, viewport) {
 
     await go('');
     await page.waitForTimeout(2500);
-    const modal = page.locator('#promo-modal');
+    const modal = page.locator('[data-aviso="mujer"]');
     await shot(`inicio-${name}`);
-    check('Inicio: ninguna ventana se abre sola', !(await modal.evaluate(m => m.classList.contains('active'))));
-    check('Inicio: la ventana de la campaña conserva sus datos por si BIOS la reactiva', /2027/.test(await modal.textContent()) && /Agenda en recepción con \$100/.test(await modal.textContent()));
+    check('Inicio: las ventanas ya vistas no se repiten en la visita', !(await page.locator('dialog[open]').count()));
+    check('Ventana de la campaña: 2027 con leyenda', /2027/.test(await modal.textContent()) && /Agenda en recepción con \$100/.test(await modal.textContent()));
 
     // Simulador, escribiendo como una persona
     await go('prueba-asistente-7k3q9x/');

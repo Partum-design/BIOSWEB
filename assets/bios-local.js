@@ -88,12 +88,12 @@
         }
         const f = d && foto(LOCAL.sede, d.material || 'recepcion');
         if (f) {
-            const lista = local.querySelector('[data-local="lista"]');
+            const gotilab = local.querySelector('[data-local="gotilab"]');
             const figura = Object.assign(document.createElement('div'), { className: 'franja-local-foto' });
             const img = Object.assign(new Image(f.ancho, f.alto), { alt: f.alt, loading: 'lazy', decoding: 'async', src: f.src });
-            img.addEventListener('error', () => figura.replaceWith(lista), { once: true });
+            img.addEventListener('error', () => figura.replaceWith(gotilab), { once: true });
             figura.append(img);
-            lista.replaceWith(figura);
+            gotilab.replaceWith(figura);
         }
         const mostrar = () => {
             const elegida = window.BIOS_BRANCHES.selected();

@@ -336,7 +336,9 @@ main .hero-actions {
 .gotilab footer .bios-contacto { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; border-radius: 12px; font-weight: 800; font-size: .95rem; padding: .5rem .8rem; }
 .gotilab footer p { font-size: .78rem; color: #475569; margin-top: .5rem; line-height: 1.4; }
 .bios-whatsapp-float.gotilab-boton { background: #0a1c2e; box-shadow: 0 18px 38px -18px rgba(10, 28, 46, .9); }
-.bios-whatsapp-float.gotilab-boton i { font-size: 1.6rem; }
+.bios-whatsapp-float.gotilab-boton { overflow: hidden; background: #dbeafe; border: 2px solid #fff; }
+.bios-whatsapp-float.gotilab-boton img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.gotilab header > img { flex: none; width: 48px; height: 48px; margin-right: .7rem; border-radius: 50%; object-fit: cover; object-position: 50% 0; background: #dbeafe; }
 body.flotante-estorba .bios-whatsapp-float { opacity: 0; visibility: hidden; pointer-events: none; }
 body.gotilab-abierto :is(.bios-whatsapp-float, .bios-women-ribbon, .bios-toast) { visibility: hidden; }
 @media (max-width: 640px) {
@@ -346,3 +348,20 @@ body.gotilab-abierto :is(.bios-whatsapp-float, .bios-women-ribbon, .bios-toast) 
 /* El encabezado lo pinta site.js: se reserva su alto para que la página no salte al cargar. */
 .site-header:empty { min-height: 64px; background: #0a1c2e; }
 @media (min-width: 768px) { .site-header:empty { min-height: 137px; background: linear-gradient(#0a1c2e 84px, #fff 84px); } }
+
+/* ── Gotilab acompaña en Servicios y en el directorio de estudios ── */
+.gotilab-servicios { display: none; }
+@media (min-width: 1024px) {
+    .gotilab-servicios { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 1rem; height: 13rem; margin: 1.5rem 0 -1rem; overflow: hidden; }
+    .page-shell .services-summary-card .gotilab-servicios p { flex: 1; align-self: center; color: #dbeafe; font-size: .95rem !important; line-height: 1.5; }
+    .gotilab-servicios strong { display: block; color: #fff; font-size: 1.1rem; line-height: 1.25; margin-bottom: .35rem; }
+    .gotilab-servicios img { align-self: flex-start; width: 10.5rem; height: auto; }
+}
+.estudio-dir-hero { position: relative; overflow: hidden; }
+.gotilab-directorio { display: none; } /* en el teléfono, primero la búsqueda */
+@media (min-width: 700px) {
+    .gotilab-directorio { display: block; position: absolute; right: 0; bottom: 0; width: auto; height: 100%; margin: 0; }
+    .page-shell .estudio-dir-hero > p { max-width: min(38rem, 60%); }
+    .page-shell .estudio-dir-hero .estudio-actions { max-width: 68%; }
+    .page-shell .estudio-dir-hero { min-height: 17rem; }
+}
