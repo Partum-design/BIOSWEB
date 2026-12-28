@@ -40,7 +40,7 @@ resultados** del sitio.
 | Dato | Estado | Dónde cambiarlo |
 |------|--------|-----------------|
 | Facebook | ✅ Puesto (perfil real) | `assets/site.js` |
-| WhatsApp / teléfono | ⚠️ Placeholder `525537285981` | Buscar y reemplazar `525537285981` en todo el repo cuando tengas el número real |
+| WhatsApp / teléfono | ✅ Confirmado: `525537285981` | `assets/bios-core.js` y los enlaces `wa.me` de los `.html` |
 | Instagram / X | ➖ Removidos (no hay) | Agregar en `assets/site.js` (footer) cuando existan |
 | Aviso de privacidad / Términos de uso | ✅ Publicados en `/aviso-privacidad/` y `/terminos-uso/`, enlazados en el footer | Confirmar razón social/RFC exactos y activar el correo `privacidad@bioslaboratorios.com` |
 
