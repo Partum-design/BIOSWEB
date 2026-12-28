@@ -38,7 +38,7 @@ Las preparaciones marcadas para revisión se publican como «Confirma la prepara
 
 ## Actualizar el calendario de la campaña
 
-Edita `CAMPANA`, al inicio de `assets/bios-campana.js`: periodo, meses, fechas por sucursal y regla semanal. Después sella las versiones de los archivos:
+Edita `CAMPANA`, al inicio de `assets/bios-campana.js`: periodo, meses, fechas por sucursal y regla semanal. Para quitar un día suelto de la regla semanal, por ejemplo un festivo, agrégalo a `excepto`. Después sella las versiones de los archivos:
 
 ```bash
 python3 scripts/build_estudios.py

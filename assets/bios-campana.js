@@ -12,8 +12,8 @@
             'Joya': { fechas: ['2027-01-08', '2027-01-22', '2027-02-04', '2027-02-19', '2027-03-05', '2027-03-19'] },
             'Haciendas': { fechas: ['2027-01-07', '2027-01-20', '2027-02-03', '2027-02-13', '2027-03-03', '2027-03-17'] },
             'Tepalcapa': { fechas: ['2027-01-05', '2027-01-18', '2027-02-02', '2027-02-16', '2027-03-02', '2027-03-16'] },
-            // dia: 0 domingo … 5 viernes. La regla vale solo entre «desde» y «hasta».
-            'Tultepec': { semanal: { dia: 5, texto: 'Todos los viernes', desde: '2027-01-01', hasta: '2027-03-31', inicio: '15:30', fin: '19:00' } },
+            // dia: 0 domingo … 5 viernes. La regla vale solo entre «desde» y «hasta»; «excepto» quita días sueltos.
+            'Tultepec': { semanal: { dia: 5, texto: 'Todos los viernes', desde: '2027-01-01', hasta: '2027-03-31', inicio: '15:30', fin: '19:00', excepto: ['2027-01-01'] } },
             'Tepojaco': {},
         },
     };
@@ -40,7 +40,8 @@
         if (datos.semanal) {
             const r = datos.semanal;
             for (let d = utc(r.desde); d <= utc(r.hasta); d.setUTCDate(d.getUTCDate() + 1)) {
-                if (d.getUTCDay() === r.dia) eventos.push({ sede, fecha: d.toISOString().slice(0, 10), inicio: r.inicio, fin: r.fin });
+                const fecha = d.toISOString().slice(0, 10);
+                if (d.getUTCDay() === r.dia && !(r.excepto || []).includes(fecha)) eventos.push({ sede, fecha, inicio: r.inicio, fin: r.fin });
             }
         }
         return eventos;
@@ -50,6 +51,13 @@
         return (sede ? [sede] : Object.keys(CAMPANA.sedes)).flatMap(fechasDe)
             .filter(e => !mes || e.fecha.startsWith(mes))
             .sort((a, b) => a.fecha.localeCompare(b.fecha));
+    }
+
+    // Aviso de los días que la regla semanal se salta y que aún no pasan: «Sin campaña el 1 de enero.»
+    function sinCampana({ sede, mes, momento } = {}) {
+        const semanal = (CAMPANA.sedes[sede] || {}).semanal;
+        const dias = ((semanal && semanal.excepto) || []).filter(f => f >= ahoraMx(momento).fecha && (!mes || f.startsWith(mes)));
+        return dias.length ? `Sin campaña el ${window.BIOS.lista(dias.map(f => `${Number(f.slice(8))} de ${MESES[Number(f.slice(5, 7)) - 1]}`))}.` : '';
     }
 
     // 'hoy' | 'proxima' (futura) | 'pasada'. Un turno con hora de cierre deja de ofrecerse al terminar.
@@ -72,5 +80,5 @@
     const larga = fecha => `${DIAS[diaSemana(fecha)]} ${Number(fecha.slice(8))} de ${MESES[Number(fecha.slice(5, 7)) - 1]} de ${fecha.slice(0, 4)}`;
     const nombreMes = mes => `${MESES[Number(mes.slice(5)) - 1]} de ${mes.slice(0, 4)}`;
 
-    window.BIOS_CAMPANA = { datos: CAMPANA, SIN_FECHAS, MESES, ahoraMx, eventos, situacion, estado, corta, larga, nombreMes, diaSemana };
+    window.BIOS_CAMPANA = { datos: CAMPANA, SIN_FECHAS, MESES, ahoraMx, eventos, situacion, estado, sinCampana, corta, larga, nombreMes, diaSemana };
 })();

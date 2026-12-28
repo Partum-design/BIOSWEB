@@ -93,6 +93,12 @@ function pruebasMotor() {
     check('1 abr 2027: sin fechas anteriores', !/(enero|febrero|marzo) de 2027 en|Próxima fecha: /.test(r.texto) && /nuevas fechas/i.test(r.texto), r.texto);
     r = chat('@2027-03-26T19:01:00-06:00', 'campaña en Tultepec');
     check('26 mar 2027 19:01, Tultepec: turno concluido', !/Hoy hay|Próxima fecha/.test(r.texto) && !/abril/.test(r.texto), r.texto);
+    for (const q of ['¿cuál es la próxima fecha de la campaña en Tultepec?', '¿Cuándo es la campaña en Tultepec en enero?', '#campana']) {
+        r = chat('@2026-12-28T12:00:00-06:00', q);
+        check(`1 de enero retirado: «${q}»`, !/viernes 1 de enero/.test(r.texto) && !/enero[^\n]*: 1[,\s]/.test(r.texto) && !/\(1,/.test(r.texto), r.texto);
+    }
+    r = chat('@2027-01-01T16:00:00-06:00', 'campaña en Tultepec');
+    check('1 ene 2027 16:00, Tultepec: no dice que hoy hay campaña', !/Hoy hay/.test(r.texto) && /8 de enero/.test(r.texto), r.texto);
     r = chat('@2027-03-26T18:00:00-06:00', 'campaña en Tultepec');
     check('26 mar 2027 18:00, Tultepec: hoy', /hoy/i.test(r.texto), r.texto);
     r = chat('¿Debo dejar mi medicamento?');
@@ -116,7 +122,7 @@ function pruebasMotor() {
 
     section('Campaña 2027');
     const ev = BIOS_CAMPANA.eventos({});
-    check('24 fechas puntuales y 13 viernes', ev.filter(e => e.sede !== 'Tultepec').length === 24 && ev.filter(e => e.sede === 'Tultepec').length === 13);
+    check('24 fechas puntuales y 12 viernes, sin el 1 de enero', ev.filter(e => e.sede !== 'Tultepec').length === 24 && ev.filter(e => e.sede === 'Tultepec').length === 12 && !ev.some(e => e.fecha === '2027-01-01'));
     check('Tultepec: siempre viernes, 15:30 a 19:00, hasta el 26 de marzo', ev.filter(e => e.sede === 'Tultepec').every(e => BIOS_CAMPANA.diaSemana(e.fecha) === 5 && e.fecha <= '2027-03-26') && JSON.stringify(BIOS_CAMPANA.datos.sedes.Tultepec.semanal).includes('15:30'));
     check('Tepojaco: por confirmar', BIOS_CAMPANA.estado({ sede: 'Tepojaco' }).sinFechas && /por confirmar/i.test(BIOS_CAMPANA.SIN_FECHAS));
 
@@ -300,7 +306,7 @@ async function pruebasFlujo(browser, base, name, viewport) {
     await go('mujer/');
     await page.locator('#calendario').scrollIntoViewIfNeeded();
     const cells = () => page.locator('.campaign-date-cell').count();
-    check('Campaña: 37 fechas y precio $650', await cells() === 37 && (await page.locator('#campaign-price').innerText()) === '$650 MXN');
+    check('Campaña: 36 fechas y precio $650', await cells() === 36 && (await page.locator('#campaign-price').innerText()) === '$650 MXN');
     await page.evaluate(() => document.querySelector('#calendario').scrollIntoView());
     await page.waitForTimeout(500);
     await shot(`campana-${name}`);

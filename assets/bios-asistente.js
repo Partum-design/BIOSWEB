@@ -243,12 +243,15 @@
         const notas = [];
         if (semanal) notas.push(`Horario: ${semanal.inicio} a ${semanal.fin}. Confirma con la sucursal antes de acudir.`);
         else notas.push('Confirma el horario con la sucursal.');
+        const claveMes = mes ? datos.meses.find(m => Number(m.slice(5)) === mes) : '';
+        const excepcion = C().sinCampana({ sede, mes: claveMes, momento: ctx.momento });
+        if (excepcion) notas.unshift(excepcion);
         const escaleras = B().servicio('campana').sedes.find(d => d.sede === sede).notas;
         notas.push(...escaleras.map(n => `${n}.`));
         const vigente = estado.hoy.length ? `Hoy hay campaña${semanal ? ` hasta las ${semanal.fin}` : ''}.` : `Próxima fecha: ${C().larga(estado.proxima.fecha)}.`;
 
         if (mes) {
-            const clave = datos.meses.find(m => Number(m.slice(5)) === mes);
+            const clave = claveMes;
             if (!clave) return respuesta(`Todavía no hay fechas publicadas para ${C().MESES[mes - 1]}. El calendario vigente es de ${datos.periodo}.`, otros);
             const eventos = C().eventos({ sede, mes: clave });
             const quedan = eventos.filter(e => C().situacion(e, estado.ahora) !== 'pasada');

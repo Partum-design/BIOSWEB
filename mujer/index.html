@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
     <script src="../assets/estudios-data.js?v=0ac4beee66" defer></script>
     <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
-    <script src="../assets/bios-campana.js?v=0971c64584" defer></script>
+    <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
     <script src="../assets/site.js?v=9eeebd68b8" defer></script>
     <link rel="stylesheet" href="../assets/polish.css?v=366efee0b1">
 </head>
@@ -149,7 +149,7 @@
                 const events = CAMPAIGN().eventos({ sede, mes: month });
                 const weekly = datos.sedes[sede].semanal;
                 const body = status.sinFechas ? `<p class="campaign-unit-note">${SIN_FECHAS}</p>`
-                    : `${weekly ? `<p class="campaign-unit-note"><strong>${weekly.texto}, ${weekly.inicio} a ${weekly.fin}.</strong> Confirma con la sucursal.</p>` : ''}
+                    : `${weekly ? `<p class="campaign-unit-note"><strong>${weekly.texto}, ${weekly.inicio} a ${weekly.fin}.</strong> ${CAMPAIGN().sinCampana({ sede, mes: month })} Confirma con la sucursal.</p>` : ''}
                        <ul class="campaign-unit-dates">${events.map(event => dateCell(event, status)).join('')}</ul>
                        ${status.agotada ? '<p class="campaign-unit-note">Ya no quedan fechas. Pregunta por las nuevas.</p>' : ''}`;
                 return `<section class="campaign-unit-card" data-sede="${sede}" aria-label="${nameOf(sede)}">
