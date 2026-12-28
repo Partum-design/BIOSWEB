@@ -16,12 +16,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
-    <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="../assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
     <script src="../assets/bios-horarios.js?v=6f7112fdbb" defer></script>
     <script src="../assets/estudios-data.js?v=0ac4beee66" defer></script>
     <script src="../assets/bios-search.js?v=c6659e0de8" defer></script>
-    <script src="../assets/bios-asistente.js?v=c193187b9d" defer></script>
+    <script src="../assets/bios-asistente.js?v=44582ea401" defer></script>
     <style>
         :root {
             --page-bg: #0A1C2E;
@@ -801,7 +801,7 @@
         function button(option) {
             const isContact = option.id === 'contacto';
             const el = document.createElement(option.href ? 'a' : 'button');
-            const icon = isContact || option.href ? 'fa-brands fa-whatsapp' : 'fa-solid fa-reply';
+            const icon = option.llegar ? 'fa-solid fa-location-dot' : isContact || option.href ? 'fa-brands fa-whatsapp' : 'fa-solid fa-reply';
             el.innerHTML = `<i class="${icon}" aria-hidden="true"></i> <span>${escapeHtml(option.titulo)}</span>`;
             el.dataset.id = option.id;
             if (option.href) {
@@ -884,6 +884,9 @@
                 const saved = window.BIOS.sucursales.find(b => b.name === localStorage.getItem('bios_selected_clinic'));
                 if (saved) ctx.sede = saved.key;
             } catch (e) { /* sin almacenamiento */ }
+            // Con ?sede=haciendas la conversación empieza dentro de esa sucursal, como en su página.
+            const visita = window.BIOS.porSlug(new URLSearchParams(window.location.search).get('sede'));
+            if (visita) ctx.sede = ctx.visita = visita.key;
             lastSide = null;
             queue = Promise.resolve();
             chat.innerHTML = `
@@ -893,8 +896,7 @@
             // Con ?estudio=CLAVE en el enlace, empieza por ese estudio.
             const preset = session === 1 ? new URLSearchParams(window.location.search).get('estudio') : null;
             if (preset && window.BIOS.porClave(preset)) return bot(window.BiosAsistente.pulsar(`estudio:${preset}`, ctx));
-            const menu = window.BiosAsistente.pulsar('menu', ctx);
-            bot({ ...menu, texto: `¡Hola! 👋 Soy el asistente de *Laboratorios BIOS*.\n${menu.texto}` });
+            bot(window.BiosAsistente.pulsar('saludo', ctx));
         }
 
         document.getElementById('composer').addEventListener('submit', event => {

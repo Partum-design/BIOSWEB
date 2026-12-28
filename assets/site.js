@@ -1,6 +1,8 @@
 (() => {
     // Contacto, precios y fechas vienen de bios-core.js y bios-campana.js, que se cargan antes.
-    const { contacto } = window.BIOS;
+    // En una página de sucursal (window.BIOS_SEDE) el borrador de WhatsApp nombra esa sucursal.
+    let sedeContacto = window.BIOS_SEDE || null;
+    const contacto = window.BIOS.contactoDe(sedeContacto);
     const CAMPANA = window.BIOS_CAMPANA;
 
     const routes = [
@@ -24,7 +26,7 @@
     // ── Sucursal elegida y ubicación del usuario ────────────────────────
     // La sucursal elegida filtra los estudios que se muestran en todo el sitio
     // (cada estudio trae en BIOS_ESTUDIOS las sucursales donde se realiza).
-    const STORE = { branch: 'bios_selected_clinic', location: 'bios_user_location', asked: 'bios_geo_asked' };
+    const STORE = { branch: 'bios_selected_clinic', location: 'bios_user_location' };
 
     function storeGet(key) {
         try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -87,9 +89,9 @@
     }
 
     // Pide la ubicación al navegador y elige la sucursal más cercana.
-    function locateUser({ auto = false } = {}) {
+    function locateUser() {
         if (!('geolocation' in navigator)) {
-            if (!auto) showToast({ icon: 'fa-location-crosshairs', title: 'Tu navegador no comparte ubicación', text: 'Elige tu sucursal manualmente.', actions: [{ label: 'Elegir sucursal', run: openClinicDropdown }] });
+            showToast({ icon: 'fa-location-crosshairs', title: 'Tu navegador no comparte ubicación', text: 'Elige tu sucursal manualmente.', actions: [{ label: 'Elegir sucursal', run: openClinicDropdown }] });
             return Promise.resolve(null);
         }
         showToast({ icon: 'fa-location-crosshairs', title: 'Buscando tu sucursal más cercana…', text: 'Permite el acceso a tu ubicación para mostrarte los estudios disponibles cerca de ti.', loading: true, persist: true });
@@ -98,16 +100,9 @@
                 const location = { lat: position.coords.latitude, lng: position.coords.longitude, t: Date.now() };
                 storeSet(STORE.location, JSON.stringify(location));
                 const nearest = branchesByDistance()[0];
-                const current = selectedBranch();
                 document.dispatchEvent(new CustomEvent('bios:location', { detail: { location, nearest } }));
-                if (auto && current && current.name !== nearest.name) {
-                    // Ya había elegido una sucursal: se respeta, solo sugerimos la más cercana.
-                    renderClinicDropdown();
-                    showToast({ icon: 'fa-location-dot', title: `Tu sucursal más cercana es ${nearest.name}`, text: `A ${formatKm(branchDistance(nearest))} de ti. Sigues viendo ${current.name}.`, actions: [{ label: `Cambiar a ${nearest.name}`, run: () => setBranch(nearest.name) }] });
-                } else {
-                    setBranch(nearest.name);
-                    showToast({ icon: 'fa-location-dot', title: `Sucursal más cercana: ${nearest.name}`, text: `A ${formatKm(branchDistance(nearest))} de ti. Te mostramos los estudios disponibles ahí.`, actions: [{ label: 'Cambiar', run: openClinicDropdown }] });
-                }
+                setBranch(nearest.name);
+                showToast({ icon: 'fa-location-dot', title: `Sucursal más cercana: ${nearest.name}`, text: `A ${formatKm(branchDistance(nearest))} de ti. Te mostramos los estudios disponibles ahí.`, actions: [{ label: 'Cambiar', run: openClinicDropdown }] });
                 resolve(nearest);
             }, () => {
                 showToast({ icon: 'fa-location-dot', title: 'No pudimos obtener tu ubicación', text: 'Elige tu sucursal para ver los estudios disponibles en ella.', actions: [{ label: 'Elegir sucursal', run: openClinicDropdown }] });
@@ -116,50 +111,17 @@
         });
     }
 
-    // Al entrar: pide la ubicación mientras el permiso siga sin responderse
-    // (una vez por visita, para no insistir en cada página). Si ya se concedió,
-    // la actualiza en silencio; si se negó, no vuelve a preguntar y queda el
-    // selector manual de sucursal.
-    function scheduleAutoLocate() {
-        if (!('geolocation' in navigator) || !window.isSecureContext) return;
-        const askedThisVisit = () => {
-            try { return sessionStorage.getItem(STORE.asked) === '1'; } catch (e) { return false; }
-        };
-        const ask = () => {
-            if (askedThisVisit()) return;
-            try { sessionStorage.setItem(STORE.asked, '1'); } catch (e) { /* sin sessionStorage: se pregunta igual */ }
-            locateUser({ auto: true });
-        };
-        const refreshSilently = () => {
+    // Al entrar no se pide la ubicación: solo se actualiza en silencio si la persona ya la compartió.
+    // Para compartirla están los botones «Usar mi ubicación» del selector y de Sucursales.
+    function refreshLocation() {
+        if (!('geolocation' in navigator) || !window.isSecureContext || !navigator.permissions?.query) return;
+        navigator.permissions.query({ name: 'geolocation' }).then(status => {
+            if (status.state !== 'granted') return;
             navigator.geolocation.getCurrentPosition(position => {
                 storeSet(STORE.location, JSON.stringify({ lat: position.coords.latitude, lng: position.coords.longitude, t: Date.now() }));
-                if (selectedBranch()) { renderClinicDropdown(); return; }
-                const nearest = setBranch(branchesByDistance()[0].name);
-                showToast({ icon: 'fa-location-dot', title: `Sucursal más cercana: ${nearest.name}`, text: `A ${formatKm(branchDistance(nearest))} de ti. Te mostramos los estudios disponibles ahí.`, actions: [{ label: 'Cambiar', run: openClinicDropdown }] });
+                renderClinicDropdown();
             }, () => {}, { timeout: 12000, maximumAge: 30 * 60 * 1000 });
-        };
-        const run = () => {
-            if (!navigator.permissions || !navigator.permissions.query) {
-                // Safari antiguo: sin forma de saber el estado, se pregunta si aún no hay ubicación.
-                if (!userLocation()) ask();
-                else refreshSilently();
-                return;
-            }
-            navigator.permissions.query({ name: 'geolocation' }).then(status => {
-                if (status.state === 'granted') refreshSilently();
-                else if (status.state === 'prompt') ask();
-            }).catch(() => { if (!userLocation()) ask(); });
-        };
-        // Espera a que termine la intro del logo para no encimar el aviso.
-        const intro = document.querySelector('.bios-preloader');
-        if (!intro) { setTimeout(run, 500); return; }
-        const observer = new MutationObserver(() => {
-            if (!document.body.contains(intro)) {
-                observer.disconnect();
-                setTimeout(run, 300);
-            }
-        });
-        observer.observe(document.body, { childList: true });
+        }).catch(() => {});
     }
 
     // ── Aviso flotante (toast) ──────────────────────────────────────────
@@ -207,6 +169,8 @@
         distance: branchDistance,
         formatKm,
         byDistance: branchesByDistance,
+        catalogo: ensureSearchDeps,
+        asistente: ensureAssistant,
         // ¿El estudio se realiza en la sucursal elegida? (sin sucursal elegida, todos aplican)
         offers: item => {
             const branch = selectedBranch();
@@ -219,7 +183,7 @@
         if (window.BIOS_BASE) return window.BIOS_BASE;
         const cleanPath = window.location.pathname.replace(/\/+$/, '');
         const current = cleanPath.split('/').pop();
-        return ['servicios', 'sucursales', 'unete', 'conocenos', 'empresas', 'medicos', 'mujer', 'facturacion', 'aviso-privacidad', 'terminos-uso', 'estudios'].includes(current) ? '../' : './';
+        return ['servicios', 'sucursales', 'unete', 'conocenos', 'empresas', 'medicos', 'mujer', 'facturacion', 'promociones', 'aviso-privacidad', 'terminos-uso', 'estudios'].includes(current) ? '../' : './';
     }
 
     function href(path) {
@@ -306,14 +270,14 @@
 
                 <div class="bios-global-search">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input id="global-service-search" type="search" autocomplete="off" placeholder="Busca estudios, perfiles o paquetes...">
+                    <input id="global-service-search" type="search" autocomplete="off" placeholder="¿Qué estudio te pidieron?" aria-label="¿Qué estudio te pidieron? Busca por nombre o clave">
                     <a id="global-search-link" href="${href('servicios/')}" aria-label="Ir al catálogo"><i class="fa-solid fa-arrow-right"></i></a>
                     <div id="global-service-results" class="bios-floating-panel search-panel"></div>
                 </div>
 
                 <div class="bios-header-actions">
                     <button type="button" id="bios-search-toggle" class="bios-search-toggle" aria-label="Buscar estudios" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
-                    <a href="${contacto.url}" target="_blank" rel="noopener" class="bios-appointment-button" aria-label="${contacto.etiqueta}">
+                    <a data-contacto href="${contacto.url}" target="_blank" rel="noopener" class="bios-appointment-button" aria-label="${contacto.etiqueta}">
                         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${contacto.etiqueta}</span>
                     </a>
                     <button type="button" id="bios-menu-button" class="bios-menu-button" aria-label="Abrir menú">
@@ -343,7 +307,7 @@
                     <button type="button" class="bios-mobile-close" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="bios-mobile-links">${mobileNavMarkup()}</div>
-                <a href="${contacto.url}" target="_blank" rel="noopener" class="bios-mobile-whatsapp">
+                <a data-contacto href="${contacto.url}" target="_blank" rel="noopener" class="bios-mobile-whatsapp">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${contacto.etiqueta}</span>
                 </a>
             </aside>
@@ -416,22 +380,35 @@
         return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // Carga bajo demanda el catálogo y el buscador difuso si la página no los trae.
-    let searchDepsPromise = null;
-    function ensureSearchDeps() {
-        if (window.BIOS_ESTUDIOS && window.BiosSearch) return Promise.resolve();
-        if (searchDepsPromise) return searchDepsPromise;
-        const load = src => new Promise(resolve => {
+    // Carga un script; si falla también resuelve, y quien lo pidió comprueba que exista.
+    function loadScript(src) {
+        return new Promise(resolve => {
             const script = document.createElement('script');
             script.src = src;
             script.onload = resolve;
             script.onerror = resolve;
             document.head.appendChild(script);
         });
+    }
+
+    // Motor de Gotilab con el catálogo y los horarios que consulta.
+    function ensureAssistant() {
+        return ensureSearchDeps({ horarios: true })
+            .then(() => window.BiosAsistente || !window.BIOS_HORARIOS ? null : loadScript(href('assets/bios-asistente.js?v=44582ea401')))
+            .then(() => !!(window.BiosAsistente && window.BIOS_ESTUDIOS && window.BiosSearch && window.BIOS_HORARIOS));
+    }
+
+    // Carga bajo demanda el catálogo y el buscador difuso si la página no los trae.
+    let searchDepsPromise = null;
+    function ensureSearchDeps({ horarios = false } = {}) {
+        const listo = () => window.BIOS_ESTUDIOS && window.BiosSearch && (!horarios || window.BIOS_HORARIOS);
+        if (listo()) return Promise.resolve();
+        if (searchDepsPromise) return searchDepsPromise;
         searchDepsPromise = Promise.all([
-            window.BIOS_ESTUDIOS ? null : load(href('assets/estudios-data.js?v=0ac4beee66')),
-            window.BiosSearch ? null : load(href('assets/bios-search.js?v=c6659e0de8')),
-        ]);
+            window.BIOS_ESTUDIOS ? null : loadScript(href('assets/estudios-data.js?v=0ac4beee66')),
+            window.BiosSearch ? null : loadScript(href('assets/bios-search.js?v=c6659e0de8')),
+            !horarios || window.BIOS_HORARIOS ? null : loadScript(href('assets/bios-horarios.js?v=6f7112fdbb')),
+        ]).then(() => { if (!listo()) searchDepsPromise = null; }); // si algo falló, el siguiente intento vuelve a cargar
         return searchDepsPromise;
     }
 
@@ -503,9 +480,9 @@
                     <b>${service.price}</b>
                 </a>
             `).join('') : `
-                <a class="search-result empty" href="${contacto.url}" target="_blank" rel="noopener">
+                <a data-contacto class="search-result empty" href="${contacto.url}" target="_blank" rel="noopener">
                     <span class="search-result-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                    <span><strong>${view.elsewhere ? `No está disponible${where}` : 'No encontramos ese estudio'}</strong><small>${contacto.etiqueta}</small></span>
+                    <span><strong>${view.elsewhere ? `No está disponible${where}` : 'No encontramos ese nombre. ¿Te ayudamos a identificarlo?'}</strong><small>${contacto.etiqueta}</small></span>
                 </a>
             `}
             ${elsewhere}
@@ -645,7 +622,7 @@
                     <p>Un mundo de servicios a tu alcance. Proveedores líderes en análisis clínicos y diagnóstico de alta calidad tecnológica.</p>
                     <div class="footer-socials-main">
                         <a href="https://www.facebook.com/profile.php?id=100083030297472" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="${contacto.url}" target="_blank" rel="noopener" aria-label="${contacto.etiqueta}"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a data-contacto href="${contacto.url}" target="_blank" rel="noopener" aria-label="${contacto.etiqueta}"><i class="fa-brands fa-whatsapp"></i></a>
                         <a href="mailto:bios@bioslaboratorios.com" aria-label="Correo electrónico"><i class="fa-solid fa-envelope"></i></a>
                     </div>
                     <a class="footer-contact-main" href="mailto:bios@bioslaboratorios.com"><i class="fa-solid fa-envelope"></i> bios@bioslaboratorios.com</a>
@@ -655,7 +632,7 @@
                     <a href="${href('servicios/')}">Catálogo de estudios</a>
                     <a href="${href('estudios/')}">Directorio de estudios</a>
                     <a href="${href('sucursales/')}">Sucursales y horarios</a>
-                    <a href="${contacto.url}" target="_blank" rel="noopener">${contacto.etiqueta}</a>
+                    <a data-contacto href="${contacto.url}" target="_blank" rel="noopener">${contacto.etiqueta}</a>
                 </div>
                 <div>
                     <h4>Empresas B2B</h4>
@@ -669,6 +646,7 @@
                     <a href="${href('conocenos/')}">Quiénes Somos</a>
                     <a href="${href('sucursales/')}">Sucursales 360</a>
                     <a href="${href('mujer/')}">Campaña de la mujer</a>
+                    <a href="${href('promociones/')}">Promociones por sucursal</a>
                     <a href="${href('unete/')}">Bolsa de Trabajo</a>
                 </div>
             </div>
@@ -687,11 +665,13 @@
 
     function renderWomenRibbon() {
         document.querySelectorAll('.bios-women-ribbon').forEach(item => item.remove());
+        // La ficha y /promociones ya enseñan las fechas de su sucursal: no se repite el aviso.
+        if (document.querySelector('.sede-page')) return;
         const ribbon = document.createElement('a');
         ribbon.className = 'bios-women-ribbon';
         ribbon.href = href('mujer/');
 
-        const { hoy, proximas } = CAMPANA.estado();
+        const { hoy, proximas } = CAMPANA.estado({ momento: window.BIOS.ahora() });
         const en = eventos => window.BIOS.lista(eventos.map(evento => window.BIOS.SEDES[evento.sede]));
         ribbon.classList.toggle('is-live', hoy.length + proximas.length > 0);
         const [titulo, detalle] = hoy.length
@@ -711,6 +691,7 @@
         document.querySelectorAll('.bios-whatsapp-float').forEach(item => item.remove());
         const button = document.createElement('a');
         button.className = 'bios-whatsapp-float';
+        button.dataset.contacto = '';
         button.href = contacto.url;
         button.target = '_blank';
         button.rel = 'noopener';
@@ -718,6 +699,8 @@
         button.title = contacto.etiqueta;
         button.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
         document.body.appendChild(button);
+        // Gotilab usa este mismo botón. Si no carga, el botón sigue siendo el enlace directo a WhatsApp.
+        if (window.BIOS.gotilab) loadScript(href('assets/bios-gotilab.js?v=e64d010e5a')).then(() => window.BiosGotilab?.montar(button));
     }
 
     function renderFloatingActions() {
@@ -906,11 +889,33 @@
             const hideOffset = isMobile ? 88 : 112;
             const reachedFooter = window.scrollY > 40 && rect.top <= window.innerHeight - hideOffset && rect.bottom > hideOffset;
             document.body.classList.toggle('footer-in-view', reachedFooter);
+            // En pantallas chicas el botón flotante se quita mientras taparía un bloque que ya ofrece WhatsApp.
+            const estorba = window.innerWidth < 1100 && [...document.querySelectorAll('.sede-buscador, .sede-contacto, .promos-salidas')].some(block => {
+                const box = block.getBoundingClientRect();
+                return box.top < window.innerHeight - 12 && box.bottom > window.innerHeight - 90;
+            });
+            document.body.classList.toggle('flotante-estorba', estorba);
         };
 
         window.addEventListener('scroll', checkFooter, { passive: true });
         window.addEventListener('resize', checkFooter);
+        if ('ResizeObserver' in window) new ResizeObserver(checkFooter).observe(document.body);
         checkFooter();
+    }
+
+    // Contacto y rutas: el borrador sigue a la sucursal en pantalla y cada clic cuenta una sola vez.
+    function bindContact() {
+        document.addEventListener('bios:sede', event => {
+            sedeContacto = event.detail.sede;
+            const { url } = window.BIOS.contactoDe(sedeContacto);
+            document.querySelectorAll('[data-contacto]').forEach(link => { link.href = url; });
+        });
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href]');
+            if (!link) return;
+            if (link.dataset.llegar) window.BIOS.medir('como_llegar', link.dataset.llegar);
+            else if (link.href.startsWith('https://wa.me/')) window.BIOS.medir('salida_whatsapp', sedeContacto);
+        });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -919,7 +924,8 @@
         renderFooter();
         renderFloatingActions();
         renderLogoIntro();
-        scheduleAutoLocate();
+        refreshLocation();
+        bindContact();
         setupRevealAnimations();
         setupRibbonCompact();
         setupFloatingVisibility();

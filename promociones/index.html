@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promociones por sucursal | Laboratorios BIOS</title>
+    <meta name="description" content="Elige tu sucursal de Laboratorios BIOS y consulta sus promociones y campañas vigentes, con fechas y cómo llegar.">
+    <link rel="canonical" href="https://biosweb.vercel.app/promociones/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Laboratorios BIOS">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Promociones por sucursal | Laboratorios BIOS">
+    <meta property="og:description" content="Elige tu sucursal de Laboratorios BIOS y consulta sus promociones y campañas vigentes, con fechas y cómo llegar.">
+    <meta property="og:url" content="https://biosweb.vercel.app/promociones/">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
+    <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
+    <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
+    <script>window.BIOS_BASE = '../';</script>
+    <script src="../assets/bios-core.js?v=956f592ceb" defer></script>
+    <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
+    <script src="../assets/site.js?v=9fbee7042e" defer></script>
+    <link rel="stylesheet" href="../assets/polish.css?v=210a5bf8c4">
+    <link rel="stylesheet" href="../assets/estudios.css?v=a833abb3d8">
+    <link rel="stylesheet" href="../assets/sedes.css?v=323e6603bc">
+    <script src="../assets/bios-local.js?v=143a756d97" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header"></header>
+
+        <!-- Enlace estable para carteles y QR: /promociones?sucursal=haciendas. El contenido cambia solo, por vigencia. -->
+        <main class="page-enter sede-page">
+            <section class="promos-encabezado">
+                <p class="sede-antes-titulo">Promociones y campañas</p>
+                <h1 id="promos-titulo">¿Qué sucursal quieres ver?</h1>
+                <p id="promos-texto">Elige tu sucursal y te mostramos lo que está vigente ahí.</p>
+            </section>
+            <nav class="promos-sedes" id="promos-sedes" aria-label="Sucursales">
+                <a href="?sucursal=cantu">Cantú</a>
+                <a href="?sucursal=la-joya">La Joya</a>
+                <a href="?sucursal=haciendas">Haciendas</a>
+                <a href="?sucursal=tepalcapa">Tepalcapa</a>
+                <a href="?sucursal=tepojaco">Tepojaco</a>
+                <a href="?sucursal=tultepec">Tultepec</a>
+            </nav>
+            <section class="sede-seccion" id="promos-sede" hidden></section>
+            <noscript><p>Consulta las fechas en <a href="../mujer/">Campaña de la mujer</a> o la ubicación en <a href="../sucursales/">Sucursales</a>.</p></noscript>
+        </main>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const B = window.BIOS;
+                const $ = id => document.getElementById(id);
+                const FICHAS = ['haciendas', 'tultepec'];
+                const pedida = B.parametro('sucursal');
+                const sede = B.porSlug(pedida);
+
+                if (B.parametro('origen') === 'qr') B.medir('entrada_qr', sede && sede.key);
+                if (!sede) {
+                    if (pedida) $('promos-texto').textContent = 'No encontramos esa sucursal. Elige una de estas y te mostramos lo que está vigente ahí.';
+                    return;
+                }
+                document.dispatchEvent(new CustomEvent('bios:sede', { detail: { sede: sede.key } }));
+                document.title = `Promociones en ${sede.corto} | Laboratorios BIOS`;
+                document.querySelector(`#promos-sedes a[href="?sucursal=${sede.slug}"]`).setAttribute('aria-current', 'page');
+
+                const promos = window.BIOS_LOCAL.promociones(sede.key);
+                const vigente = promos.some(p => p.esteMes);
+                $('promos-titulo').textContent = vigente ? `Este mes en ${sede.corto}` : promos.length ? `Próximamente en ${sede.corto}` : `BIOS ${sede.corto}`;
+                $('promos-texto').textContent = promos.length ? 'Revisa las fechas y confirma con nosotros antes de venir.'
+                    : `Hoy no hay promociones con fecha publicada en ${sede.corto}. Puedes revisar los estudios y precios de siempre, o preguntarnos.`;
+                const estudios = FICHAS.includes(sede.slug) ? `../sucursales/${sede.slug}/?origen=promociones#estudio` : '../servicios/';
+                const zona = $('promos-sede');
+                zona.hidden = false;
+                zona.innerHTML = `${promos.map(p => window.BIOS_LOCAL.tarjeta(p, '../')).join('')}
+                    <address class="sede-direccion">${B.escapar(sede.address)}, ${B.escapar(sede.municipio)}. Tel. ${sede.phone}</address>
+                    <div class="promos-salidas">
+                        <a class="primary-button bios-contacto" data-contacto target="_blank" rel="noopener" href="${B.escapar(B.contactoDe(sede.key).url)}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${B.contacto.etiqueta}</span></a>
+                        <a class="sede-enlace" data-llegar="${sede.key}" target="_blank" rel="noopener" href="${sede.maps}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Cómo llegar a ${sede.corto}</a>
+                        <a class="sede-enlace" href="${estudios}">${FICHAS.includes(sede.slug) ? `Ver estudios en ${sede.corto}` : 'Ver estudios y precios'}</a>
+                    </div>`;
+            });
+        </script>
+    </div>
+    <script>document.addEventListener('DOMContentLoaded', () => window.lucide && lucide.createIcons());</script>
+</body>
+</html>

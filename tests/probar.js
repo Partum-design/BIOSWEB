@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Pruebas del catálogo web, la campaña y el asistente. No envía mensajes: toda salida a wa.me se intercepta.
-   Uso: node tests/probar.js [--capturas carpeta] [--base https://sitio]
+   Uso: node tests/probar.js [--capturas carpeta] [--base https://sitio] [--solo motor|paginas|flujo]
+   La campaña local, las fichas de sucursal y Gotilab se prueban en tests/probar_local.js.
    Con insumos-privados/ presente también concilia las 681 claves, los 114 cruces y busca filtraciones,
    y deja reportes-privados/web.json y chat.json para verificar_bios.py. */
 const fs = require('fs');
@@ -12,6 +13,8 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const SHOTS = arg('--capturas');
+const SOLO = arg('--solo');
+const toca = parte => !SOLO || SOLO === parte;
 const LABEL = 'Quiero hablar con alguien en WhatsApp';
 const DRAFT = 'Hola, vengo de la página de Laboratorios BIOS. Quiero hablar con alguien, por favor';
 const PHONE = '525537285981';
@@ -206,12 +209,17 @@ function pruebasKit() {
 }
 
 // ---------------------------------------------------------------- navegador
+const PUBLICO = 'https://biosweb.vercel.app/';
 async function abrir(browser, viewport, base) {
     const context = await browser.newContext({ viewport, ignoreHTTPSErrors: true, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: viewport.width < 600, hasTouch: viewport.width < 600 });
     await context.addInitScript(() => {
         sessionStorage.setItem('bios_intro_seen', '1');
-        sessionStorage.setItem('bios_geo_asked', '1');
-        if (location.search.includes('promo=1')) sessionStorage.removeItem('bios_promo_viewed'); else sessionStorage.setItem('bios_promo_viewed', 'true');
+    });
+    // El dominio público servido desde esta copia: así se revisa lo que ve un paciente, sin Gotilab ni borradores.
+    if (base === PUBLICO) await context.route(`${PUBLICO}**`, route => {
+        let file = path.join(ROOT, decodeURIComponent(new URL(route.request().url()).pathname));
+        if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+        return fs.existsSync(file) ? route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) }) : route.fulfill({ status: 404, body: '' });
     });
     const wa = [];
     await context.route(/wa\.me|whatsapp\.com/, route => { wa.push(route.request().url()); return route.fulfill({ contentType: 'text/html', body: 'WhatsApp simulado' }); });
@@ -224,7 +232,7 @@ async function abrir(browser, viewport, base) {
     return { context, page, wa, errors, go, shot };
 }
 
-const PAGES = ['', 'servicios/', 'mujer/', 'sucursales/', 'conocenos/', 'empresas/', 'medicos/', 'facturacion/', 'unete/', 'aviso-privacidad/', 'terminos-uso/', 'estudios/',
+const PAGES = ['', 'servicios/', 'mujer/', 'sucursales/', 'conocenos/', 'empresas/', 'medicos/', 'facturacion/', 'unete/', 'aviso-privacidad/', 'terminos-uso/', 'promociones/', 'estudios/',
     'estudios/examen-general-de-orina/', 'estudios/campana-ginecologica-de-la-mujer/', 'prueba-asistente-7k3q9x/'];
 
 async function pruebasPaginas(browser, base, name, viewport) {
@@ -241,7 +249,7 @@ async function pruebasPaginas(browser, base, name, viewport) {
         check(`/${p}: sin desbordamiento`, info.overflow <= 0, info.overflow);
         // Vacantes, facturas, privacidad y términos son otros trámites: conservan su propio mensaje.
         const contact = info.links.filter(l => !/vacante|CV|curr[ií]c|reclut|trabaj|factura|datos personales|términos/i.test(decodeURIComponent(l.href)));
-        const wrong = contact.filter(l => !waOk(l.href) || (l.text && l.text !== LABEL && !l.text.startsWith(LABEL)) || (!l.text && l.aria !== LABEL) || l.clip).map(l => ({ ...l, href: decodeURIComponent(l.href) }));
+        const wrong = contact.filter(l => !/gotilab-boton/.test(l.cls)).filter(l => !waOk(l.href) || (l.text && l.text !== LABEL && !l.text.startsWith(LABEL)) || (!l.text && l.aria !== LABEL) || l.clip).map(l => ({ ...l, href: decodeURIComponent(l.href) }));
         check(`/${p}: ${contact.length} enlaces de contacto con texto, destino y borrador exactos`, !wrong.length, JSON.stringify(wrong));
     }
 
@@ -323,11 +331,12 @@ async function pruebasFlujo(browser, base, name, viewport) {
     const rows = await page.locator('#branch-services .sede-fila').count();
     check('Sucursales: 19 servicios; USG especializado no disponible en Haciendas', rows === 19 && /No disponible/.test(await page.locator('#branch-services .sede-fila', { hasText: 'Ultrasonido especializado' }).innerText()));
 
-    await go('?promo=1');
-    await page.waitForTimeout(3500);
+    await go('');
+    await page.waitForTimeout(2500);
     const modal = page.locator('#promo-modal');
     await shot(`inicio-${name}`);
-    check('Ventana de inicio: campaña 2027 con leyenda', await modal.isVisible() && /2027/.test(await modal.innerText()) && /Agenda en recepción con \$100/.test(await modal.innerText()));
+    check('Inicio: ninguna ventana se abre sola', !(await modal.evaluate(m => m.classList.contains('active'))));
+    check('Inicio: la ventana de la campaña conserva sus datos por si BIOS la reactiva', /2027/.test(await modal.textContent()) && /Agenda en recepción con \$100/.test(await modal.textContent()));
 
     // Simulador, escribiendo como una persona
     await go('prueba-asistente-7k3q9x/');
@@ -419,15 +428,16 @@ async function exportar(browser, base) {
     let base = arg('--base');
     if (!base) { await new Promise(r => server.listen(0, r)); base = `http://localhost:${server.address().port}/`; }
     if (!base.endsWith('/')) base += '/';
-    pruebasMotor();
-    if (kit) pruebasKit(); else console.log('\n(Sin insumos-privados/: se omite la conciliación con la fuente.)');
+    if (toca('motor')) pruebasMotor();
+    if (kit) { if (toca('motor')) pruebasKit(); } else console.log('\n(Sin insumos-privados/: se omite la conciliación con la fuente.)');
     const browser = await chromium.launch();
     await Promise.all([
         ...[['escritorio', { width: 1366, height: 900 }], ['movil', { width: 360, height: 760 }]].flatMap(v => [
-            suite(() => pruebasPaginas(browser, base, ...v)), suite(() => pruebasFlujo(browser, base, ...v)),
+            ...(toca('paginas') ? [suite(() => pruebasPaginas(browser, arg('--base') ? base : PUBLICO, ...v))] : []),
+            ...(toca('flujo') ? [suite(() => pruebasFlujo(browser, base, ...v))] : []),
         ]),
-        suite(() => pruebasFoco(browser, base)),
-        ...(kit ? [suite(() => exportar(browser, base))] : []),
+        ...(toca('motor') ? [suite(() => pruebasFoco(browser, base))] : []),
+        ...(kit && toca('motor') ? [suite(() => exportar(browser, base))] : []),
     ]);
     await browser.close();
     server.close();

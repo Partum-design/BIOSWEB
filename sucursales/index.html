@@ -17,10 +17,11 @@
     <link rel="stylesheet" href="../assets/compact.css?v=98ec5f554c">
     <link rel="stylesheet" href="../assets/multipage.css?v=70220d41e3">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="../assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="../assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="../assets/bios-campana.js?v=ea422feabd" defer></script>
     <script src="../assets/bios-horarios.js?v=6f7112fdbb" defer></script>
-    <script src="../assets/site.js?v=9eeebd68b8" defer></script>
+    <script src="../assets/bios-local.js?v=143a756d97" defer></script>
+    <script src="../assets/site.js?v=9fbee7042e" defer></script>
     <style>
         :root {
             --branch-ink: #071a2c;
@@ -304,6 +305,10 @@
         .branch-card { position: relative; padding: 1.25rem 0 1.3rem; border-bottom: 1px solid var(--branch-line); }
         .branch-card:last-child { border-bottom: 0; }
         .branch-card.is-active { padding-left: .85rem; }
+        .branch-ficha { display: inline-flex; align-items: center; min-height: 44px; color: #1d4ed8; font-weight: 800; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+        .branch-ficha.is-campana { width: 100%; justify-content: center; margin: .9rem 0 .6rem; border-radius: 10px; background: var(--branch-ink); color: #fff; text-decoration: none; }
+        .branch-ficha.is-campana:hover { background: #1d4ed8; }
+        .branch-foto { width: 100%; height: 9rem; object-fit: cover; border-radius: 12px; margin-bottom: .8rem; }
         .branch-card.is-active::before { content: ""; position: absolute; top: 1.25rem; bottom: 1.3rem; left: 0; width: 3px; border-radius: 3px; background: var(--branch-blue); }
         .branch-card-top { display: flex; align-items: start; justify-content: space-between; gap: .75rem; }
         .branch-index { color: #9aa9b6; font-size: .63rem; }
@@ -593,7 +598,7 @@
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
         }
     </style>
-    <link rel="stylesheet" href="../assets/polish.css?v=366efee0b1">
+    <link rel="stylesheet" href="../assets/polish.css?v=210a5bf8c4">
 </head>
 <body>
     <div class="page-shell">
@@ -605,7 +610,7 @@
                     <p class="branches-eyebrow">Red BIOS · Estado de México</p>
                     <h1 class="branches-title" id="branches-title">Tu salud<br>empieza <em>cerca.</em></h1>
                 </div>
-                <p class="branches-intro">Seis puntos de atención para acompañarte con <strong>resultados confiables, tecnología y trato humano</strong>. Encuentra la unidad que mejor se adapta a tu ruta.</p>
+                <p class="branches-intro">Elige la sucursal que te quede mejor. Aquí ves <strong>cómo llegar, a quién llamar y qué estudios hacemos</strong> en cada una.</p>
             </section>
 
             <section class="branches-board-wrap" aria-label="Mapa y directorio de sucursales">
@@ -726,20 +731,37 @@
             return !!current && current.name === branch.name;
         }
 
+        // Páginas propias por sucursal. La campaña local (assets/bios-local.js) solo cambia el orden y el texto del enlace.
+        const FICHAS = { 'Las Haciendas': 'haciendas/', 'Tultepec': 'tultepec/' };
+        const campanaLocal = () => !!window.BIOS_LOCAL && window.BIOS_LOCAL.vigente();
+        const destacada = () => window.BIOS.SEDES[window.BIOS_LOCAL.datos.sede];
+        function enlaceFicha(branch) {
+            if (!FICHAS[branch.name]) return '';
+            const esCampana = campanaLocal() && branch.name === destacada();
+            const texto = esCampana ? 'Conoce la sucursal renovada' : branch.name === 'Tultepec' ? 'Ver horarios de ultrasonido' : 'Ver la sucursal';
+            return `<a class="branch-ficha ${esCampana ? 'is-campana' : ''}" href="../sucursales/${FICHAS[branch.name]}?origen=directorio">${texto}</a>`;
+        }
+        const llave = branch => window.BIOS?.sucursales.find(x => x.name === branch.name)?.key || '';
+        const fotoFicha = branch => { const s = window.BIOS?.sucursales.find(x => x.name === branch.name); const f = s && window.BIOS_LOCAL?.foto(s.key, 'fachada'); return f ? `<img class="branch-foto" src="../${f.src}" width="${f.ancho}" height="${f.alto}" alt="${f.alt}" loading="lazy" onerror="this.remove()">` : ''; };
+
         function renderBranches(query = document.getElementById('branch-search').value) {
             const normalized = query.trim().toLowerCase();
             let visible = branches.map((branch, index) => ({ branch, index, km: kmTo(branch) })).filter(({ branch }) => `${branch.name} ${branch.badge} ${branch.address}`.toLowerCase().includes(normalized));
             if (visible.some(item => item.km != null)) visible = visible.sort((a, b) => a.km - b.km);
+            // Sin filtro, distancia ni sucursal elegida, la campaña local pone primero a su sucursal.
+            else if (!normalized && campanaLocal() && !shared()?.selected()) visible = visible.sort((a, b) => (b.branch.name === destacada()) - (a.branch.name === destacada()));
             document.getElementById('branch-list-count').textContent = normalized ? `${visible.length} resultado${visible.length === 1 ? '' : 's'}` : 'Todas las unidades';
             document.getElementById('branch-list').innerHTML = visible.length ? visible.map(({ branch, index, km }) => `
                 <article class="branch-card" data-index="${index}">
+                    ${fotoFicha(branch)}
                     <div class="branch-card-top">
                         <div><span class="branch-index">0${index + 1} / 06</span><h3>Unidad ${branch.name}</h3></div>
                         <span class="branch-status ${branch.isNew ? 'is-new' : ''}">${branch.badge}</span>
                     </div>
                     <p class="branch-address">${branch.address}</p>
                     <span class="branch-phone"><i class="fa-solid fa-phone"></i> ${branch.phones.join(' · ')}${km != null ? `<span class="branch-km"><i class="fa-solid fa-person-walking"></i> ${shared().formatKm(km)}</span>` : ''}</span>
-                    <div class="branch-card-actions"><button type="button" class="branch-focus" data-focus="${index}"><i class="fa-solid fa-location-dot"></i> Ver en mapa</button><a class="branch-route-button" href="${branch.mapsUrl}" target="_blank" rel="noopener">Ruta <i class="fa-solid fa-arrow-up-right-from-square"></i></a>${shared() ? `<button type="button" class="branch-pick ${isPicked(branch) ? 'is-picked' : ''}" data-pick="${index}">${isPicked(branch) ? '<i class="fa-solid fa-check"></i> Mi sucursal' : 'Elegir'}</button>` : ''}</div>
+                    ${enlaceFicha(branch)}
+                    <div class="branch-card-actions"><button type="button" class="branch-focus" data-focus="${index}"><i class="fa-solid fa-location-dot"></i> Ver en mapa</button><a class="branch-route-button" data-llegar="${llave(branch)}" href="${branch.mapsUrl}" target="_blank" rel="noopener">Ruta <i class="fa-solid fa-arrow-up-right-from-square"></i></a>${shared() ? `<button type="button" class="branch-pick ${isPicked(branch) ? 'is-picked' : ''}" data-pick="${index}">${isPicked(branch) ? '<i class="fa-solid fa-check"></i> Mi sucursal' : 'Elegir'}</button>` : ''}</div>
                 </article>`).join('') : '<p class="branch-empty">No encontramos una unidad con ese filtro.</p>';
             document.querySelectorAll('[data-focus]').forEach(button => button.addEventListener('click', () => focusBranch(Number(button.dataset.focus))));
             document.querySelectorAll('[data-pick]').forEach(button => button.addEventListener('click', () => {

@@ -9,6 +9,7 @@
   <url><loc>https://biosweb.vercel.app/medicos/</loc></url>
   <url><loc>https://biosweb.vercel.app/facturacion/</loc></url>
   <url><loc>https://biosweb.vercel.app/unete/</loc></url>
+  <url><loc>https://biosweb.vercel.app/promociones/</loc></url>
   <url><loc>https://biosweb.vercel.app/aviso-privacidad/</loc></url>
   <url><loc>https://biosweb.vercel.app/terminos-uso/</loc></url>
   <url><loc>https://biosweb.vercel.app/estudios/</loc><lastmod>2026-12-28</lastmod></url>
@@ -737,4 +738,6 @@
   <url><loc>https://biosweb.vercel.app/estudios/ultrasonido-4d/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://biosweb.vercel.app/estudios/ultrasonido-en-3-d/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://biosweb.vercel.app/estudios/waller-rose/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://biosweb.vercel.app/sucursales/haciendas/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://biosweb.vercel.app/sucursales/tultepec/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

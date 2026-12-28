@@ -44,6 +44,8 @@
         medicamento: /\b(medicamentos?|medicinas?|pastillas?|tratamientos?|dosis)\b|\b(debo|puedo|deberia|tengo que|hay que|necesito)\b.*\b(dejar|suspender|seguir tomando|tomar|pausar|ajustar)\b/,
         clinico: /\b(interpret(?:a|ar|as|an|arme|en|o)|que significan?|que tengo|es grave|es normal|salio (alto|bajo)|sali (alto|bajo)|sintomas?|me duele|diagnostic\w*)\b/,
         contacto: /\b(asesor\w*|humano|whatsapp|agendar|agendo|agenda|reservar|apartar|sacar cita|hacer cita|quiero (una )?cita)\b|\bhablar con\b|\bcon una persona\b/,
+        llegar: /\b(como (llego|llegar|voy)|direccion|ubicacion|mapa|donde (estan?|quedan?))\b/,
+        misResultados: /\b(mis|ver|consultar|descargar|recoger|recibir) (los |mis )?resultados\b/,
         saludo: /^(hola|buen[oa]s?( dias| tardes| noches)?|menu|inicio|empezar|ayuda)$/,
         campana: /\b(campanas?|jornadas?)\b/,
         cotizacion: /\b(mi cotizacion|mi lista|cuanto (es|seria) (el )?total|el total)\b/,
@@ -56,6 +58,7 @@
     };
 
     const contacto = () => ({ id: 'contacto', titulo: B().contacto.etiqueta });
+    const corto = sede => B().sucursales.find(s => s.key === sede).corto;
     const respuesta = (texto, opciones = [], extra = {}) => ({ texto, opciones, ...extra });
     const nuevo = () => ({ sede: null, clave: null, tema: null, servicio: null, resultados: [], desde: 0, consulta: '', lista: [], opciones: [], humano: false });
 
@@ -180,7 +183,7 @@
 
     function sinCoincidencia(consulta, sugerencia) {
         const opciones = sugerencia ? [{ id: `buscar:${sugerencia}`, titulo: `Buscar «${sugerencia}»` }] : [];
-        return respuesta(`No encontré «${consulta}» en el catálogo. Prueba con otro nombre o con la clave del estudio, o habla con el equipo.`,
+        return respuesta(`No encontramos «${consulta}» con ese nombre. ¿Quieres que te ayudemos a identificarlo? Prueba con otra palabra o escríbele al equipo de BIOS.`,
             [...opciones, { id: 'menu', titulo: 'Ver menú' }, contacto()]);
     }
 
@@ -281,11 +284,46 @@
     // Atención humana: se queda aquí, sin regresar al menú ni a una agenda.
     function atencion(ctx) {
         const repetido = ctx.humano;
+        const { borrador, url } = B().contactoDe(ctx.visita); // solo nombra la sucursal cuya página está viendo
         ctx.humano = true;
         return respuesta(repetido
             ? 'Esta es una simulación: nadie del equipo está leyendo este chat. Para hablar con una persona, abre WhatsApp y envía el mensaje.'
-            : `Esta es una simulación: ningún asesor se ha conectado.\nPara hablar con el equipo de BIOS abre WhatsApp. Verás este borrador y tú decides si lo envías:\n_${B().contacto.borrador}_`,
-        [{ id: 'abrir-whatsapp', titulo: 'Abrir WhatsApp', href: B().contacto.url }], { humano: true });
+            : `Esta es una simulación: ningún asesor se ha conectado.\nPara hablar con el equipo de BIOS abre WhatsApp. Verás este borrador y tú decides si lo envías:\n_${borrador}_`,
+        [{ id: 'abrir-whatsapp', titulo: 'Abrir WhatsApp', href: url }], { humano: true });
+    }
+
+    // Bienvenida de Gotilab. Dentro de una página de sucursal (ctx.visita) la nombra y ya no la pregunta.
+    function saludo(ctx) {
+        ctx.tema = null;
+        return respuesta(`Hola, soy Gotilab, el asistente virtual de BIOS.\n¿Qué necesitas para tu visita${ctx.visita ? ` a ${corto(ctx.visita)}` : ''}?`, [
+            { id: 'cotizar', titulo: 'Buscar un estudio' },
+            { id: 'horarios', titulo: 'Ver horarios' },
+            { id: 'llegar', titulo: 'Cómo llegar' },
+            contacto(),
+        ]);
+    }
+
+    function comoLlegar(ctx, sede) {
+        if (!sede) return elegirSede('¿A qué sucursal quieres ir?', 'llegar-sede');
+        const s = B().sucursales.find(x => x.key === sede);
+        ctx.sede = sede;
+        return respuesta(`*BIOS ${s.corto}*\n${s.address}, ${s.municipio}\nTel. ${s.phone}`,
+            [{ id: 'abrir-mapa', titulo: `Cómo llegar a ${s.corto}`, href: s.maps, llegar: sede }, { id: 'horarios', titulo: 'Ver horarios' }, contacto()]);
+    }
+
+    // El horario depende del estudio: primero se pregunta cuál, sin soltar la lista completa.
+    function horarios(ctx) {
+        if (!ctx.sede) return elegirSede('¿En qué sucursal?', 'horarios-sede');
+        const aqui = ['toma', 'usg', 'rx'].map(B().servicio).filter(s => s.sedes.find(d => d.sede === ctx.sede).atiende);
+        return respuesta(`Cada estudio tiene su propio horario en ${corto(ctx.sede)}. ¿Cuál te pidieron?`,
+            [...aqui.map(s => ({ id: `servicio:${s.id}`, titulo: s.nombre })), { id: `sede:${ctx.sede}`, titulo: 'Ver todos los horarios' }, contacto()]);
+    }
+
+    // El portal de resultados se ofrece solo si BIOS tiene uno publicado (BIOS.RESULTADOS).
+    function resultados() {
+        return B().RESULTADOS
+            ? respuesta('¿Vienes por tus resultados? Puedes consultarlos aquí.', [{ id: 'abrir-resultados', titulo: 'Consultar mis resultados', href: B().RESULTADOS }, contacto()])
+            : respuesta('Sigue las indicaciones que te dio tu sucursal para recibir tus resultados. Si tienes una duda, escríbele al equipo de BIOS. Por seguridad, no compartas aquí tus datos ni tus resultados.', [contacto()]);
     }
 
     function menu(ctx, texto) {
@@ -308,7 +346,13 @@
         switch (accion) {
             case 'contacto': return atencion(ctx);
             case 'menu': return menu(ctx);
-            case 'cotizar': return respuesta('Escribe el nombre o la clave del estudio. Por ejemplo: EGO, tiroides o ultrasonido.', [contacto()]);
+            case 'saludo': return saludo(ctx);
+            case 'llegar': return comoLlegar(ctx, ctx.sede);
+            case 'llegar-sede': return comoLlegar(ctx, valor);
+            case 'horarios': return horarios(ctx);
+            case 'horarios-sede': ctx.sede = valor; return horarios(ctx);
+            case 'servicio': return deServicio(ctx, valor, ctx.sede);
+            case 'cotizar': return respuesta('¿Qué estudio te pidieron? Escribe el nombre o la clave que viene en tu orden.', [contacto()]);
             case 'preparacion': return respuesta('¿De qué estudio quieres la preparación? Escribe el nombre o la clave.', [contacto()], { pide: ctx.espera = 'prep' });
             case 'sucursales': return elegirSede('¿Qué sucursal quieres consultar?', 'sede');
             case 'sede': ctx.sede = valor; return deSede(ctx, valor);
@@ -342,6 +386,9 @@
             if (RX.clinico.test(t)) return respuesta('No puedo diagnosticar ni interpretar resultados. Revísalos con tu médico. Sí puedo ayudarte con precios, preparación, sucursales y horarios.', [{ id: 'menu', titulo: 'Ver menú' }, contacto()]);
             if (RX.saludo.test(t)) return menu(ctx);
             if (RX.cotizacion.test(t)) return cotizacion(ctx);
+            if (RX.misResultados.test(t) && !pide.entrega) return resultados();
+            const sinRuta = S().normalize(resto).split(' ').filter(p => p && !/^(llegar|llego|voy|direccion|ubicacion|mapa|quedan?|estan?|bios|laboratorio)$/.test(p));
+            if (RX.llegar.test(t) && !sinRuta.length) return comoLlegar(ctx, sede || ctx.sede);
         }
         if (sede) ctx.sede = sede;
 

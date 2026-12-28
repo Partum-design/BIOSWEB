@@ -570,10 +570,12 @@
     </style>
     <script src="assets/estudios-data.js?v=0ac4beee66" defer></script>
     <script src="assets/bios-search.js?v=c6659e0de8" defer></script>
-    <script src="assets/bios-core.js?v=735e8fd370" defer></script>
+    <script src="assets/bios-core.js?v=956f592ceb" defer></script>
     <script src="assets/bios-campana.js?v=ea422feabd" defer></script>
-    <script src="assets/site.js?v=9eeebd68b8" defer></script>
-    <link rel="stylesheet" href="assets/polish.css?v=366efee0b1">
+    <script src="assets/bios-local.js?v=143a756d97" defer></script>
+    <script src="assets/site.js?v=9fbee7042e" defer></script>
+    <link rel="stylesheet" href="assets/polish.css?v=210a5bf8c4">
+    <link rel="stylesheet" href="assets/sedes.css?v=323e6603bc">
 </head>
 <body class="font-inter text-gray-800 compact-site">
 
@@ -724,7 +726,7 @@
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-blue-400 to-blue-600" style="background-size: 200%; animation: gradientFlow 5s ease infinite;">Decisiones a tiempo.</span>
                     </h1>
                     <p class="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed font-light max-w-3xl mx-auto">
-                        Análisis clínicos, gabinete e imagenología con resultados confiables y atención precisa.
+                        Laboratorio, rayos X, ultrasonido y más. Te ayudamos a encontrar el estudio que te pidieron, cuánto cuesta y dónde lo hacemos.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-5 justify-center">
                         <a href="servicios/" class="w-full sm:w-auto px-8 py-4 bg-white text-[#0A1C2E] hover:bg-gray-50 rounded-2xl font-black shadow-[0_20px_40px_-15px_rgba(255,255,255,0.3)] flex items-center justify-center gap-2 text-lg transition-all hover:-translate-y-1">
@@ -750,6 +752,42 @@
             </div>
         </section>
 
+        <!-- Franja de la campaña local: la escribe scripts/build_estudios.py; textos en assets/bios-local.js -->
+        <!-- franja-local -->
+        <section class="franja-local" id="franja-local" aria-labelledby="franja-titulo" data-franja="Haciendas">
+            <div class="franja-local-dentro">
+                <div class="franja-local-texto">
+                    <p class="franja-local-antes" data-local="antes">Conoce nuestra sucursal renovada</p>
+                    <h2 id="franja-titulo" data-local="titulo">Así te recibimos en BIOS Haciendas</h2>
+                    <p class="franja-local-cuerpo" data-local="texto">¿Ya tienes tu orden? Antes de salir de casa, te ayudamos a revisar qué estudios hacemos aquí, cuánto cuestan y a qué hora puedes venir.</p>
+                    <div class="franja-local-acciones">
+                        <a class="franja-local-boton" data-local="accion" href="sucursales/haciendas/?origen=inicio#estudio">Ver estudios en Haciendas</a>
+                        <a class="franja-local-enlace" data-llegar="Haciendas" target="_blank" rel="noopener" href="https://maps.app.goo.gl/trQAczGcXq4uPTNL7">Cómo llegar</a>
+                    </div>
+                </div>
+                <ul class="franja-local-lista" data-local="lista"><li><a href="sucursales/haciendas/?origen=inicio#como-llegar"><strong>¿Dónde está?</strong><span>Av. Huehuetoca S/N, Ex Hacienda de San Miguel</span></a></li><li><a href="sucursales/haciendas/?origen=inicio#antes-de-venir"><strong>¿A qué hora toman muestras?</strong><span>Lun–sáb 07:00–11:00</span></a></li><li><a href="sucursales/haciendas/?origen=inicio#antes-de-venir"><strong>¿Hay que subir escaleras?</strong><span>Para ultrasonido convencional y electrocardiograma, sí.</span></a></li><li><a href="sucursales/haciendas/?origen=inicio#rayos-x"><strong>¿Hacen aquí mi radiografía?</strong><span>Dinos cuál te pidieron y lo confirmamos contigo.</span></a></li></ul>
+            </div>
+        </section>
+        <section class="franja-local" aria-labelledby="franja-titulo-tultepec" data-franja="Tultepec" hidden>
+            <div class="franja-local-dentro">
+                <div class="franja-local-texto">
+                    <p class="franja-local-antes">BIOS Tultepec</p>
+                    <h2 id="franja-titulo-tultepec">¿Buscas un ultrasonido en Tultepec?</h2>
+                    <p class="franja-local-cuerpo">Antes de salir de casa, revisa si hacemos aquí el que viene en tu orden, cuánto cuesta y a qué hora puedes venir.</p>
+                    <div class="franja-local-acciones">
+                        <a class="franja-local-boton" href="sucursales/tultepec/?origen=inicio#estudio">Ver estudios en Tultepec</a>
+                        <a class="franja-local-enlace" data-llegar="Tultepec" target="_blank" rel="noopener" href="https://maps.app.goo.gl/NY95gD25q4Ge9czK8">Cómo llegar</a>
+                    </div>
+                </div>
+                <ul class="franja-local-lista">
+                    <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>Ultrasonido convencional</strong><span>Lun / mié / vie 16:00–19:00</span></a></li>
+                    <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>Ultrasonido especializado</strong><span>Pregunta en Plaza Cantú o Plaza La Joya.</span></a></li>
+                    <li><a href="sucursales/tultepec/?origen=inicio#antes-de-venir"><strong>¿A qué hora toman muestras?</strong><span>Lun–sáb 07:00–11:00</span></a></li>
+                </ul>
+            </div>
+        </section>
+        <!-- /franja-local -->
+
         <!-- ==========================================
              SERVICES MODULE
              ========================================== -->
@@ -766,7 +804,7 @@
                         <i data-lucide="activity" class="w-8 h-8"></i>
                     </div>
                     <h2 class="font-outfit text-4xl md:text-5xl font-black text-[#0A1C2E] mb-6 tracking-tight">Catálogo de Alta Especialidad</h2>
-                    <p class="text-gray-500 text-xl font-medium max-w-3xl mx-auto leading-relaxed">Conoce nuestra oferta de estudios impulsada por plataformas de última generación, diseñadas para entregar certeza total.</p>
+                    <p class="text-gray-500 text-xl font-medium max-w-3xl mx-auto leading-relaxed">Busca por el nombre que viene en tu orden. Te decimos cuánto cuesta, cómo prepararte y en qué sucursal lo hacemos.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-stretch">
@@ -817,17 +855,17 @@
                         <div class="flex items-center justify-between gap-4 mb-5">
                             <div>
                                 <p class="text-xs uppercase tracking-widest text-gray-400 font-black mb-1">Búsqueda rápida</p>
-                                <h3 class="font-outfit text-3xl font-black text-[#0A1C2E]">Servicios por categoría</h3>
+                                <h3 class="font-outfit text-3xl font-black text-[#0A1C2E]">¿Qué estudio te pidieron?</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
                                 <i data-lucide="sliders-horizontal" class="w-6 h-6"></i>
                             </div>
                         </div>
                         <label class="block mb-5">
-                            <span class="sr-only">Buscar tu servicio</span>
+                            <span class="sr-only">Nombre o clave del estudio</span>
                             <div class="relative">
                                 <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                                <input id="service-search" type="search" autocomplete="off" placeholder="Busca tu estudio: orina, azúcar, ultrasonido..." class="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-200 bg-white/90 text-[#0A1C2E] font-medium outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition">
+                                <input id="service-search" type="search" autocomplete="off" placeholder="Nombre o clave: orina, azúcar, ultrasonido" class="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-200 bg-white/90 text-[#0A1C2E] font-medium outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition">
                             </div>
                         </label>
                         <div id="home-search-results" class="hidden mb-5 rounded-2xl border border-blue-100 bg-blue-50/60 p-3"></div>
@@ -854,9 +892,9 @@
                 <div id="services-empty" class="hidden mt-6 rounded-[2rem] p-8 border border-gray-200 service-empty shadow-xl">
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                         <div class="max-w-2xl">
-                            <p class="text-xs uppercase tracking-widest text-blue-500 font-black mb-3">No encontramos coincidencias</p>
-                            <h3 class="font-outfit text-3xl font-black text-[#0A1C2E] mb-3">Prueba con otra palabra o habla con el equipo.</h3>
-                            <p class="text-gray-600 text-lg leading-relaxed">A veces el nombre cambia un poco, así que te acompañamos a encontrar el servicio exacto y resolver dudas de preparación, precios y entrega.</p>
+                            <p class="text-xs uppercase tracking-widest text-blue-500 font-black mb-3">No encontramos ese nombre</p>
+                            <h3 class="font-outfit text-3xl font-black text-[#0A1C2E] mb-3">¿Quieres que te ayudemos a identificarlo?</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">A veces el nombre de la orden cambia un poco. Prueba con otra palabra o escríbele al equipo de BIOS.</p>
                         </div>
                         <a href="https://wa.me/525537285981?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Laboratorios%20BIOS.%20Quiero%20hablar%20con%20alguien%2C%20por%20favor" target="_blank" rel="noopener" class="bios-contacto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black transition">
                             <i data-lucide="message-circle-more" class="w-5 h-5"></i> <span>Quiero hablar con alguien en WhatsApp</span>
@@ -1927,7 +1965,7 @@
                 </div>
                 <a href="${link(trimmed)}" class="mt-2 inline-flex items-center gap-1 px-1 text-sm font-black text-blue-700 hover:underline">Ver los ${results.length} resultados →</a>
             ` : `
-                <p class="text-sm text-[#0A1C2E] px-1">No encontramos “${escapeHtml(trimmed)}”.${suggestion ? ` ¿Quisiste decir <a class="font-black text-blue-700 underline" href="${link(suggestion)}">${escapeHtml(suggestion)}</a>?` : ''}</p>
+                <p class="text-sm text-[#0A1C2E] px-1">No encontramos ese nombre. ¿Quieres que te ayudemos a identificarlo?${suggestion ? ` ¿Quisiste decir <a class="font-black text-blue-700 underline" href="${link(suggestion)}">${escapeHtml(suggestion)}</a>?` : ''}</p>
             `;
             box.classList.remove('hidden');
         }
@@ -2060,10 +2098,10 @@
         const unitsData = [
             { name: "UNIDAD PLAZA CANTÚ", address: "AV. DR. JIMÉNEZ CANTÚ S/N, PLAZA CANTÚ CENTRO URBANO, CUAUTITLÁN IZCALLI, ESTADO DE MÉXICO, C.P. 54700", phones: ["55-1113-2754", "55-5871-9069"], lat: 19.6695138, lng: -99.2095527, badge: "Principal", mapsUrl: "https://maps.app.goo.gl/GTkULcomJPVmWa1RA?g_st=aw" },
             { name: "UNIDAD PLAZA LA JOYA", address: "MELCHOR OCAMPO 31, VILLAS DE CUAUTITLÁN, CUAUTITLÁN, ESTADO DE MÉXICO, C.P. 54857", phones: ["55-5872-9277"], lat: 19.6722043, lng: -99.1661641, badge: "Alta afluencia", mapsUrl: "https://maps.app.goo.gl/HCTpiBdM9qtFyWeP6?g_st=aw" },
-            { name: "UNIDAD PLAZA LAS HACIENDAS", address: "AV. HUEHUETOCA S/N, EX HACIENDA DE SAN MIGUEL, CUAUTITLÁN IZCALLI, ESTADO DE MÉXICO, C.P. 54715", phones: ["55-5817-3401"], lat: 19.6866634, lng: -99.2099739, badge: "Cerca de ti", mapsUrl: "https://maps.app.goo.gl/trQAczGcXq4uPTNL7?g_st=aw" },
+            { name: "UNIDAD PLAZA LAS HACIENDAS", address: "AV. HUEHUETOCA S/N, EX HACIENDA DE SAN MIGUEL, CUAUTITLÁN IZCALLI, ESTADO DE MÉXICO, C.P. 54715", phones: ["55-5817-3401"], lat: 19.6866634, lng: -99.2099739, badge: "Cerca de ti", ficha: ["sucursales/haciendas/", "Conoce la sucursal renovada"], mapsUrl: "https://maps.app.goo.gl/trQAczGcXq4uPTNL7?g_st=aw" },
             { name: "UNIDAD TEPALCAPA", address: "AV. MORELOS 9, LUIS ECHEVERRÍA, CUAUTITLÁN IZCALLI, ESTADO DE MÉXICO, C.P. 54753", phones: ["55-2602-0764"], lat: 19.6205274, lng: -99.2067493, badge: "Express", mapsUrl: "https://maps.app.goo.gl/wfzAKYGrhj8kzFr37?g_st=aw" },
             { name: "UNIDAD TEPOJACO", address: "AV. SAN SEBASTIÁN 56, EJIDO DE SAN FRANCISCO TEPOJACO, CUAUTITLÁN IZCALLI, ESTADO DE MÉXICO, C.P. 54745", phones: ["55-5391-8066"], lat: 19.6481325, lng: -99.2585366, badge: "Especialidad", mapsUrl: "https://maps.app.goo.gl/owmpJRdZXaLPeEEJ9?g_st=aw" },
-            { name: "UNIDAD TULTEPEC", address: "PLAZA TAURO, AV. JOAQUÍN MONTENEGRO 95, SAN MARTÍN, TULTEPEC, ESTADO DE MÉXICO, C.P. 54960", phones: ["55-9413-2041"], lat: 19.6736413, lng: -99.1283153, badge: "Nueva", isNew: true, mapsUrl: "https://maps.app.goo.gl/NY95gD25q4Ge9czK8?g_st=aw" }
+            { name: "UNIDAD TULTEPEC", address: "PLAZA TAURO, AV. JOAQUÍN MONTENEGRO 95, SAN MARTÍN, TULTEPEC, ESTADO DE MÉXICO, C.P. 54960", phones: ["55-9413-2041"], lat: 19.6736413, lng: -99.1283153, badge: "Nueva", isNew: true, ficha: ["sucursales/tultepec/", "Ver horarios de ultrasonido"], mapsUrl: "https://maps.app.goo.gl/NY95gD25q4Ge9czK8?g_st=aw" }
         ];
 
         const map = L.map('map', { scrollWheelZoom: false }).setView([19.6600, -99.2000], 12);
@@ -2101,6 +2139,7 @@
                 <a href="${mapsUrl(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="map-route-button mt-4 w-full">
                     <i class="fa-solid fa-route"></i> Ir con Google Maps
                 </a>
+                ${u.ficha ? `<a href="${u.ficha[0]}" onclick="event.stopPropagation()" class="unidad-ficha">${u.ficha[1]}</a>` : ''}
             </div>
         `).join('');
         lucide.createIcons({root: unitsList});
@@ -2144,7 +2183,10 @@
             sessionStorage.setItem('bios_promo_viewed', 'true');
         };
 
-        if(modal && !sessionStorage.getItem('bios_promo_viewed')) {
+        // La ventana ya no se abre sola: la campaña de la mujer se ve en el aviso inferior, en Mujer y en Promociones.
+        // Para volver a abrirla al entrar, cambia PROMO_AL_ENTRAR a true.
+        const PROMO_AL_ENTRAR = false;
+        if (PROMO_AL_ENTRAR && modal && !sessionStorage.getItem('bios_promo_viewed')) {
             // Marcar como visto al mostrarlo (solo una vez por sesión, aunque
             // el usuario navegue sin cerrarlo manualmente).
             sessionStorage.setItem('bios_promo_viewed', 'true');
@@ -2154,7 +2196,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const scheduleText = document.getElementById('promo-modal-schedule-text');
-            const { hoy, proximas } = window.BIOS_CAMPANA.estado();
+            const { hoy, proximas } = window.BIOS_CAMPANA.estado({ momento: window.BIOS.ahora() });
             const en = eventos => window.BIOS.lista(eventos.map(evento => window.BIOS.SEDES[evento.sede]));
             const paquete = window.BIOS.porClave(window.BIOS_CAMPANA.datos.clave);
             if (paquete) document.getElementById('promo-precio').textContent = window.BIOS.precio(paquete);

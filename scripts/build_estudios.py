@@ -5,6 +5,7 @@ Entrada:  assets/estudios-data.js y assets/bios-horarios.js (los escribe scripts
 Salida:
   estudios/index.html         directorio estático de todos los estudios (indexable)
   estudios/<slug>/index.html  una página por estudio (indexable, con datos estructurados)
+  sucursales/<sede>/index.html y la franja del inicio (scripts/paginas_sede.py)
   sitemap.xml, robots.txt
   versión ?v= de cada asset propio en todas las páginas (huella del contenido)
 
@@ -32,6 +33,12 @@ def leer_js(archivo, variable):
     return json.loads(re.search(rf'^window\.{variable} = (.*);$', texto, re.M).group(1))
 
 
+def sucursales():
+    """Fichas de las seis sucursales, tal como las usa el sitio."""
+    cuerpo = re.search(r'const sucursales = \[(.*?)\n    \];', (ROOT / 'assets' / 'bios-core.js').read_text(encoding='utf-8'), re.S).group(1)
+    return [{k: v or n for k, v, n in re.findall(r"(\w+): (?:'([^']*)'|(-?[\d.]+))", fila)} for fila in cuerpo.strip().splitlines()]
+
+
 def constante(nombre):
     """Lee un valor de assets/bios-core.js para no repetirlo aquí."""
     return re.search(rf"\b{nombre}: '([^']+)'", (ROOT / 'assets' / 'bios-core.js').read_text(encoding='utf-8')).group(1)
@@ -57,20 +64,23 @@ def buscable(text):
     return re.sub(r'[^a-z0-9]+', ' ', ascii_fold(text).lower()).strip()
 
 
+def leer_celda(sede, c):
+    """Misma lectura que describir() en assets/bios-core.js."""
+    horario = [f'{h} (por confirmar)' if d == 'Por confirmar' else f'{d} {h}' for d, h in c.get('h', [])]
+    notas = list(c.get('n', []))
+    if c['e'] == 'sin':
+        notas.append('Pregunta el horario antes de acudir')
+    if c['e'] == 'otra':
+        notas.append(f"Pregunta en {' o '.join(BRANCH_NAMES[r] for r in c['r'])}; confirma allí antes de acudir")
+    return BRANCH_NAMES[sede], c['e'], ESTADOS[c['e']], horario, notas
+
+
 def disponibilidad(item):
     """Misma lectura que BIOS.disponibilidad() en assets/bios-core.js; tests/ comprueba que coincidan."""
     perfil = HORARIOS['perfiles'].get(item.get('hp'))
-    filas = []
-    for sede in HORARIOS['sedes']:
-        c = perfil[sede] if perfil else {'e': 'conf', 'n': ['Confirma la disponibilidad antes de acudir']} if sede in item['branches'] else {'e': 'no'}
-        horario = [f'{h} (por confirmar)' if d == 'Por confirmar' else f'{d} {h}' for d, h in c.get('h', [])]
-        notas = list(c.get('n', []))
-        if c['e'] == 'sin':
-            notas.append('Pregunta el horario antes de acudir')
-        if c['e'] == 'otra':
-            notas.append(f"Pregunta en {' o '.join(BRANCH_NAMES[r] for r in c['r'])}; confirma allí antes de acudir")
-        filas.append((BRANCH_NAMES[sede], c['e'], ESTADOS[c['e']], horario, notas))
-    return filas
+    return [leer_celda(sede, perfil[sede] if perfil
+                       else {'e': 'conf', 'n': ['Confirma la disponibilidad antes de acudir']} if sede in item['branches']
+                       else {'e': 'no'}) for sede in HORARIOS['sedes']]
 
 
 # ---------------------------------------------------------------- HTML
@@ -324,7 +334,7 @@ def directory_page(items):
 
 
 STATIC_PAGES = ['', 'servicios/', 'estudios/', 'sucursales/', 'mujer/', 'conocenos/', 'empresas/', 'medicos/',
-                'facturacion/', 'unete/', 'aviso-privacidad/', 'terminos-uso/']
+                'facturacion/', 'unete/', 'promociones/', 'aviso-privacidad/', 'terminos-uso/']
 
 
 def sin_version(texto):
@@ -345,6 +355,7 @@ def sellar(texto):
 
 def main():
     global TOTAL
+    import paginas_sede  # usa head(), FOOT y la lectura de horarios de este archivo
     items = leer_js('estudios-data.js', 'BIOS_ESTUDIOS')
     apartados = leer_js('estudios-data.js', 'BIOS_ESTUDIOS_CONFLICTO')
     catalogo = {i['c']: i for i in items}
@@ -385,7 +396,11 @@ def main():
 
     for pagina in [ROOT / 'index.html'] + sorted(ROOT.glob('*/index.html')):
         if pagina.parent.name not in ('estudios', 'bios-portal'):
-            publicar(pagina, pagina.read_text(encoding='utf-8'))
+            texto = pagina.read_text(encoding='utf-8')
+            publicar(pagina, paginas_sede.franjas(texto) if pagina.parent == ROOT else texto)
+
+    for sede in paginas_sede.FICHAS:
+        publicar(ROOT / 'sucursales' / sede / 'index.html', paginas_sede.ficha(sede), f'{SITE}/sucursales/{sede}/')
 
     lineas = [f'  <url><loc>{SITE}/{p}</loc></url>' for p in STATIC_PAGES if p != 'estudios/']
     lineas += [f'  <url><loc>{e(u)}</loc><lastmod>{f}</lastmod></url>' for u, f in urls]
